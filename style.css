@@ -1,0 +1,1249 @@
+/* 01. Global Design */
+
+:root {
+    --navy: #0b192c;
+    --white: #ffffff;
+    --ice-blue: #a8d4e8;
+    --text: #182b40;
+    --muted: #657587;
+    --light: #f4f7fa;
+    --border: #dce4eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 140px;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--white);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* 02. Header and Navigation */
+
+.site-header {
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: 2px;
+}
+
+.header-top span {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+    padding: 15px 7%;
+    border-top: 1px solid #edf0f3;
+}
+
+nav a {
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #478ca8;
+}
+
+
+/* 03. Main Hero */
+
+.hero {
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    padding: 90px 7%;
+    gap: 30px;
+    background: radial-gradient(
+        ellipse at 78% 45%,
+        #203c55 0%,
+        #101f33 40%,
+        #0b192c 80%
+    );
+    color: var(--white);
+    overflow: hidden;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--ice-blue);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 5vw, 78px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin: 0 0 20px;
+}
+
+.hero h2 {
+    font-size: clamp(22px, 2.2vw, 32px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: #dce8f0;
+    max-width: 570px;
+    margin-bottom: 25px;
+}
+
+.hero-description {
+    color: #aabccc;
+    font-size: 16px;
+    max-width: 520px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 36px;
+}
+
+.button {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.button.primary {
+    background: var(--white);
+    color: var(--navy);
+    border: 1px solid var(--white);
+}
+
+.button.secondary {
+    border: 1px solid #71899e;
+    color: var(--white);
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button.secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* 04. Floating Brain Area */
+
+.hero-visual {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    background: transparent;
+}
+
+#brain-container {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+#brain-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+
+/* 05. Research Sections */
+
+main > section:not(.hero) {
+    padding: 85px 7%;
+}
+
+.section-label {
+    color: #47839b;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 2.5px;
+    margin-bottom: 15px;
+}
+
+main > section:not(.hero) h2 {
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+    margin: 0 0 20px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 750px;
+    margin-bottom: 35px;
+}
+
+.research-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.research-card {
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.research-card:hover {
+    transform: translateY(-5px);
+    border-color: #9cb7c8;
+    box-shadow: 0 12px 30px rgba(15, 35, 55, 0.07);
+}
+
+.card-number {
+    color: #47839b;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.research-card h3 {
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 20px 0 12px;
+}
+
+.research-card p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+
+/* 06. Review Article */
+
+.review-section {
+    background: var(--light);
+    border-top: 1px solid var(--border);
+}
+
+.review-section > p:not(.section-label) {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    max-width: 850px;
+    line-height: 1.9;
+}
+
+.status {
+    display: inline-block;
+    color: var(--muted);
+    font-size: 12px;
+    border-bottom: 1px solid #a7b6c3;
+    padding: 4px 0;
+    margin-top: 15px;
+}
+
+
+/* 07. Brain Explorer */
+
+.explorer-section {
+    background: var(--navy);
+    color: var(--white);
+}
+
+.explorer-section .section-label {
+    color: var(--ice-blue);
+}
+
+.explorer-section > p {
+    color: #aabccc;
+}
+
+#explorer-container {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 35px;
+    border: 1px solid #30465c;
+    background: #0d1c30;
+    border-radius: 6px;
+    color: #8196aa;
+    font-size: 14px;
+}
+
+
+/* 08. Analysis and Methodology */
+
+.analysis-section {
+    background: var(--white);
+}
+
+.methodology-section {
+    background: var(--light);
+}
+
+.outputs-section {
+    background: var(--white);
+}
+
+.outputs-section .research-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.about-section {
+    background: var(--light);
+}
+
+
+/* 09. Footer */
+
+footer {
+    padding: 45px 7%;
+    background: var(--navy);
+    color: var(--white);
+}
+
+footer h3 {
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin: 0 0 10px;
+}
+
+footer p {
+    color: #aabccc;
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+
+/* 10. Responsive Design */
+
+@media (max-width: 1100px) {
+    .research-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    nav {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    nav {
+        gap: 12px 18px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 60px 7%;
+    }
+
+    .hero-visual {
+        height: 320px;
+    }
+
+    .research-grid,
+    .outputs-section .research-grid {
+        grid-template-columns: 1fr;
+    }
+
+    main > section:not(.hero) {
+        padding: 55px 7%;
+    }
+
+    .research-card {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+
+/* Expanded 3D Brain Display */
+
+#brain-container {
+    width: 100%;
+    height: 560px;
+    min-width: 0;
+    position: relative;
+    background: transparent;
+}
+
+#brain-container canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+@media (max-width: 768px) {
+    #brain-container {
+        height: 380px;
+    }
+}
+/* Brain Display Area Adjustment */
+
+.hero-visual {
+    height: 620px;
+    overflow: visible;
+}
+
+#brain-container {
+    height: 620px;
+    overflow: visible;
+}
+
+@media (max-width: 768px) {
+    .hero-visual,
+    #brain-container {
+        height: 400px;
+    }
+}
+/* Cursor Settings */
+
+html, body, body * {
+    cursor: default !important;
+}
+
+a, a *, button, button * {
+    cursor: pointer !important;
+}
+
+#brain-container canvas {
+    cursor: grab !important;
+}
+
+#brain-container canvas:active {
+    cursor: grabbing !important;
+}
+/* Compact Our Team Layout */
+
+.about-section .team-section {
+    margin-top: 55px;
+    padding-top: 35px;
+}
+
+.about-section .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.about-section .team-photo {
+    width: 100%;
+    max-width: 150px;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 14px;
+}
+
+.about-section .team-member h3 {
+    font-size: 20px;
+}
+
+.about-section .team-role {
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.about-section .team-affiliation {
+    margin-bottom: 12px;
+}
+
+.about-section .team-information {
+    padding-top: 12px;
+}
+
+.about-section .team-information p {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+    .about-section .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+    }
+}
+
+/* =========================================
+   AD-TRACE RESEARCH SECTION
+========================================= */
+
+.research-section {
+    background: #ffffff;
+    padding: 80px 8%;
+    text-align: left;
+    color: #142d43;
+}
+
+.research-section .research-heading {
+    max-width: 1000px;
+    margin-bottom: 45px;
+}
+
+.research-section .section-label {
+    color: #54717f;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.research-section .research-heading h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.2;
+    letter-spacing: -1.8px;
+    margin: 15px 0 20px;
+    color: #142d43;
+}
+
+.research-section .research-lead {
+    color: #627481;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   COMMON RESEARCH BLOCKS
+========================================= */
+
+.research-section .research-block {
+    border-top: 1px solid #dfe6eb;
+    padding-top: 32px;
+    margin-top: 45px;
+}
+
+.research-section .research-number {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    color: #277381;
+    margin: 0 0 12px;
+}
+
+.research-section .research-block h3 {
+    font-size: 30px;
+    color: #142d43;
+    letter-spacing: -0.7px;
+    margin: 0 0 22px;
+}
+
+.research-section .research-description {
+    color: #627481;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   01. RESEARCH BACKGROUND
+========================================= */
+
+.research-section .research-body {
+    max-width: 1100px;
+    padding-left: 24px;
+    border-left: 3px solid #277381;
+}
+
+.research-section .research-body p {
+    font-size: 16px;
+    line-height: 1.95;
+    color: #536574;
+    margin: 0 0 18px;
+    word-break: keep-all;
+}
+
+.research-section .research-body p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   02. RESEARCH QUESTIONS
+========================================= */
+
+.research-section .research-questions {
+    max-width: 1100px;
+}
+
+.research-section .question-item {
+    display: grid;
+    grid-template-columns: 75px minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e4e9ed;
+}
+
+.research-section .question-item:last-child {
+    border-bottom: none;
+}
+
+.research-section .question-number {
+    color: #277381;
+    font-size: 13px;
+    font-weight: 700;
+    padding-top: 4px;
+}
+
+.research-section .question-item h4 {
+    color: #142d43;
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.research-section .question-item p {
+    color: #536574;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+    word-break: keep-all;
+}
+
+
+/* =========================================
+   03. RESEARCH OBJECTIVES
+========================================= */
+
+.research-section .objective-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.research-section .objective-item {
+    padding: 18px 0;
+    border-top: 3px solid #277381;
+    min-width: 0;
+}
+
+.research-section .objective-item > span {
+    color: #9ab4bf;
+    font-size: 30px;
+    font-weight: 300;
+}
+
+.research-section .objective-item h4 {
+    font-size: 22px;
+    color: #142d43;
+    margin: 12px 0 5px;
+}
+
+.research-section .objective-subtitle {
+    color: #277381;
+    font-size: 12px;
+    font-weight: 600;
+    min-height: 32px;
+    margin: 0 0 10px;
+}
+
+.research-section .objective-item p:not(.objective-subtitle) {
+    color: #627481;
+    font-size: 14px;
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+
+/* =========================================
+   04. RESEARCH SCOPE — IMAGE CARDS
+========================================= */
+
+.research-section .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.research-section .scope-item {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #dce5eb;
+    transition: transform 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.research-section .scope-item:hover {
+    transform: translateY(-4px);
+    border-color: #9ab4bf;
+}
+
+
+/* Representative Images */
+
+.research-section .scope-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #142d43,
+        #277381
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.research-section .scope-image > span {
+    color: #dce9ee;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    text-align: center;
+    padding: 12px;
+}
+
+.research-section .scope-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #f5f8fa;
+    transition: transform 0.4s ease;
+}
+
+.research-section .scope-image img[hidden] {
+    display: none;
+}
+
+.research-section .scope-item:hover .scope-image img {
+    transform: scale(1.025);
+}
+
+
+/* Scope Card Contents */
+
+.research-section .scope-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 22px;
+}
+
+.research-section .scope-category {
+    color: #54717f;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+.research-section .scope-content h4 {
+    color: #142d43;
+    font-size: 21px;
+    line-height: 1.4;
+    min-height: 58px;
+    margin: 12px 0;
+}
+
+.research-section .scope-content p {
+    color: #627481;
+    font-size: 14px;
+    line-height: 1.8;
+    word-break: keep-all;
+    margin: 0 0 18px;
+}
+
+.research-section .scope-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.research-section .scope-keywords span {
+    background: #e4edf1;
+    color: #426371;
+    padding: 5px 8px;
+    font-size: 11px;
+    border-radius: 3px;
+}
+
+.research-section .scope-image-note {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #7a8d99;
+    margin-top: 18px;
+}
+
+
+/* =========================================
+   05. RESEARCH FRAMEWORK
+========================================= */
+
+.research-section .adtrace-framework {
+    max-width: 1100px;
+    margin: 30px auto 0;
+}
+
+.research-section .framework-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    margin-bottom: 12px;
+}
+
+
+/* TERM 1 */
+
+.research-section .framework-foundation {
+    max-width: 700px;
+    margin: 0 auto;
+    background: #142d43;
+    color: #ffffff;
+    padding: 24px 28px;
+    text-align: center;
+}
+
+.research-section .framework-foundation .framework-label {
+    color: #a9c8d5;
+}
+
+.research-section .framework-foundation h4 {
+    font-size: 24px;
+    color: #ffffff;
+    margin: 10px 0;
+}
+
+.research-section .framework-foundation p {
+    color: #d0e1e9;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* Vertical Arrow */
+
+.research-section .framework-down-arrow {
+    text-align: center;
+    color: #7395a4;
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1;
+    padding: 12px 0;
+}
+
+
+/* TERM 2 — ENTIRE PROJECT */
+
+.research-section .framework-project {
+    background: #f5f8fa;
+    border: 1px solid #b8cdd5;
+    border-top: 4px solid #277381;
+    padding: 30px;
+}
+
+.research-section .framework-project-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.research-section .framework-project-heading .framework-label {
+    color: #277381;
+}
+
+.research-section .framework-project-heading h4 {
+    font-size: 34px;
+    color: #142d43;
+    margin: 10px 0;
+    letter-spacing: -1px;
+}
+
+.research-section .framework-project-subtitle {
+    color: #627481;
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* REVIEW ARTICLE & 3D MODELING */
+
+.research-section .framework-workstreams {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        115px
+        minmax(0, 1fr);
+    align-items: stretch;
+    gap: 14px;
+}
+
+.research-section .framework-workstream {
+    background: #ffffff;
+    border: 1px solid #c5d6de;
+    border-top: 3px solid #277381;
+    padding: 22px;
+    text-align: left;
+    min-width: 0;
+}
+
+.research-section .framework-workstream .framework-label {
+    color: #277381;
+}
+
+.research-section .framework-workstream h5 {
+    font-size: 22px;
+    color: #142d43;
+    line-height: 1.4;
+    min-height: 62px;
+    margin: 0 0 8px;
+}
+
+.research-section .workstream-subtitle {
+    color: #627481;
+    font-size: 12px;
+    margin: 0 0 18px;
+}
+
+.research-section .workstream-topics p {
+    font-size: 13px;
+    color: #536574;
+    line-height: 1.6;
+    padding: 9px 0;
+    margin: 0;
+    border-top: 1px solid #e2e9ed;
+}
+
+
+/* Literature-guided Research Design */
+
+.research-section .workstream-connection {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+}
+
+.research-section .workstream-connection > span {
+    color: #277381;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.research-section .workstream-arrow {
+    position: relative;
+    width: 75%;
+    height: 1px;
+    background: #277381;
+}
+
+.research-section .workstream-arrow::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    border-top: 1px solid #277381;
+    border-right: 1px solid #277381;
+    transform: rotate(45deg);
+}
+
+
+/* Integrated Interpretation */
+
+.research-section .framework-synthesis {
+    background: #277381;
+    color: #ffffff;
+    padding: 24px;
+    text-align: center;
+}
+
+.research-section .framework-synthesis .framework-label {
+    color: #cde4e9;
+}
+
+.research-section .framework-synthesis h5 {
+    color: #ffffff;
+    font-size: 24px;
+    margin: 10px 0 12px;
+}
+
+.research-section .framework-synthesis p {
+    color: #e0eff2;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 5px 0;
+}
+
+
+/* Research Communication */
+
+.research-section .framework-communication {
+    background: #ffffff;
+    border: 1px solid #c5d6de;
+    padding: 22px;
+    text-align: center;
+}
+
+.research-section .framework-communication .framework-label {
+    color: #277381;
+}
+
+.research-section .framework-communication h5 {
+    font-size: 22px;
+    color: #142d43;
+    margin: 10px 0 18px;
+}
+
+.research-section .communication-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.research-section .communication-grid > div {
+    background: #edf3f6;
+    padding: 15px 10px;
+}
+
+.research-section .communication-grid span {
+    color: #277381;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.research-section .communication-grid p {
+    color: #142d43;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+.research-section .framework-caption {
+    text-align: center;
+    font-size: 12px;
+    color: #7a8d99;
+    margin-top: 15px;
+}
+
+
+/* =========================================
+   06. EXPECTED OUTCOMES
+========================================= */
+
+.research-section .outcome-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px;
+    margin-top: 28px;
+}
+
+.research-section .outcome-item {
+    padding: 18px 0;
+    border-top: 1px solid #b8cdd5;
+}
+
+.research-section .outcome-item > span {
+    color: #277381;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.research-section .outcome-item h4 {
+    color: #142d43;
+    font-size: 20px;
+    line-height: 1.4;
+    margin: 12px 0;
+}
+
+.research-section .outcome-item p {
+    color: #627481;
+    font-size: 14px;
+    line-height: 1.8;
+    word-break: keep-all;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN — TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .research-section .objective-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .research-section .scope-grid,
+    .research-section .outcome-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .research-section .framework-project {
+        padding: 22px;
+    }
+
+    .research-section .framework-workstreams {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .research-section .framework-workstream h5 {
+        min-height: 0;
+    }
+
+    .research-section .workstream-connection {
+        padding: 8px 0;
+        gap: 8px;
+    }
+
+    .research-section .workstream-arrow {
+        width: 1px;
+        height: 28px;
+    }
+
+    .research-section .workstream-arrow::after {
+        right: -4px;
+        top: auto;
+        bottom: 0;
+        transform: rotate(135deg);
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN — MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .research-section {
+        padding: 55px 6%;
+    }
+
+    .research-section .research-block {
+        margin-top: 35px;
+        padding-top: 25px;
+    }
+
+    .research-section .research-block h3 {
+        font-size: 26px;
+    }
+
+    .research-section .research-body {
+        padding-left: 16px;
+    }
+
+    .research-section .question-item {
+        grid-template-columns: 50px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .research-section .objective-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .research-section .scope-grid,
+    .research-section .outcome-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .research-section .scope-content {
+        padding: 20px;
+    }
+
+    .research-section .scope-content h4 {
+        min-height: 0;
+    }
+
+    .research-section .framework-project {
+        padding: 15px;
+    }
+
+    .research-section .framework-project-heading h4 {
+        font-size: 27px;
+    }
+
+    .research-section .framework-foundation {
+        padding: 20px;
+    }
+
+    .research-section .framework-foundation h4 {
+        font-size: 20px;
+    }
+
+    .research-section .framework-workstream {
+        padding: 18px;
+    }
+
+    .research-section .communication-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+}
