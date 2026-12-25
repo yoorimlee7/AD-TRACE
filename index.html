@@ -146,6 +146,364 @@
             .atlas-analysis-links { grid-template-columns: 1fr; }
             .atlas-entry-meta { gap: 12px; }
         }
+        /* Review outline and public-facing methodology — existing palette and spacing. */
+        .adtrace-detail-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 26px;
+        }
+        .adtrace-detail-card {
+            min-width: 0;
+            padding: 22px 24px;
+            border: 1px solid #dce5eb;
+            border-top: 3px solid #277381;
+            border-radius: 4px;
+            background: #fff;
+        }
+        .adtrace-detail-card .detail-kicker,
+        .atlas-analysis-links .detail-kicker {
+            display: block;
+            color: #277381;
+            font-size: 12px;
+            line-height: 1.45;
+            font-weight: 600;
+            letter-spacing: .5px;
+            margin: 0 0 10px;
+        }
+        .adtrace-detail-card h3 {
+            color: #142d43;
+            font-size: 19px;
+            line-height: 1.45;
+            margin: 0 0 11px;
+            overflow-wrap: anywhere;
+        }
+        .adtrace-detail-card p:not(.detail-kicker),
+        .adtrace-method-summary p {
+            color: #536574;
+            font-size: 14px;
+            line-height: 1.85;
+            margin: 0;
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+        .review-section > .adtrace-detail-note {
+            font-family: inherit !important;
+            font-size: 14px !important;
+            margin: 18px 0 0;
+            color: #536574;
+        }
+        .adtrace-method-summary {
+            padding-top: 28px;
+            margin-top: 34px;
+            border-top: 1px solid #dce5eb;
+        }
+        .adtrace-method-summary h3 {
+            color: #142d43;
+            font-size: 20px;
+            line-height: 1.45;
+            margin: 26px 0 10px;
+        }
+        .adtrace-method-summary h3:first-child { margin-top: 0; }
+        .adtrace-coverage {
+            margin: 18px 0 26px;
+            border-top: 1px solid #dce5eb;
+        }
+        .adtrace-coverage > div {
+            display: grid;
+            grid-template-columns: minmax(96px, .22fr) minmax(0, 1fr);
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #dce5eb;
+        }
+        .adtrace-coverage dt { color: #277381; font-size: 13px; font-weight: 600; }
+        .adtrace-coverage dd { margin: 0; color: #536574; font-size: 14px; line-height: 1.55; }
+        .adtrace-text-link {
+            display: inline-block;
+            color: #277381;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 14px;
+            text-decoration: none;
+        }
+        .adtrace-text-link:hover { text-decoration: underline; }
+        .adtrace-source-links { display: flex; flex-wrap: wrap; gap: 8px 23px; }
+        .outputs-section .research-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (max-width: 650px) {
+            .adtrace-detail-grid, .outputs-section .research-grid { grid-template-columns: 1fr; }
+            .adtrace-detail-card { padding: 20px; }
+            .adtrace-coverage > div { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
+        }
+        /* Unified Brain Explorer and region-level coverage. */
+        #explorer .atlas-hip-levels {
+            margin-top: 28px;
+            padding-top: 22px;
+            border-top: 1px solid #395066;
+            scroll-margin-top: 145px;
+        }
+        #explorer .atlas-hip-levels h4 {
+            color: #e8f4f8;
+            margin: 0 0 12px;
+            font-size: 17px;
+            font-weight: 600;
+        }
+        #explorer .atlas-analysis-links { margin-top: 0; }
+        #explorer .atlas-analysis-links a {
+            border: 1px solid #405970;
+            border-top: 2px solid #8abed2;
+            background: #14283d;
+            min-width: 0;
+        }
+        #explorer .atlas-analysis-links a:hover,
+        #explorer .atlas-analysis-links a:focus-visible {
+            background: #1b364a;
+            border-color: #8abed2;
+            outline-offset: 3px;
+        }
+        #explorer .atlas-analysis-links h3 {
+            color: #eaf1f5;
+            overflow-wrap: break-word;
+        }
+        #explorer .atlas-analysis-links p { color: #b9cbd8; word-break: keep-all; overflow-wrap: break-word; }
+        #explorer .atlas-analysis-links span,
+        #explorer .atlas-interpret-link { color: #9fd6e4; }
+        .atlas-region-heading { margin: 38px 0 16px; }
+        .atlas-region-heading h3 { color: #edf5f8; font-size: 23px; margin: 0 0 8px; }
+        .atlas-region-heading p {
+            color: #b6c9d6; line-height: 1.7; font-size: 14px;
+            margin: 0; max-width: 850px; word-break: keep-all;
+        }
+        .atlas-region-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+        .atlas-region-card {
+            display: flex; flex-direction: column;
+            min-width: 0;
+            padding: 20px;
+            border: 1px solid #3b5067;
+            border-radius: 6px;
+            background: #0d1c30;
+        }
+        .region-card-top {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 7px 12px;
+            margin-bottom: 8px;
+        }
+        .region-card-top .atlas-region-code { margin: 0; }
+        .featured-region { justify-content: flex-start; margin-bottom: 8px; }
+        .atlas-region-status { color: #aabccc; font-size: 11px; letter-spacing: .2px; }
+        .atlas-region-status.available {
+            color: #a8eadb;
+            border: 1px solid #3a756d;
+            border-radius: 3px;
+            padding: 4px 7px;
+        }
+        .atlas-region-card h3 {
+            color: #e8f1f6; font-size: 19px; line-height: 1.4;
+            margin: 0 0 9px; overflow-wrap: break-word;
+        }
+        .atlas-region-card > p {
+            color: #b9cbd8; font-size: 13px; line-height: 1.7;
+            margin: 0 0 16px; word-break: keep-all;
+        }
+        .region-level-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 6px; margin-top: auto;
+        }
+        .region-level {
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            align-items: baseline; gap: 5px;
+            font-size: 12px; padding: 7px 9px; border-radius: 3px;
+            border: 1px solid #355b6d; background: #163043; color: #d1ecf2;
+        }
+        .region-level small { font-size: 10px; color: #b7d3dd; }
+        .region-level.not-provided { background: #111d2b; border-color: #344354; color: #97a5b2; }
+        .region-level.not-provided small { color: #97a5b2; }
+        @media (max-width: 950px) {
+            .atlas-region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 650px) {
+            .atlas-region-grid { grid-template-columns: 1fr; }
+            .atlas-region-card { padding: 18px; }
+        }
+        /* Review article: one-page manuscript reader with no public upload form. */
+        .review-reader {
+            width: 100%;
+            max-width: 1120px;
+            margin: 28px auto 0;
+            border: 1px solid #d6e2e8;
+            border-radius: 6px;
+            background: #e9eff2;
+            overflow: hidden;
+        }
+        .review-reader [hidden] { display: none !important; }
+        .review-reader-top {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            background: #fff;
+            padding: 11px 18px;
+            border-bottom: 1px solid #d6e2e8;
+        }
+        .review-reader-top a { color: #277381; font-size: 13px; font-weight: 600; }
+        .review-reader-top a:hover { text-decoration: underline; }
+        .review-reader-placeholder {
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 13px;
+            padding: 35px 22px;
+            text-align: center;
+            background: #f8fafb;
+            color: #277381;
+        }
+        .review-reader-placeholder h3 {
+            font-size: 20px;
+            color: #142d43;
+            margin: 0;
+            line-height: 1.4;
+        }
+        .review-reader-placeholder p {
+            color: #627481;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 0;
+            word-break: keep-all;
+        }
+        .review-reader-stage {
+            box-sizing: border-box;
+            min-height: 220px;
+            padding: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px;
+            touch-action: pan-y;
+        }
+        .review-reader-stage canvas {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            background: #fff;
+            box-shadow: 0 6px 20px #142d4329;
+            transform-origin: left center;
+        }
+        .review-reader-stage:focus-visible { outline: 2px solid #277381; outline-offset: -3px; }
+        .review-reader-controls {
+            display: grid;
+            grid-template-columns: 1fr minmax(60px, auto) 1fr;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 22px;
+            background: #fff;
+            border-top: 1px solid #d6e2e8;
+        }
+        .review-reader-controls button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            justify-content: center;
+            border: 1px solid #b8cbd4;
+            background: #fff;
+            color: #142d43;
+            font: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 4px;
+            padding: 10px 14px;
+            cursor: pointer;
+        }
+        .review-reader-controls button:first-child { justify-self: start; }
+        .review-reader-controls button:last-child { justify-self: end; }
+        .review-reader-controls button:hover:not(:disabled) { background: #edf4f6; border-color: #277381; }
+        .review-reader-controls button:focus-visible { outline: 2px solid #277381; outline-offset: 2px; }
+        .review-reader-controls button:disabled { opacity: .38; cursor: default; }
+        #reviewPdfCounter { color: #536574; font-size: 13px; white-space: nowrap; text-align: center; font-variant-numeric: tabular-nums; }
+        @media (max-width: 650px) {
+            .review-reader-placeholder { min-height: 245px; }
+            .review-reader-stage { padding: 12px; }
+            .review-reader-controls { padding: 12px; gap: 6px; }
+            .review-reader-controls button { padding: 10px; }
+        }
+        /* About: academic journey and review guidance, independent of individual profiles. */
+        .about-section .adtrace-journey { margin-top: 30px; }
+        .about-section .adtrace-journey > h3,
+        .about-section .adtrace-academic-guidance > h3 {
+            color: #142d43;
+            font-size: 24px;
+            line-height: 1.4;
+            margin: 0 0 12px;
+        }
+        .about-section .adtrace-journey > .journey-intro {
+            color: #536574; font-size: 15px; line-height: 1.85;
+            margin: 0 0 24px; max-width: 1000px;
+            word-break: keep-all; overflow-wrap: break-word;
+        }
+        .about-section .adtrace-journey-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;
+        }
+        .about-section .adtrace-term-card {
+            min-width: 0; padding: 25px;
+            background: #fff; border: 1px solid #d6e1e8;
+            border-top: 3px solid #8ba9b8; border-radius: 4px;
+            text-align: left;
+        }
+        .about-section .adtrace-term-card.current-term { border-top-color: #277381; }
+        .about-section .adtrace-term-card .journey-label {
+            color: #277381; font-weight: 600; font-size: 12px; letter-spacing: .7px;
+            line-height: 1.5; margin: 0 0 12px;
+        }
+        .about-section .adtrace-term-card h4 {
+            font-size: 22px; line-height: 1.35; color: #142d43; margin: 0 0 7px;
+            overflow-wrap: break-word;
+        }
+        .about-section .adtrace-term-card .journey-subtitle {
+            color: #536574; margin: 0 0 22px; font-size: 14px; line-height: 1.6;
+        }
+        .adtrace-term-topics { margin: 0; }
+        .adtrace-term-topics > div {
+            border-top: 1px solid #dce5eb; padding: 15px 0;
+        }
+        .adtrace-term-topics > div:last-child { padding-bottom: 0; }
+        .adtrace-term-topics dt { color: #142d43; font-size: 15px; line-height: 1.4; font-weight: 600; margin: 0 0 6px; }
+        .adtrace-term-topics dd {
+            margin: 0; color: #536574; font-size: 14px; line-height: 1.8;
+            word-break: keep-all; overflow-wrap: break-word;
+        }
+        .about-section .adtrace-academic-guidance {
+            border-top: 1px solid #d6e1e8; margin: 35px 0; padding-top: 28px;
+        }
+        .adtrace-guidance-card {
+            display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+            gap: 20px; align-items: center; padding: 22px 25px;
+            border: 1px solid #d6e1e8; border-left: 3px solid #277381;
+            background: #fff; border-radius: 4px;
+        }
+        .adtrace-guidance-card .adtrace-guidance-role {
+            color: #277381; font-size: 12px; font-weight: 600; margin: 0;
+            justify-self: end;
+        }
+        @media (max-width: 650px) {
+            .adtrace-guidance-card .adtrace-guidance-role { justify-self: start; }
+        }
+        .adtrace-guidance-card h4 { color: #142d43; font-size: 20px; line-height: 1.4; margin: 0 0 5px; }
+        .adtrace-guidance-card .adtrace-guidance-affiliation {
+            color: #627481; font-size: 14px; margin: 0;
+        }
+        .adtrace-guidance-card .adtrace-guidance-note {
+            color: #536574; font-size: 14px; line-height: 1.8;
+            margin: 0; word-break: keep-all; overflow-wrap: break-word;
+        }
+        @media (max-width: 650px) {
+            .about-section .adtrace-journey-grid,
+            .adtrace-guidance-card { grid-template-columns: 1fr; }
+            .about-section .adtrace-term-card,
+            .adtrace-guidance-card { padding: 20px; }
+        }
     </style>
 </head>
 
@@ -165,7 +523,6 @@
             <a href="#research">Research</a>
             <a href="#review">Review Article</a>
             <a href="#explorer">Brain Explorer</a>
-            <a href="#analysis">Spatial Analysis</a>
             <a href="#methodology">Methodology</a>
             <a href="#outputs">Research Outputs</a>
             <a href="#about">About</a>
@@ -405,15 +762,15 @@
 
                 <span>03</span>
 
-                <h4>Visualize</h4>
+                <h4>Evaluate</h4>
 
                 <p class="objective-subtitle">
-                    Neuropathology
+                    Research Technologies
                 </p>
 
                 <p>
-                    뇌 영상 및 조직 관찰 데이터를
-                    활용한 병리의 3차원 시각화
+                    뇌 영상화, 조직 관찰 및 공간 오믹스 기술의
+                    발전 과정과 분석 역량 및 한계 고찰
                 </p>
 
             </article>
@@ -429,8 +786,8 @@
                 </p>
 
                 <p>
-                    뇌 영역별 병리 분포와 공간적
-                    특성에 대한 탐색적 분석
+                    뇌 영역별 병리 차이와 기증자 간 변이,
+                    세포 구성 및 유전자 발현에 대한 탐색적 분석
                 </p>
 
             </article>
@@ -446,8 +803,8 @@
                 </p>
 
                 <p>
-                    분자·세포 수준의 이해와 공간적
-                    분석을 통합하여 학술적 시사점 도출
+                    해부학적 참조 모델과 분석 결과를 연계하여
+                    생물학적 의미와 치료 표적 탐색의 시사점 도출
                 </p>
 
             </article>
@@ -466,8 +823,7 @@
         <h3>Research Scope</h3>
 
         <p class="research-description">
-            Exploring disease mechanisms and expanding
-            the methodological perspective.
+            From disease mechanisms and therapeutic targets to research technologies and integrative analysis.
         </p>
 
         <div class="scope-grid">
@@ -654,16 +1010,17 @@
                         OBSERVATION TECHNOLOGIES
                     </span>
 
-                    <h4>Imaging &amp; Spatial Pathology</h4>
+                    <h4>Research Technologies</h4>
 
                     <p>
-                        뇌 영상, 조직 이미징 및 공간 오믹스
-                        기술을 활용한 병리 관찰 방법 고찰
+                        뇌 영상화, 조직 관찰, 단일핵 전사체 및 공간 오믹스
+                        기술의 발전과 분석 역량, 방법론적 한계 고찰
                     </p>
 
                     <div class="scope-keywords">
                         <span>MRI / PET</span>
                         <span>Tissue imaging</span>
+                        <span>snRNA-seq</span>
                         <span>Spatial omics</span>
                     </div>
 
@@ -678,11 +1035,11 @@
 
                 <div class="scope-image">
 
-                    <span>3D RECONSTRUCTION</span>
+                    <span>INTEGRATIVE ANALYSIS</span>
 
                     <img
                         src="images/brain-reconstruction.jpg"
-                        alt="Three-dimensional reconstruction of brain anatomy"
+                        alt="Anatomical reference mapping and integrated analysis"
                         loading="lazy"
                         onerror="this.hidden=true">
 
@@ -694,15 +1051,15 @@
                         DATA-BASED EXPLORATION
                     </span>
 
-                    <h4>3D Reconstruction &amp; Analysis</h4>
+                    <h4>Integrated Pathology &amp; Mapping</h4>
 
                     <p>
-                        병리 데이터의 3차원 재구성 및
-                        뇌 영역별 공간적 특성의 탐색적 분석
+                        기증자 간 변이와 영역별 병리 및 전사체 특성을 비교하고,
+                        3차원 해부학적 참조 모델과 실측 2D 공간 지도를 활용한 통합적 해석
                     </p>
 
                     <div class="scope-keywords">
-                        <span>Registration</span>
+                        <span>Reference mapping</span>
                         <span>3D visualization</span>
                         <span>Spatial analysis</span>
                     </div>
@@ -788,7 +1145,7 @@
                     <article class="framework-workstream">
 
                         <span class="framework-label">
-                            PART I
+                            LITERATURE REVIEW
                         </span>
 
                         <h5>Review Article</h5>
@@ -799,15 +1156,10 @@
 
                         <div class="workstream-topics">
 
-                            <p>Pathogenesis</p>
-
-                            <p>Therapeutic Targets</p>
-
-                            <p>Imaging &amp; Observation Technologies</p>
-
-                            <p>Spatial Neuropathology</p>
-
-                            <p>Scientific Rationale for 3D Reconstruction</p>
+                            <p>Part 1 · Molecular and Cellular Pathogenesis</p>
+                            <p>Part 2 · Therapeutic Targets and Current Challenges</p>
+                            <p>Part 3 · Technological Advances and Limitations</p>
+                            <p>Part 4 · Integrative Approaches and Future Perspectives</p>
 
                         </div>
 
@@ -833,10 +1185,10 @@
                     <article class="framework-workstream">
 
                         <span class="framework-label">
-                            PART II
+                            DATA ANALYSIS
                         </span>
 
-                        <h5>3D Neuropathological Modeling</h5>
+                        <h5>Spatial Neuropathology &amp; Visualization</h5>
 
                         <p class="workstream-subtitle">
                             Data-based Exploration
@@ -844,15 +1196,11 @@
 
                         <div class="workstream-topics">
 
-                            <p>Data Selection</p>
-
-                            <p>Data Processing</p>
-
-                            <p>3D Reconstruction</p>
-
-                            <p>Interactive Visualization</p>
-
-                            <p>Exploratory Spatial Analysis</p>
+                            <p>Level 1 · Regional Pathology</p>
+                            <p>Level 2 · Subregional Pathology</p>
+                            <p>Level 3A · Transcriptomic Analysis</p>
+                            <p>Level 3B · Spatial Transcriptomic Exploration</p>
+                            <p>Interactive 3D Reference Mapping</p>
 
                         </div>
 
@@ -875,8 +1223,8 @@
                     <h5>Integrated Interpretation</h5>
 
                     <p>
-                        Molecular Mechanisms &amp;
-                        Spatial Characteristics
+                        Molecular Mechanisms, Regional Differences &amp;
+                        Interindividual Variation
                     </p>
 
                     <p>
@@ -927,7 +1275,7 @@
         </div>
 
         <p class="framework-caption">
-            Proposed research framework of the AD-TRACE Project.
+            Research framework of the AD-TRACE Project.
         </p>
 
     </div>
@@ -950,9 +1298,8 @@
                 <h4>Review Article</h4>
 
                 <p>
-                    발병 기전, 치료 표적, 병리 관찰 기술
-                    및 공간적 특성을 통합적으로 고찰한
-                    리뷰 논문
+                    병리 기전, 치료 표적, 연구 기술의 발전과 한계,
+                    통합적 연구 접근법을 고찰한 리뷰 논문
                 </p>
 
             </article>
@@ -961,11 +1308,11 @@
 
                 <span>02</span>
 
-                <h4>Interactive 3D Brain Model</h4>
+                <h4>Interactive 3D Atlas</h4>
 
                 <p>
-                    뇌 구조와 주요 병리적 특성을
-                    탐색할 수 있는 인터랙티브 3차원 모델
+                    해부학적 참조 모델에 영역별 분석 결과를
+                    연계한 인터랙티브 3차원 Atlas
                 </p>
 
             </article>
@@ -977,8 +1324,8 @@
                 <h4>Spatial Analysis</h4>
 
                 <p>
-                    활용 가능한 병리 데이터를 기반으로 한
-                    공간적 특성의 탐색적 분석 및 시각화
+                    정량 병리, 세포 구성 및 유전자 발현과
+                    실측 공간 좌표의 탐색적 분석
                 </p>
 
             </article>
@@ -1031,37 +1378,51 @@
         <!-- REVIEW ARTICLE -->
 
         <section class="review-section" id="review">
-
             <p class="section-label">LITERATURE REVIEW</p>
-
             <h2>Review Article</h2>
 
-            <p>
-                Integrating therapeutic target research
-                with imaging technologies and spatial
-                neuropathological analysis.
-            </p>
-
-            <span class="status">In preparation</span>
-
+            <div class="review-reader" id="reviewReader" aria-label="Review article PDF reader">
+                <div class="review-reader-top" id="reviewReaderTop" hidden>
+                    <a id="reviewPdfOpen" href="review-article.pdf" target="_blank" rel="noopener noreferrer">Open PDF ↗</a>
+                </div>
+                <div class="review-reader-placeholder" id="reviewPdfStatus" role="status" aria-live="polite">
+                    <svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 9c6-1 11 0 15 4 4-4 9-5 15-4v28c-6-1-11 0-15 4-4-4-9-5-15-4zM24 13v28"/>
+                        <path d="M14 16c3 0 5 1 6 2m-6 4c3 0 5 1 6 2m8-6c2-1 4-2 6-2m-6 8c2-1 4-2 6-2"/>
+                    </svg>
+                    <h3 id="reviewPdfStatusTitle">Manuscript in preparation</h3>
+                    <p id="reviewPdfStatusText" lang="ko">리뷰 논문 원문은 작성 및 검토가 완료된 후 공개한다.</p>
+                </div>
+                <div class="review-reader-stage" id="reviewPdfStage" hidden tabindex="0" aria-label="PDF page. Use left and right arrow keys to turn pages.">
+                    <canvas id="reviewPdfCanvas" role="img" aria-label="Review article page"></canvas>
+                </div>
+                <div class="review-reader-controls" id="reviewPdfControls" hidden>
+                    <button type="button" id="reviewPdfPrev" aria-label="Previous page">← <span>Previous</span></button>
+                    <span id="reviewPdfCounter" aria-live="polite" aria-atomic="true">1 / 1</span>
+                    <button type="button" id="reviewPdfNext" aria-label="Next page"><span>Next</span> →</button>
+                </div>
+            </div>
         </section>
 
 
-        <!-- BRAIN EXPLORER -->
+        <!-- BRAIN EXPLORER · INTEGRATED REGIONAL ATLAS -->
 
         <section class="explorer-section" id="explorer">
-            <p class="section-label">INTERACTIVE VISUALIZATION</p>
-            <h2>3D Brain Explorer</h2>
-            <p>Regional neuropathology mapped onto anatomical reference models.</p>
+            <p class="section-label">INTERACTIVE NEUROPATHOLOGY ATLAS</p>
+            <h2>Brain Explorer</h2>
+            <p lang="ko">뇌 영역별 병리 정량 분석, 전사체 및 공간 지도를 하나의 Atlas에서 탐색한다. HIP의 탐색적 분석을 먼저 제공하며 다른 영역은 결과 통합 후 추가한다.</p>
 
             <div id="explorer-container" class="atlas-directory">
-                <article class="atlas-entry" lang="en">
+                <article class="atlas-entry" lang="en" data-region="HIP">
                     <div class="atlas-entry-main">
-                        <p class="atlas-region-code">HIP</p>
+                        <div class="region-card-top featured-region">
+                            <p class="atlas-region-code">HIP</p>
+                            <span class="atlas-region-status available">Exploratory analysis available</span>
+                        </div>
                         <h3>Hippocampus</h3>
                         <p class="atlas-entry-description" lang="ko">
-                            해마의 3차원 참조 표면을 기반으로 세부 영역의 병리 지표와
-                            임상군 간 차이, 전사체 및 공간 분포를 탐색한다.
+                            해마의 해부학적 3D 참조 표면과 영역별 정량 병리, 임상군 비교,
+                            전사체 분석 및 실측 2D 공간 지도를 연계하여 제공한다.
                         </p>
                         <a class="atlas-open" href="hip-atlas.html">
                             Open Hippocampus Atlas <span aria-hidden="true">→</span>
@@ -1070,68 +1431,192 @@
                     <dl class="atlas-entry-meta">
                         <div><dt>14</dt><dd>Pathological ROIs</dd></div>
                         <div><dt>5</dt><dd>Pathology markers</dd></div>
-                        <div><dt>132,120</dt><dd>Spatial records</dd></div>
+                        <div><dt>132,120</dt><dd>Spatial reference records</dd></div>
                         <div><dt>SEA-AD</dt><dd>Data source</dd></div>
                     </dl>
                 </article>
+
+                <!-- Keep #analysis as a compatibility anchor for previously shared links. -->
+                <div class="atlas-hip-levels" id="analysis">
+                    <h4>Hippocampus Analysis</h4>
+                    <div class="atlas-analysis-links" aria-label="Hippocampus analysis levels">
+                        <a href="hip-atlas.html#pathology">
+                            <span class="detail-kicker">LEVEL 1</span>
+                            <h3>Regional Pathology</h3>
+                            <p lang="ko">Grey matter 병리 지표의 Control–AD 차이와 기증자별 분포</p>
+                            <span>View analysis →</span>
+                        </a>
+                        <a href="hip-atlas.html#subregions">
+                            <span class="detail-kicker">LEVEL 2</span>
+                            <h3>Subregional Pathology</h3>
+                            <p lang="ko">해마 세부 ROI에 동일 분석법을 적용한 병리 특성 비교</p>
+                            <span>View subregions →</span>
+                        </a>
+                        <a href="hip-atlas.html#transcriptomics">
+                            <span class="detail-kicker">LEVEL 3A</span>
+                            <h3>Transcriptomic Analysis</h3>
+                            <p lang="ko">상대 핵 구성비, 후보 유전자 발현 및 병리와의 연관성</p>
+                            <span>View analysis →</span>
+                        </a>
+                        <a href="hip-atlas.html#spatial">
+                            <span class="detail-kicker">LEVEL 3B</span>
+                            <h3>Spatial Transcriptomic Exploration</h3>
+                            <p lang="ko">실측 2D 좌표 기반 세포 유형 및 유전자 신호의 분포</p>
+                            <span>View spatial map →</span>
+                        </a>
+                    </div>
+                    <a class="adtrace-text-link atlas-interpret-link" href="hip-atlas.html#interpretation">Biological Interpretation &amp; Limitations →</a>
+                </div>
                 <p class="atlas-entry-note" lang="ko">
-                    Exploratory Analysis 표준 해부학적 3D 모델을 기반으로 연구 데이터를 시각화하였다. 개별 환자의 뇌를 직접 재구성한 모델은 아니다.
+                    해부학적 3D 참조 모델에 정량 병리 결과를 연결한 시각화이다.
+                    개별 기증자의 뇌를 직접 재구성하거나 실측 공간 좌표를 3D 표면과 정합한 모델은 아니다.
                 </p>
             </div>
-        </section>
 
-
-        <!-- SPATIAL ANALYSIS -->
-
-        <section class="analysis-section" id="analysis">
-            <p class="section-label">QUANTITATIVE RESEARCH</p>
-            <h2>Spatial Analysis</h2>
-            <p>Regional and subregional neuropathology, cellular profiles and spatial transcriptomics.</p>
-
-            <div class="atlas-analysis-links">
-                <a href="hip-atlas.html#pathology">
-                    <h3>Neuropathology</h3>
-                    <p lang="ko">Control–AD 병리 비교 및 기증자 간 분포</p>
-                    <span>View analysis →</span>
-                </a>
-                <a href="hip-atlas.html#interpretation">
-                    <h3>Biological Interpretation</h3>
-                    <p lang="ko">세부 영역별 결과 해석과 연구 한계</p>
-                    <span>View findings →</span>
-                </a>
-                <a href="hip-atlas.html#transcriptomics">
-                    <h3>Transcriptomics</h3>
-                    <p lang="ko">세포 유형별 구성비 및 유전자 발현</p>
-                    <span>View analysis →</span>
-                </a>
-                <a href="hip-atlas.html#spatial">
-                    <h3>Spatial Transcriptomics</h3>
-                    <p lang="ko">실측 2D 세포 분포 및 유전자 신호 지도</p>
-                    <span>View spatial map →</span>
-                </a>
+            <div class="atlas-region-heading">
+                <h3>Additional Brain Regions</h3>
+                <p lang="ko">현재 확보한 데이터에 따른 분석 범위이다. Planned는 통합 예정인 분석, N/A는 이번 데이터셋에서 해당 수준의 자료가 제공되지 않는 경우를 의미한다.</p>
             </div>
-            <p class="atlas-analysis-note" lang="ko">HIP 예비 분석 · v0.3. 다른 뇌 영역은 분석 완료 후 추가한다.</p>
+            <div class="atlas-region-grid" aria-label="Brain regions in preparation">
+                <article class="atlas-region-card" data-region="MTG">
+                    <div class="region-card-top">
+                        <span class="atlas-region-code">MTG</span>
+                        <span class="atlas-region-status">In preparation</span>
+                    </div>
+                    <h3>Middle Temporal Gyrus</h3>
+                    <p lang="ko">5개 세부 ROI · 기증자 및 절편별 공간 지도</p>
+                    <div class="region-level-grid" aria-label="MTG planned analysis coverage">
+                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level covered">Level 2<small>Planned</small></span>
+                        <span class="region-level covered">Level 3A<small>Planned</small></span>
+                        <span class="region-level covered">Level 3B<small>Planned</small></span>
+                    </div>
+                </article>
+                <article class="atlas-region-card" data-region="MEC">
+                    <div class="region-card-top">
+                        <span class="atlas-region-code">MEC</span>
+                        <span class="atlas-region-status">In preparation</span>
+                    </div>
+                    <h3>Medial Entorhinal Cortex</h3>
+                    <p lang="ko">2개 세부 ROI · 실측 2D 참조 지도</p>
+                    <div class="region-level-grid" aria-label="MEC planned analysis coverage">
+                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level covered">Level 2<small>Planned</small></span>
+                        <span class="region-level covered">Level 3A<small>Planned</small></span>
+                        <span class="region-level covered">Level 3B<small>Planned</small></span>
+                    </div>
+                </article>
+                <article class="atlas-region-card" data-region="STG">
+                    <div class="region-card-top">
+                        <span class="atlas-region-code">STG</span>
+                        <span class="atlas-region-status">In preparation</span>
+                    </div>
+                    <h3>Superior Temporal Gyrus</h3>
+                    <p lang="ko">영역 병리 및 단일핵 전사체</p>
+                    <div class="region-level-grid" aria-label="STG planned analysis coverage">
+                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level not-provided">Level 2<small>N/A</small></span>
+                        <span class="region-level covered">Level 3A<small>Planned</small></span>
+                        <span class="region-level not-provided">Level 3B<small>N/A</small></span>
+                    </div>
+                </article>
+                <article class="atlas-region-card" data-region="DFC">
+                    <div class="region-card-top">
+                        <span class="atlas-region-code">DFC</span>
+                        <span class="atlas-region-status">In preparation</span>
+                    </div>
+                    <h3>Dorsal Prefrontal Cortex (A9)</h3>
+                    <p lang="ko">5개 세부 ROI · 단일핵 전사체</p>
+                    <div class="region-level-grid" aria-label="DFC planned analysis coverage">
+                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level covered">Level 2<small>Planned</small></span>
+                        <span class="region-level covered">Level 3A<small>Planned</small></span>
+                        <span class="region-level not-provided">Level 3B<small>N/A</small></span>
+                    </div>
+                </article>
+                <article class="atlas-region-card" data-region="V1C">
+                    <div class="region-card-top">
+                        <span class="atlas-region-code">V1C</span>
+                        <span class="atlas-region-status">In preparation</span>
+                    </div>
+                    <h3>Primary Visual Cortex</h3>
+                    <p lang="ko">영역 병리 및 단일핵 전사체</p>
+                    <div class="region-level-grid" aria-label="V1C planned analysis coverage">
+                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level not-provided">Level 2<small>N/A</small></span>
+                        <span class="region-level covered">Level 3A<small>Planned</small></span>
+                        <span class="region-level not-provided">Level 3B<small>N/A</small></span>
+                    </div>
+                </article>
+                <article class="atlas-region-card" data-region="ESOC">
+                    <div class="region-card-top">
+                        <span class="atlas-region-code">ESOC</span>
+                        <span class="atlas-region-status">In preparation</span>
+                    </div>
+                    <h3>Extrastriate Occipital Cortex</h3>
+                    <p lang="ko">영역 단위 정량 병리</p>
+                    <div class="region-level-grid" aria-label="ESOC planned analysis coverage">
+                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level not-provided">Level 2<small>N/A</small></span>
+                        <span class="region-level not-provided">Level 3A<small>N/A</small></span>
+                        <span class="region-level not-provided">Level 3B<small>N/A</small></span>
+                    </div>
+                </article>
+            </div>
         </section>
-
 
         <!-- METHODOLOGY -->
 
         <section class="methodology-section" id="methodology">
-
             <p class="section-label">RESEARCH METHODS</p>
-
             <h2>Methodology</h2>
+            <p lang="ko">Seattle Alzheimer’s Disease Brain Cell Atlas (SEA-AD)의 공개 자료를 활용하여 영역별 병리 특성, 기증자 간 변이 및 임상 집단 간 차이를 비교한다. 데이터 유형별 공통 분석 프로토콜을 적용한다.</p>
 
-            <p>
-                Imaging technologies, data sources,
-                three-dimensional reconstruction,
-                and spatial analysis methods.
-            </p>
+            <div class="adtrace-detail-grid" aria-label="Standardized analysis workflow">
+                <article class="adtrace-detail-card">
+                    <p class="detail-kicker">LEVEL 1 · REGIONAL PATHOLOGY</p>
+                    <h3>Quantitative Neuropathology</h3>
+                    <p lang="ko">Aβ (6E10), pTau (AT8), IBA1, GFAP 및 NeuN의 정량 병리 지표를 기증자 단위로 비교한다. 임상 Control–AD 집단의 차이와 분포를 평가한다.</p>
+                </article>
+                <article class="adtrace-detail-card">
+                    <p class="detail-kicker">LEVEL 2 · SUBREGIONAL PATHOLOGY</p>
+                    <h3>Subregional Comparison</h3>
+                    <p lang="ko">세부 ROI 자료가 제공되는 영역에 Level 1과 동일한 병리 분석법을 적용하여 국소적 병리 특성을 탐색한다. 측정되지 않은 ROI의 값을 추정하지 않는다.</p>
+                </article>
+                <article class="adtrace-detail-card">
+                    <p class="detail-kicker">LEVEL 3A · TRANSCRIPTOMIC ANALYSIS</p>
+                    <h3>Donor-level Pseudobulk</h3>
+                    <p lang="ko">단일핵 RNA sequencing (snRNA-seq) 기반 기증자별 pseudobulk 자료에서 세포 유형별 상대 핵 구성비와 후보 유전자 발현을 비교하고, 병리 지표와의 연관성을 평가한다. 분석은 영역별 library preparation을 고려한다.</p>
+                </article>
+                <article class="adtrace-detail-card">
+                    <p class="detail-kicker">LEVEL 3B · SPATIAL TRANSCRIPTOMICS</p>
+                    <h3>Measured Spatial Coordinates</h3>
+                    <p lang="ko">실측 2D 좌표에서 세포 유형과 측정 유전자 신호의 분포를 시각화한다. HIP와 MEC는 기증자 정보가 없는 참조 지도이며, MTG는 기증자·절편별 분포를 기술적으로 분석한다.</p>
+                </article>
+            </div>
 
-            <span class="status">In preparation</span>
+            <div class="adtrace-method-summary">
+                <h3>Common Analytical Principles</h3>
+                <p lang="ko">기증자를 독립적인 비교 단위로 설정한다. 병리 분석에는 Mann–Whitney U 검정, rank-biserial 효과크기, bootstrap 95% 신뢰구간, BY 다중검정 보정 및 공변량을 고려한 민감도 분석을 적용한다. 측정값의 분포와 효과크기를 함께 해석하며, 임상 Control군을 무병리군으로 간주하지 않는다.</p>
 
+                <h3>Data Availability</h3>
+                <p lang="ko">동일한 분석 원칙을 적용하되, 각 Level은 해당 데이터가 제공되는 영역에서만 수행한다. 아래는 현재 연구에 확보한 자료의 범위이며 결과 공개 여부와는 구분된다.</p>
+                <dl class="adtrace-coverage">
+                    <div><dt>Level 1</dt><dd>HIP · MTG · MEC · STG · DFC · V1C · ESOC</dd></div>
+                    <div><dt>Level 2</dt><dd>HIP · MTG · MEC · DFC</dd></div>
+                    <div><dt>Level 3A</dt><dd>HIP · MTG · MEC · STG · DFC · V1C</dd></div>
+                    <div><dt>Level 3B</dt><dd>HIP · MEC · MTG</dd></div>
+                </dl>
+
+                <h3>Reference Mapping &amp; Interpretation</h3>
+                <p lang="ko">정량 병리 및 전사체 분석 결과를 해부학적 영역 정보에 연계하고, 개별 결과와 한계를 함께 제공한다. 실측 공간전사체 좌표는 원래의 2D 지도에서 해석하며 환자별 3D 재구성으로 간주하지 않는다. 관찰된 연관성은 치료 표적의 후속 검증 가설을 제안하기 위한 근거로 활용하며, 인과관계나 치료 효과로 해석하지 않는다.</p>
+                <div class="adtrace-source-links">
+                    <a class="adtrace-text-link" href="https://brain-map.org/consortia/sea-ad/our-data" target="_blank" rel="noopener noreferrer">SEA-AD Data &amp; Downloads ↗</a>
+                    <a class="adtrace-text-link" href="https://github.com/yoorimlee7/AD-TRACE/blob/main/DATA_SOURCES.md" target="_blank" rel="noopener noreferrer">Data Sources &amp; Attribution ↗</a>
+                    <a class="adtrace-text-link" href="hip-atlas.html#sources">HIP Analysis Methods →</a>
+                </div>
+            </div>
         </section>
-
 
         <!-- RESEARCH OUTPUTS -->
 
@@ -1158,6 +1643,12 @@
                     <p>In preparation</p>
                 </article>
 
+                <article class="research-card">
+                    <h3>Integrated Web Platform</h3>
+                    <p lang="ko">HIP 탐색적 분석과 인터랙티브 Atlas 제공 중. 다른 영역은 통합 후 추가 예정.</p>
+                    <a class="adtrace-text-link" href="hip-atlas.html">Open HIP Atlas →</a>
+                </article>
+
             </div>
 
         </section>
@@ -1179,80 +1670,60 @@
 
             <!-- OUR RESEARCH JOURNEY -->
 
-            <div class="research-journey">
-
-                <p class="section-label">
-                    OUR RESEARCH JOURNEY
-                </p>
-
+            <div class="research-journey adtrace-journey">
                 <h3>From Study to Research</h3>
-
                 <p class="journey-intro" lang="ko">
-                    BCSC Term 1에서 진행한 알츠하이머병의
-                    분자·세포 기전과 신경회로 변화에 관한
-                    스터디를 기반으로, Term 2에서는
-                    AD-TRACE Project: From Pathogenesis
-                    to Therapeutic Exploration이라는
-                    심화 연구 프로젝트를 진행합니다.
+                    BCSC의 Term 1 스터디에서 구축한 알츠하이머병의 분자·세포 및 신경회로 수준의 이해를
+                    Term 2의 문헌 연구와 공개 데이터 기반 분석으로 확장한다.
+                    학술적 질문을 중심으로 선행연구, 실제 병리 자료 및 시각화 결과를 연결하는 것이 AD-TRACE Project의 연구 방향이다.
                 </p>
 
-                <div class="journey-timeline">
+                <div class="journey-timeline adtrace-journey-grid">
 
                     <!-- TERM 1 -->
+                    <article class="journey-item adtrace-term-card">
+                        <p class="journey-label">TERM 1 · FOUNDATIONAL STUDY</p>
+                        <h4>Understanding Alzheimer’s Disease</h4>
+                        <p class="journey-subtitle" lang="ko">알츠하이머병의 분자·세포 기전과 신경회로 변화</p>
 
-                    <div class="journey-item">
-
-                        <p class="journey-label">
-                            TERM 1 · FOUNDATIONAL STUDY
-                        </p>
-
-                        <h4>
-                            Understanding Alzheimer's Disease
-                        </h4>
-
-                        <p lang="ko">
-                            알츠하이머병의 분자·세포 기전과
-                            신경회로 변화
-                        </p>
-
-                        <p lang="ko">
-                            알츠하이머병의 발병 및 진행에
-                            관여하는 분자·세포 수준의 기전과
-                            신경회로의 변화에 대한 학술적
-                            이해를 구축하는 스터디
-                        </p>
-
-                    </div>
-
+                        <dl class="adtrace-term-topics">
+                            <div>
+                                <dt>Molecular &amp; Cellular Mechanisms</dt>
+                                <dd lang="ko">Aβ 및 Tau 병리, 신경염증, 유전자 조절 이상 등 질환의 발병과 진행에 관여하는 주요 분자·세포 기전을 학습하였다.</dd>
+                            </div>
+                            <div>
+                                <dt>Neural Circuit Changes</dt>
+                                <dd lang="ko">신경세포와 시냅스 기능 이상 및 신경회로의 변화가 인지 기능 장애와 어떻게 연결되는지 고찰하였다.</dd>
+                            </div>
+                            <div>
+                                <dt>Therapeutic Targets</dt>
+                                <dd lang="ko">주요 병리 기전에 기반한 치료 표적과 연구 전략을 살펴보고 심화 연구의 학술적 배경을 마련하였다.</dd>
+                            </div>
+                        </dl>
+                    </article>
 
                     <!-- TERM 2 -->
-
-                    <div class="journey-item current-term">
-
-                        <p class="journey-label">
-                            TERM 2 · ADVANCED RESEARCH
-                        </p>
-
+                    <article class="journey-item current-term adtrace-term-card">
+                        <p class="journey-label">TERM 2 · ADVANCED RESEARCH</p>
                         <h4>AD-TRACE Project</h4>
+                        <p class="journey-subtitle">From Pathogenesis to Therapeutic Exploration</p>
 
-                        <p class="journey-subtitle">
-                            From Pathogenesis to
-                            Therapeutic Exploration
-                        </p>
-
-                        <p lang="ko">
-                            Term 1에서 구축한 학술적 이해를
-                            바탕으로 문헌 연구, 3차원 병리
-                            시각화 및 공간적 분석을 통해
-                            알츠하이머병의 병리적 특성과
-                            치료적 가능성을 탐구하는
-                            심화 연구 프로젝트
-                        </p>
-
-                    </div>
-
+                        <dl class="adtrace-term-topics">
+                            <div>
+                                <dt>Literature Review</dt>
+                                <dd lang="ko">병리 기전과 치료 표적을 연구 기술의 발전 및 한계와 연결하고, 통합적 연구 접근법의 필요성을 고찰한다.</dd>
+                            </div>
+                            <div>
+                                <dt>Data-based Research</dt>
+                                <dd lang="ko">공개 SEA-AD 자료를 공통 분석 방법에 따라 분석하여 뇌 영역별 병리 특성, 기증자 간 변이 및 임상 Control–AD 집단 간 차이를 탐색한다.</dd>
+                            </div>
+                            <div>
+                                <dt>Integrated Atlas &amp; Research Communication</dt>
+                                <dd lang="ko">정량 분석과 공간 정보를 해부학적 참조 모델 및 실측 2D 지도에 연계하고, 웹사이트·학술 포스터·발표를 통해 연구 결과와 한계를 공유한다.</dd>
+                            </div>
+                        </dl>
+                    </article>
                 </div>
-
             </div>
 
 
@@ -1312,15 +1783,6 @@
                             <p>생물학과</p>
                         </div>
 
-                        <div class="team-information">
-
-                            <h4>Research Interests</h4>
-                            <p>To be updated</p>
-
-                            <h4>Project Contributions</h4>
-                            <p>To be updated</p>
-
-                        </div>
 
                     </article>
 
@@ -1363,15 +1825,6 @@
                             <p>수의학과</p>
                         </div>
 
-                        <div class="team-information">
-
-                            <h4>Research Interests</h4>
-                            <p>To be updated</p>
-
-                            <h4>Project Contributions</h4>
-                            <p>To be updated</p>
-
-                        </div>
 
                     </article>
 
@@ -1414,15 +1867,6 @@
                             <p>바이오시스템의과학부</p>
                         </div>
 
-                        <div class="team-information">
-
-                            <h4>Research Interests</h4>
-                            <p>To be updated</p>
-
-                            <h4>Project Contributions</h4>
-                            <p>To be updated</p>
-
-                        </div>
 
                     </article>
 
@@ -1465,20 +1909,24 @@
                             <p>생명과학과</p>
                         </div>
 
-                        <div class="team-information">
-
-                            <h4>Research Interests</h4>
-                            <p>To be updated</p>
-
-                            <h4>Project Contributions</h4>
-                            <p>To be updated</p>
-
-                        </div>
 
                     </article>
 
                 </div>
 
+            </div>
+
+
+            <!-- REVIEW ARTICLE GUIDANCE -->
+            <div class="adtrace-academic-guidance">
+                <h3>Academic Guidance</h3>
+                <div class="adtrace-guidance-card">
+                    <div>
+                        <h4 lang="ko">김상준 교수</h4>
+                        <p class="adtrace-guidance-affiliation" lang="ko">충북대학교 생물학과</p>
+                    </div>
+                    <p class="adtrace-guidance-role">Manuscript Review · Planned</p>
+                </div>
             </div>
 
 
@@ -1783,6 +2231,184 @@
                 </svg>
             `;
         });
+    })();
+</script>
+
+<script>
+    // The finalized manuscript is published by adding review-article.pdf beside index.html.
+    // PDF.js is loaded only when the document exists; the original PDF remains directly accessible.
+    (() => {
+        const reader = document.getElementById('reviewReader');
+        if (!reader) return;
+        const status = document.getElementById('reviewPdfStatus');
+        const title = document.getElementById('reviewPdfStatusTitle');
+        const message = document.getElementById('reviewPdfStatusText');
+        const stage = document.getElementById('reviewPdfStage');
+        const canvas = document.getElementById('reviewPdfCanvas');
+        const controls = document.getElementById('reviewPdfControls');
+        const toolbar = document.getElementById('reviewReaderTop');
+        const prev = document.getElementById('reviewPdfPrev');
+        const next = document.getElementById('reviewPdfNext');
+        const counter = document.getElementById('reviewPdfCounter');
+        const pdfUrl = new URL('review-article.pdf', document.baseURI);
+        // Pin both the library and worker to the same published PDF.js version.
+        const base = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/';
+        let pdf = null;
+        let current = 1;
+        let rendering = false;
+        let attempted = false;
+        let lastWidth = 0;
+        let resizePending = false;
+        let swipe = null;
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function fallback() {
+            controls.hidden = true;
+            stage.hidden = true;
+            status.hidden = false;
+            title.textContent = 'PDF preview unavailable';
+            message.textContent = 'PDF 원문 열기를 통해 논문을 확인할 수 있다.';
+        }
+
+        function syncControls() {
+            prev.disabled = rendering || !pdf || current <= 1;
+            next.disabled = rendering || !pdf || current >= (pdf ? pdf.numPages : 1);
+            stage.setAttribute('aria-busy', String(rendering));
+            if (pdf) counter.textContent = current + ' / ' + pdf.numPages;
+        }
+
+        async function showPage(number, direction = 0) {
+            if (!pdf || rendering || number < 1 || number > pdf.numPages) return;
+            rendering = true;
+            syncControls();
+            try {
+                // Stage is made visible before measuring its available width.
+                stage.hidden = false;
+                const style = getComputedStyle(stage);
+                const width = Math.max(1, stage.clientWidth -
+                    parseFloat(style.paddingLeft || '0') -
+                    parseFloat(style.paddingRight || '0'));
+                lastWidth = Math.round(stage.clientWidth);
+                const page = await pdf.getPage(number);
+                const original = page.getViewport({ scale: 1 });
+                const viewport = page.getViewport({ scale: Math.min(width, 880) / original.width });
+                const ratio = Math.min(window.devicePixelRatio || 1, 2,
+                    Math.sqrt(12000000 / (viewport.width * viewport.height)));
+                canvas.width = Math.max(1, Math.round(viewport.width * ratio));
+                canvas.height = Math.max(1, Math.round(viewport.height * ratio));
+                canvas.style.width = Math.round(viewport.width) + 'px';
+                canvas.style.height = 'auto';
+                const context = canvas.getContext('2d', { alpha: false });
+                await page.render({
+                    canvasContext: context,
+                    transform: [ratio, 0, 0, ratio, 0, 0],
+                    viewport: viewport
+                }).promise;
+                current = number;
+                canvas.setAttribute('aria-label', 'Review article, page ' + current + ' of ' + pdf.numPages);
+                status.hidden = true;
+                controls.hidden = false;
+                if (direction && !motion.matches && typeof canvas.animate === 'function') {
+                    canvas.getAnimations().forEach(a => a.cancel());
+                    canvas.animate([
+                        { transform: 'translateX(' + (direction > 0 ? '12px' : '-12px') + ') rotateY(' + (direction > 0 ? '-8deg' : '8deg') + ')', opacity: .45 },
+                        { transform: 'translateX(0) rotateY(0deg)', opacity: 1 }
+                    ], { duration: 250, easing: 'ease-out' });
+                }
+            } catch (error) {
+                // Leave direct access to the PDF intact if canvas rendering fails.
+                console.warn('Review PDF preview:', error);
+                fallback();
+                pdf = null;
+            } finally {
+                rendering = false;
+                syncControls();
+                if (resizePending && pdf && Math.abs(stage.clientWidth - lastWidth) > 2) {
+                    resizePending = false;
+                    showPage(current);
+                } else {
+                    resizePending = false;
+                }
+            }
+        }
+
+        function go(direction) {
+            if (!pdf || rendering) return;
+            showPage(current + direction, direction);
+        }
+
+        prev.addEventListener('click', () => go(-1));
+        next.addEventListener('click', () => go(1));
+        stage.addEventListener('keydown', (e) => {
+            if (!pdf) return;
+            if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+        });
+        stage.addEventListener('touchstart', (e) => {
+            if (e.touches.length !== 1) { swipe = null; return; }
+            swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }, { passive: true });
+        stage.addEventListener('touchcancel', () => { swipe = null; }, { passive: true });
+        stage.addEventListener('touchend', (e) => {
+            if (!swipe || e.changedTouches.length !== 1) { swipe = null; return; }
+            const dx = e.changedTouches[0].clientX - swipe.x;
+            const dy = e.changedTouches[0].clientY - swipe.y;
+            swipe = null;
+            if (Math.abs(dx) > 55 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
+        }, { passive: true });
+
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(() => {
+                if (!pdf || stage.hidden || Math.abs(stage.clientWidth - lastWidth) <= 2) return;
+                if (rendering) resizePending = true;
+                else showPage(current);
+            }).observe(stage);
+        }
+
+        async function initialize() {
+            if (attempted) return;
+            attempted = true;
+            // Keep the placeholder for file:// previews and missing manuscripts.
+            // Launch through Live Server or the deployed GitHub Pages site.
+            if (window.location.protocol === 'file:') return;
+            let response;
+            try {
+                response = await fetch(pdfUrl.href, { method: 'HEAD', cache: 'no-store' });
+                if (!response.ok || /text\/html/i.test(response.headers.get('Content-Type') || '')) return;
+            } catch (_) { return; }
+            // Direct PDF reading does not depend on the viewer library or worker.
+            toolbar.hidden = false;
+            title.textContent = 'Loading review article';
+            message.textContent = 'PDF 원문을 불러오는 중이다.';
+            try {
+                const pdfjs = await import(base + 'legacy/build/pdf.mjs');
+                pdfjs.GlobalWorkerOptions.workerSrc = base + 'legacy/build/pdf.worker.mjs';
+                pdf = await pdfjs.getDocument({
+                    url: pdfUrl.href,
+                    cMapUrl: base + 'cmaps/',
+                    cMapPacked: true,
+                    standardFontDataUrl: base + 'standard_fonts/',
+                    wasmUrl: base + 'wasm/',
+                    isEvalSupported: false
+                }).promise;
+                await showPage(1);
+            } catch (error) {
+                console.warn('Review PDF reader:', error);
+                fallback();
+            }
+        }
+
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                if (entries.some(entry => entry.isIntersecting)) {
+                    observer.disconnect();
+                    initialize();
+                }
+            }, { rootMargin: '200px' });
+            observer.observe(reader);
+        } else {
+            initialize();
+        }
     })();
 </script>
 
