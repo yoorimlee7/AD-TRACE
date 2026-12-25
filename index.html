@@ -10,6 +10,143 @@
 
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <style>
+        /* Brain Explorer directory: scoped to preserve the existing site. */
+        #explorer-container.atlas-directory {
+            min-height: 0;
+            display: block;
+            padding: 24px 30px 18px;
+            margin-top: 28px;
+            background: #0d1c30;
+            border: 1px solid #30465c;
+            border-radius: 6px;
+            color: #dce8f0;
+        }
+        .atlas-entry {
+            display: grid;
+            grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+            align-items: center;
+            gap: 32px;
+        }
+        .atlas-region-code {
+            margin: 0 0 7px;
+            color: #a8d4e8;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+        }
+        .atlas-entry h3 {
+            color: #fff;
+            font-size: clamp(25px,3vw,36px);
+            margin: 0 0 10px;
+            line-height: 1.2;
+        }
+        .atlas-entry-description {
+            color: #aabccc;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            max-width: 520px;
+        }
+        .atlas-open {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+            border: 1px solid #71899e;
+            border-radius: 4px;
+            color: #fff;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 11px 18px;
+        }
+        .atlas-open:hover {
+            background: rgba(255,255,255,.08);
+            border-color: #a8d4e8;
+        }
+        .atlas-entry-meta {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 16px;
+            margin: 0;
+        }
+        .atlas-entry-meta > div {
+            padding: 10px 0 12px;
+            border-top: 1px solid #395066;
+            min-width: 0;
+        }
+        .atlas-entry-meta dt {
+            font-size: clamp(19px,2.3vw,28px);
+            line-height: 1.2;
+            color: #f1f7fb;
+            font-weight: 650;
+            overflow-wrap: anywhere;
+        }
+        .atlas-entry-meta dd {
+            font-size: 12px;
+            color: #aabccc;
+            margin: 5px 0 0;
+        }
+        .atlas-entry-note {
+            border-top: 1px solid #30465c;
+            margin: 22px 0 0;
+            padding-top: 12px;
+            font-size: 12px;
+            color: #aabccc;
+        }
+        .atlas-analysis-links {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 12px;
+            margin-top: 26px;
+        }
+        .atlas-analysis-links a {
+            display: flex;
+            flex-direction: column;
+            padding: 18px;
+            border-top: 2px solid #a8d4e8;
+            border-right: 1px solid #dce4eb;
+            border-bottom: 1px solid #dce4eb;
+            border-left: 1px solid #dce4eb;
+            border-radius: 4px;
+            background: #fff;
+        }
+        .atlas-analysis-links a:hover {
+            border-color: #478ca8;
+            background: #f4f7fa;
+        }
+        .atlas-analysis-links h3 {
+            font-size: 16px;
+            line-height: 1.4;
+            margin: 0 0 8px;
+            color: #182b40;
+        }
+        .atlas-analysis-links p {
+            flex: 1;
+            color: #657587;
+            line-height: 1.7;
+            font-size: 13px;
+            margin: 0 0 12px;
+        }
+        .atlas-analysis-links span {
+            color: #367b96;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .atlas-analysis-note {
+            color: #657587;
+            font-size: 12px;
+            margin: 14px 0 0;
+        }
+        @media (max-width: 950px) {
+            .atlas-analysis-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+        }
+        @media (max-width: 680px) {
+            #explorer-container.atlas-directory { padding: 20px; }
+            .atlas-entry { grid-template-columns: 1fr; gap: 25px; }
+            .atlas-analysis-links { grid-template-columns: 1fr; }
+            .atlas-entry-meta { gap: 12px; }
+        }
+    </style>
 </head>
 
 <body>
@@ -934,42 +1071,67 @@
         <!-- BRAIN EXPLORER -->
 
         <section class="explorer-section" id="explorer">
-
-            <p class="section-label">
-                INTERACTIVE VISUALIZATION
-            </p>
-
+            <p class="section-label">INTERACTIVE VISUALIZATION</p>
             <h2>3D Brain Explorer</h2>
+            <p>Regional neuropathology mapped onto anatomical reference models.</p>
 
-            <p>
-                Explore the spatial distribution of
-                Alzheimer's disease-related pathology.
-            </p>
-
-            <div id="explorer-container">
-                <p>3D visualization under development</p>
+            <div id="explorer-container" class="atlas-directory">
+                <article class="atlas-entry" lang="en">
+                    <div class="atlas-entry-main">
+                        <p class="atlas-region-code">HIP</p>
+                        <h3>Hippocampus</h3>
+                        <p class="atlas-entry-description" lang="ko">
+                            해마의 3차원 참조 표면을 기반으로 세부 영역의 병리 지표와
+                            임상군 간 차이, 전사체 및 공간 분포를 탐색한다.
+                        </p>
+                        <a class="atlas-open" href="hip-atlas.html">
+                            Open Hippocampus Atlas <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                    <dl class="atlas-entry-meta">
+                        <div><dt>14</dt><dd>Pathological ROIs</dd></div>
+                        <div><dt>5</dt><dd>Pathology markers</dd></div>
+                        <div><dt>132,120</dt><dd>Spatial records</dd></div>
+                        <div><dt>SEA-AD</dt><dd>Data source</dd></div>
+                    </dl>
+                </article>
+                <p class="atlas-entry-note" lang="ko">
+                    Exploratory Analysis 표준 해부학적 3D 모델을 기반으로 연구 데이터를 시각화하였다. 개별 환자의 뇌를 직접 재구성한 모델은 아니다.
+                </p>
             </div>
-
         </section>
 
 
         <!-- SPATIAL ANALYSIS -->
 
         <section class="analysis-section" id="analysis">
-
-            <p class="section-label">
-                QUANTITATIVE RESEARCH
-            </p>
-
+            <p class="section-label">QUANTITATIVE RESEARCH</p>
             <h2>Spatial Analysis</h2>
+            <p>Regional and subregional neuropathology, cellular profiles and spatial transcriptomics.</p>
 
-            <p>
-                Regional distribution and quantitative
-                analysis of neuropathological changes.
-            </p>
-
-            <span class="status">In preparation</span>
-
+            <div class="atlas-analysis-links">
+                <a href="hip-atlas.html#pathology">
+                    <h3>Neuropathology</h3>
+                    <p lang="ko">Control–AD 병리 비교 및 기증자 간 분포</p>
+                    <span>View analysis →</span>
+                </a>
+                <a href="hip-atlas.html#interpretation">
+                    <h3>Biological Interpretation</h3>
+                    <p lang="ko">세부 영역별 결과 해석과 연구 한계</p>
+                    <span>View findings →</span>
+                </a>
+                <a href="hip-atlas.html#transcriptomics">
+                    <h3>Transcriptomics</h3>
+                    <p lang="ko">세포 유형별 구성비 및 유전자 발현</p>
+                    <span>View analysis →</span>
+                </a>
+                <a href="hip-atlas.html#spatial">
+                    <h3>Spatial Transcriptomics</h3>
+                    <p lang="ko">실측 2D 세포 분포 및 유전자 신호 지도</p>
+                    <span>View spatial map →</span>
+                </a>
+            </div>
+            <p class="atlas-analysis-note" lang="ko">HIP 예비 분석 · v0.3. 다른 뇌 영역은 분석 완료 후 추가한다.</p>
         </section>
 
 

@@ -1,0 +1,36 @@
+# AD-TRACE Project — Data sources and attribution
+
+**From Pathogenesis to Therapeutic Exploration** · BCSC Term 2
+
+This educational, noncommercial research project provides an exploratory visualization of publicly released human brain research data. Results are independent secondary analyses, not clinical guidance or a validation of treatment effects.
+
+## SEA-AD data
+
+Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD), Allen Institute, University of Washington, and collaborating institutions.
+
+- [SEA-AD data and downloads](https://brain-map.org/consortia/sea-ad/our-data)
+- [SEA-AD public datasets on AWS](https://registry.opendata.aws/allen-sea-ad-atlas/) (accessed December 24, 2026).
+- Levels 1–2: SEA-AD Quantitative Neuropathology Summary Data — All Regions and Donor Metadata (2026 release).
+- Level 3A: SEA-AD Multiregion 2026 processed RNA-seq data (2026-06-22 release), donor-level pseudobulk analysis.
+- Level 3B: [hippocampal spatial reference, 1444211893_HPF_mapped.h5ad](https://sea-ad-spatial-transcriptomics.s3.amazonaws.com/hippocampus/combined_anndata_object/1444211893_HPF_mapped.h5ad). The display contains a subset of the released spatial records (six genes; coordinates quantized for visualization), not a registered 3D patient reconstruction.
+- Data use is subject to the [Allen Institute Terms of Use](https://alleninstitute.org/legal/terms-of-use), [Citation Policy](https://alleninstitute.org/legal/citation-policy), and any applicable external partner terms. Rights in the source datasets remain with their respective providers. No controlled-access raw sequencing data is included.
+
+### Primary research references
+
+- Gabitto, M. I., et al. (2024). Integrated multimodal cell atlas of Alzheimer's disease. *Nature Neuroscience, 27*, 2366–2383. https://doi.org/10.1038/s41593-024-01774-5
+- Travaglini, K. J., Gabitto, M. I., Ding, Y., et al. (2026). Multiregional single-cell profiling reveals shared and specialized cellular vulnerability in Alzheimer's disease. *bioRxiv* (preprint). https://doi.org/10.64898/2026.07.01.734821
+
+These publications document the SEA-AD research resource; they do not establish the validity of the independent AD-TRACE analyses.
+
+## Anatomical reference geometry
+
+- BigBrain project, [BigBrain Hippocampus Segmentation, version 1.0](https://portal.conp.ca/dataset?id=projects%2FBigBrain_Hippocampus_Segmentation). The hippocampal reference surface is derived from the [2015 BigBrain release](https://bigbrain-ftp.loris.ca/bigbrain-ftp/BigBrainRelease.2015/Hippocampus_Segmentation/gii/). The surface has been decimated, reoriented, and colored for AD-TRACE; the anatomical geometry is not reconstructed from SEA-AD participants. The adapted BigBrain geometry is distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- DeKraker, J., et al. (2020). Hippocampal subfields revealed through unfolding and unsupervised clustering of laminar and morphological features in 3D BigBrain. *NeuroImage*. https://doi.org/10.1016/j.neuroimage.2019.116328
+- Amunts, K., et al. (2013). BigBrain: An ultrahigh-resolution 3D human brain model. *Science, 340*, 1472–1475. https://doi.org/10.1126/science.1235381
+- Homepage decorative brain: [3DPX-003765 3DModel of Brain by Nevit Dilmen](https://commons.wikimedia.org/wiki/File:3DPX-003765_3DModel_of_Brain_Nevit_Dilmen.stl), adapted for display under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+
+## Software
+
+Three.js — copyright three.js authors, [MIT License](https://github.com/mrdoob/three.js/blob/dev/LICENSE).
+
+The website's source and results are not offered under a single blanket license that supersedes the original providers' terms.
