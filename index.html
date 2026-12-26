@@ -10,6 +10,7 @@
 
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <script src="atlas.js" defer></script>
     <style>
         /* Brain Explorer directory: scoped to preserve the existing site. */
         #explorer-container.atlas-directory {
@@ -609,7 +610,7 @@
 
             <p>
                 알츠하이머병(Alzheimer's disease, AD)은
-                아밀로이드 베타(Aβ)의 축적, 타우 단백질의
+                Amyloid-β (Aβ)의 축적, tau 단백질의
                 병리적 변화, 신경염증, 후성유전학적 변화,
                 시냅스 및 신경회로 기능 장애 등이 복합적으로
                 관여하는 신경퇴행성 질환이다.
@@ -700,13 +701,13 @@
         <article class="question-item">
             <span class="question-number">RQ 05</span>
             <div>
-                <h4>Therapeutic Exploration</h4>
+                <h4>Regional Pathology & Variation</h4>
                 <p>
-                    공간적·분자적 병리 정보를 통합적으로 분석하고
-                    시각화하는 것이 향후 치료 표적 탐색에
-                    어떠한 시사점을 제공하는가?
+                    Control군과 AD군을 비교했을 때 각 뇌 영역에서
+                    차이가 두드러지는 병리 및 전사체 지표는 무엇이며,
+                    병리의 세부 영역별 분포와 기증자 간 변이는 
+                    어떠한 양상을 보이는가?
                 </p>
-            </div>
         </article>
 
     </div>
@@ -716,468 +717,444 @@
 
     <!-- 03. RESEARCH OBJECTIVES -->
 
-    <div class="research-block">
+   <div class="research-block">
 
-        <p class="research-number">03 / OBJECTIVES</p>
+    <p class="research-number">03 / OBJECTIVES</p>
 
-        <h3>Research Objectives</h3>
+    <h3>Research Objectives</h3>
 
-        <div class="objective-grid">
+    <div class="objective-grid">
 
-            <article class="objective-item">
+        <article class="objective-item">
+            <span>01</span>
+            <h4>Understand</h4>
+            <p class="objective-subtitle">
+                Disease Mechanisms
+            </p>
+            <p>
+                알츠하이머병의 분자·세포 수준의 발병 기전과
+                신경회로 변화에 대한 통합적 이해
+            </p>
+        </article>
 
-                <span>01</span>
+        <article class="objective-item">
+            <span>02</span>
+            <h4>Explore</h4>
+            <p class="objective-subtitle">
+                Therapeutic Targets
+            </p>
+            <p>
+                주요 병리 기전에 기반한 치료 표적과
+                기존 치료 전략의 가능성 및 한계 고찰
+            </p>
+        </article>
 
-                <h4>Understand</h4>
+        <article class="objective-item">
+            <span>03</span>
+            <h4>Evaluate</h4>
+            <p class="objective-subtitle">
+                Research Technologies
+            </p>
+            <p>
+                뇌 영상화, 조직 관찰 및 공간 오믹스 기술의
+                발전과 분석 역량, 기술적·방법론적 한계 고찰
+            </p>
+        </article>
 
-                <p class="objective-subtitle">
-                    Disease Mechanisms
-                </p>
+        <article class="objective-item">
+            <span>04</span>
+            <h4>Analyze</h4>
+            <p class="objective-subtitle">
+                Regional Pathology &amp; Variation
+            </p>
+            <p>
+                Control군과 AD군의 영역별 병리 차이,
+                기증자 간 변이 및 세포·전사체 특성 분석
+            </p>
+        </article>
 
-                <p>
-                    알츠하이머병의 주요 발병 기전과
-                    병리적 변화에 대한 통합적 이해
-                </p>
-
-            </article>
-
-            <article class="objective-item">
-
-                <span>02</span>
-
-                <h4>Explore</h4>
-
-                <p class="objective-subtitle">
-                    Therapeutic Targets
-                </p>
-
-                <p>
-                    주요 치료 표적 및 치료 전략의
-                    가능성과 한계 고찰
-                </p>
-
-            </article>
-
-            <article class="objective-item">
-
-                <span>03</span>
-
-                <h4>Evaluate</h4>
-
-                <p class="objective-subtitle">
-                    Research Technologies
-                </p>
-
-                <p>
-                    뇌 영상화, 조직 관찰 및 공간 오믹스 기술의
-                    발전 과정과 분석 역량 및 한계 고찰
-                </p>
-
-            </article>
-
-            <article class="objective-item">
-
-                <span>04</span>
-
-                <h4>Analyze</h4>
-
-                <p class="objective-subtitle">
-                    Spatial Characteristics
-                </p>
-
-                <p>
-                    뇌 영역별 병리 차이와 기증자 간 변이,
-                    세포 구성 및 유전자 발현에 대한 탐색적 분석
-                </p>
-
-            </article>
-
-            <article class="objective-item">
-
-                <span>05</span>
-
-                <h4>Integrate</h4>
-
-                <p class="objective-subtitle">
-                    Scientific Perspectives
-                </p>
-
-                <p>
-                    해부학적 참조 모델과 분석 결과를 연계하여
-                    생물학적 의미와 치료 표적 탐색의 시사점 도출
-                </p>
-
-            </article>
-
-        </div>
+        <article class="objective-item">
+            <span>05</span>
+            <h4>Integrate</h4>
+            <p class="objective-subtitle">
+                Therapeutic Implications
+            </p>
+            <p>
+                병리 및 전사체 분석 결과와 해부학적 참조 모델을
+                연계하여 생물학적 의미와 치료 표적 탐색의 시사점 도출
+            </p>
+        </article>
 
     </div>
 
+</div>
 
-    <!-- 04. RESEARCH SCOPE -->
 
-    <div class="research-block">
+<!-- 04. RESEARCH SCOPE -->
 
-        <p class="research-number">04 / SCOPE</p>
+<div class="research-block">
 
-        <h3>Research Scope</h3>
+    <p class="research-number">04 / SCOPE</p>
 
-        <p class="research-description">
-            From disease mechanisms and therapeutic targets to research technologies and integrative analysis.
-        </p>
+    <h3>Research Scope</h3>
 
-        <div class="scope-grid">
+    <p class="research-description">
+        From molecular and cellular pathogenesis to
+        regional neuropathology and therapeutic exploration.
+    </p>
 
-            <!-- Molecular Pathology -->
+    <div class="scope-grid">
 
-            <article class="scope-item">
+        <!-- Molecular Pathology -->
 
-                <div class="scope-image">
+        <article class="scope-item">
 
-                    <span>MOLECULAR PATHOLOGY</span>
+            <div class="scope-image">
+                <span>MOLECULAR PATHOLOGY</span>
+                <img
+                    src="images/molecular-pathology.jpg"
+                    alt="Amyloid-beta and tau pathology"
+                    loading="lazy"
+                    onerror="this.hidden=true">
+            </div>
 
-                    <img
-                        src="images/molecular-pathology.jpg"
-                        alt="Amyloid beta and tau pathology"
-                        loading="lazy"
-                        onerror="this.hidden=true">
+            <div class="scope-content">
 
-                </div>
-
-                <div class="scope-content">
-
-                    <span class="scope-category">
-                        MOLECULAR MECHANISMS
-                    </span>
-
-                    <h4>Molecular Pathology</h4>
-
-                    <p>
-                        아밀로이드 베타와 타우 단백질을 중심으로
-                        한 분자 수준의 병리 기전 및 치료 표적
-                    </p>
-
-                    <div class="scope-keywords">
-                        <span>Amyloid-β</span>
-                        <span>Tau</span>
-                        <span>Proteostasis</span>
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- Neuroinflammation -->
-
-            <article class="scope-item">
-
-                <div class="scope-image">
-
-                    <span>NEUROINFLAMMATION</span>
-
-                    <img
-                        src="images/neuroinflammation.jpg"
-                        alt="Glial cells and neuroinflammation"
-                        loading="lazy"
-                        onerror="this.hidden=true">
-
-                </div>
-
-                <div class="scope-content">
-
-                    <span class="scope-category">
-                        CELLULAR MECHANISMS
-                    </span>
-
-                    <h4>Neuroinflammation</h4>
-
-                    <p>
-                        교세포의 기능 변화와 신경면역 반응,
-                        세포 간 상호작용 및 치료적 가능성
-                    </p>
-
-                    <div class="scope-keywords">
-                        <span>Microglia</span>
-                        <span>Astrocytes</span>
-                        <span>Neuroimmunity</span>
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- Epigenetic Regulation -->
-
-            <article class="scope-item">
-
-                <div class="scope-image">
-
-                    <span>EPIGENETIC REGULATION</span>
-
-                    <img
-                        src="images/epigenetics.jpg"
-                        alt="Chromatin and epigenetic regulation"
-                        loading="lazy"
-                        onerror="this.hidden=true">
-
-                </div>
-
-                <div class="scope-content">
-
-                    <span class="scope-category">
-                        GENE REGULATION
-                    </span>
-
-                    <h4>Epigenetic Regulation</h4>
-
-                    <p>
-                        알츠하이머병과 관련된 후성유전학적
-                        변화 및 유전자 발현 조절 기전
-                    </p>
-
-                    <div class="scope-keywords">
-                        <span>DNA methylation</span>
-                        <span>Histone modification</span>
-                        <span>Chromatin</span>
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- Neuronal & Circuit Dysfunction -->
-
-            <article class="scope-item">
-
-                <div class="scope-image">
-
-                    <span>NEURONAL DYSFUNCTION</span>
-
-                    <img
-                        src="images/neuronal-circuits.jpg"
-                        alt="Neuronal morphology and synaptic structures"
-                        loading="lazy"
-                        onerror="this.hidden=true">
-
-                </div>
-
-                <div class="scope-content">
-
-                    <span class="scope-category">
-                        NEURAL SYSTEMS
-                    </span>
-
-                    <h4>Neuronal &amp; Circuit Dysfunction</h4>
-
-                    <p>
-                        시냅스 기능 장애, 신경세포 손상,
-                        신경회로 변화와 인지 기능 저하
-                    </p>
-
-                    <div class="scope-keywords">
-                        <span>Synapse</span>
-                        <span>Neural circuits</span>
-                        <span>Cognition</span>
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- Imaging & Spatial Pathology -->
-
-            <article class="scope-item">
-
-                <div class="scope-image">
-
-                    <span>SPATIAL PATHOLOGY</span>
-
-                    <img
-                        src="images/spatial-pathology.jpg"
-                        alt="Spatial molecular mapping of brain tissue"
-                        loading="lazy"
-                        onerror="this.hidden=true">
-
-                </div>
-
-                <div class="scope-content">
-
-                    <span class="scope-category">
-                        OBSERVATION TECHNOLOGIES
-                    </span>
-
-                    <h4>Research Technologies</h4>
-
-                    <p>
-                        뇌 영상화, 조직 관찰, 단일핵 전사체 및 공간 오믹스
-                        기술의 발전과 분석 역량, 방법론적 한계 고찰
-                    </p>
-
-                    <div class="scope-keywords">
-                        <span>MRI / PET</span>
-                        <span>Tissue imaging</span>
-                        <span>snRNA-seq</span>
-                        <span>Spatial omics</span>
-                    </div>
-
-                </div>
-
-            </article>
-
-
-            <!-- 3D Reconstruction & Analysis -->
-
-            <article class="scope-item">
-
-                <div class="scope-image">
-
-                    <span>INTEGRATIVE ANALYSIS</span>
-
-                    <img
-                        src="images/brain-reconstruction.jpg"
-                        alt="Anatomical reference mapping and integrated analysis"
-                        loading="lazy"
-                        onerror="this.hidden=true">
-
-                </div>
-
-                <div class="scope-content">
-
-                    <span class="scope-category">
-                        DATA-BASED EXPLORATION
-                    </span>
-
-                    <h4>Integrated Pathology &amp; Mapping</h4>
-
-                    <p>
-                        기증자 간 변이와 영역별 병리 및 전사체 특성을 비교하고,
-                        3차원 해부학적 참조 모델과 실측 2D 공간 지도를 활용한 통합적 해석
-                    </p>
-
-                    <div class="scope-keywords">
-                        <span>Reference mapping</span>
-                        <span>3D visualization</span>
-                        <span>Spatial analysis</span>
-                    </div>
-
-                </div>
-
-            </article>
-
-        </div>
-
-        <p class="scope-image-note">
-            Representative images are intended for scientific
-            illustration and do not represent original findings
-            of the AD-TRACE Project.
-        </p>
-
-    </div>
-
-
-    <!-- 05. RESEARCH FRAMEWORK -->
-
-    <div class="research-block">
-
-        <p class="research-number">05 / FRAMEWORK</p>
-
-        <h3>Research Framework</h3>
-
-        <p class="research-description">
-            From foundational knowledge to integrated
-            scientific exploration.
-        </p>
-
-        <div class="adtrace-framework">
-
-
-            <!-- TERM 1 -->
-
-            <div class="framework-foundation">
-
-                <span class="framework-label">
-                    TERM 1 · FOUNDATIONAL STUDY
+                <span class="scope-category">
+                    MOLECULAR MECHANISMS
                 </span>
 
-                <h4>Understanding Alzheimer's Disease</h4>
+                <h4>Molecular Pathology</h4>
 
                 <p>
-                    Molecular Mechanisms · Cellular Mechanisms
-                    · Neural Circuits
+                    Amyloid-β (Aβ)의 축적, tau의 비정상적
+                    인산화 및 응집, proteostasis의 변화와
+                    관련 치료 표적 고찰
+                </p>
+
+                <div class="scope-keywords">
+                    <span>Aβ</span>
+                    <span>Phosphorylated tau</span>
+                    <span>Proteostasis</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- Neuroinflammation -->
+
+        <article class="scope-item">
+
+            <div class="scope-image">
+                <span>NEUROINFLAMMATION</span>
+                <img
+                    src="images/neuroinflammation.jpg"
+                    alt="Microglia, astrocytes and neuroinflammation"
+                    loading="lazy"
+                    onerror="this.hidden=true">
+            </div>
+
+            <div class="scope-content">
+
+                <span class="scope-category">
+                    CELLULAR MECHANISMS
+                </span>
+
+                <h4>Neuroinflammation</h4>
+
+                <p>
+                    Microglia와 astrocytes의 기능 변화,
+                    신경면역 반응 및 세포 간 상호작용이
+                    AD 병리에 미치는 영향과 치료적 가능성 고찰
+                </p>
+
+                <div class="scope-keywords">
+                    <span>Microglia</span>
+                    <span>Astrocytes</span>
+                    <span>Neuroinflammation</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- Epigenetic Regulation -->
+
+        <article class="scope-item">
+
+            <div class="scope-image">
+                <span>EPIGENETIC REGULATION</span>
+                <img
+                    src="images/epigenetics.jpg"
+                    alt="Chromatin and epigenetic regulation"
+                    loading="lazy"
+                    onerror="this.hidden=true">
+            </div>
+
+            <div class="scope-content">
+
+                <span class="scope-category">
+                    GENE REGULATION
+                </span>
+
+                <h4>Epigenetic Regulation</h4>
+
+                <p>
+                    DNA methylation, histone modification 등
+                    AD와 관련된 후성유전학적 변화와
+                    유전자 발현 조절 기전에 대한 문헌 고찰
+                </p>
+
+                <div class="scope-keywords">
+                    <span>DNA methylation</span>
+                    <span>Histone modification</span>
+                    <span>Chromatin</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- Neuronal & Circuit Dysfunction -->
+
+        <article class="scope-item">
+
+            <div class="scope-image">
+                <span>NEURONAL DYSFUNCTION</span>
+                <img
+                    src="images/neuronal-circuits.jpg"
+                    alt="Neuronal morphology and synaptic structures"
+                    loading="lazy"
+                    onerror="this.hidden=true">
+            </div>
+
+            <div class="scope-content">
+
+                <span class="scope-category">
+                    NEURAL SYSTEMS
+                </span>
+
+                <h4>Neuronal &amp; Circuit Dysfunction</h4>
+
+                <p>
+                    Synaptic dysfunction, neuron 손상 및 소실,
+                    신경회로 변화와 인지 기능 저하의
+                    병리학적 연관성 고찰
+                </p>
+
+                <div class="scope-keywords">
+                    <span>Synaptic dysfunction</span>
+                    <span>Neurodegeneration</span>
+                    <span>Neural circuits</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- Research Technologies -->
+
+        <article class="scope-item">
+
+            <div class="scope-image">
+                <span>RESEARCH TECHNOLOGIES</span>
+                <img
+                    src="images/spatial-pathology.jpg"
+                    alt="Spatial molecular mapping of brain tissue"
+                    loading="lazy"
+                    onerror="this.hidden=true">
+            </div>
+
+            <div class="scope-content">
+
+                <span class="scope-category">
+                    OBSERVATION &amp; ANALYSIS
+                </span>
+
+                <h4>Research Technologies</h4>
+
+                <p>
+                    뇌 영상화, 조직 관찰, snRNA-seq 및
+                    spatial omics 기술의 분석 역량과 한계,
+                    상호보완적 활용 가능성 고찰
+                </p>
+
+                <div class="scope-keywords">
+                    <span>MRI / PET</span>
+                    <span>Histopathology</span>
+                    <span>snRNA-seq</span>
+                    <span>Spatial omics</span>
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- Regional Neuropathology -->
+
+        <article class="scope-item">
+
+            <div class="scope-image">
+                <span>INTEGRATIVE ANALYSIS</span>
+                <img
+                    src="images/brain-reconstruction.jpg"
+                    alt="Anatomical reference mapping and regional neuropathology"
+                    loading="lazy"
+                    onerror="this.hidden=true">
+            </div>
+
+            <div class="scope-content">
+
+                <span class="scope-category">
+                    DATA-DRIVEN EXPLORATION
+                </span>
+
+                <h4>Regional Neuropathology &amp; Mapping</h4>
+
+                <p>
+                    공개 신경병리 및 전사체 데이터를 활용한
+                    영역별 병리적 이질성과 기증자 간 변이 분석,
+                    3D 해부학적 참조 모델 및 2D 공간전사체
+                    지도를 활용한 통합적 시각화
+                </p>
+
+                <div class="scope-keywords">
+                    <span>Regional heterogeneity</span>
+                    <span>Donor variation</span>
+                    <span>Spatial transcriptomics</span>
+                    <span>Reference mapping</span>
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+    <p class="scope-image-note">
+        Representative images are intended for scientific
+        illustration and do not represent original findings
+        of the AD-TRACE Project.
+    </p>
+
+</div>
+
+
+<!-- 05. RESEARCH FRAMEWORK -->
+
+<div class="research-block">
+
+    <p class="research-number">05 / FRAMEWORK</p>
+
+    <h3>Research Framework</h3>
+
+    <p class="research-description">
+        Connecting biological mechanisms, research technologies,
+        and data-driven neuropathological analysis.
+    </p>
+
+    <div class="adtrace-framework">
+
+        <!-- TERM 1 -->
+
+        <div class="framework-foundation">
+
+            <span class="framework-label">
+                TERM 1 · FOUNDATIONAL STUDY
+            </span>
+
+            <h4>Understanding Alzheimer's Disease</h4>
+
+            <p>
+                Molecular Pathogenesis · Cellular Mechanisms
+                · Neural Circuit Alterations
+            </p>
+
+        </div>
+
+        <div class="framework-down-arrow"
+             aria-hidden="true">↓</div>
+
+
+        <!-- TERM 2 -->
+
+        <div class="framework-project">
+
+            <div class="framework-project-heading">
+
+                <span class="framework-label">
+                    TERM 2 · ADVANCED RESEARCH
+                </span>
+
+                <h4>AD-TRACE Project</h4>
+
+                <p class="framework-project-subtitle">
+                    From Pathogenesis to Therapeutic Exploration
                 </p>
 
             </div>
 
-            <div class="framework-down-arrow"
-                 aria-hidden="true">↓</div>
+
+            <!-- TWO RESEARCH COMPONENTS -->
+
+            <div class="framework-workstreams">
 
 
-            <!-- TERM 2: ENTIRE AD-TRACE PROJECT -->
+                <!-- REVIEW ARTICLE -->
 
-            <div class="framework-project">
-
-                <div class="framework-project-heading">
+                <article class="framework-workstream">
 
                     <span class="framework-label">
-                        TERM 2 · ADVANCED RESEARCH
+                        LITERATURE REVIEW
                     </span>
 
-                    <h4>AD-TRACE Project</h4>
+                    <h5>Review Article</h5>
 
-                    <p class="framework-project-subtitle">
-                        From Pathogenesis to Therapeutic Exploration
+                    <p class="workstream-subtitle">
+                        Literature-based Research
                     </p>
 
-                </div>
+                    <div class="workstream-topics">
 
-
-                <!-- TWO RESEARCH COMPONENTS -->
-
-                <div class="framework-workstreams">
-
-
-                    <!-- PART I -->
-
-                    <article class="framework-workstream">
-
-                        <span class="framework-label">
-                            LITERATURE REVIEW
-                        </span>
-
-                        <h5>Review Article</h5>
-
-                        <p class="workstream-subtitle">
-                            Literature-based Research
+                        <p>
+                            Part 1 · Molecular and Cellular Pathogenesis
                         </p>
 
-                        <div class="workstream-topics">
+                        <p>
+                            Part 2 · Therapeutic Targets and Current Challenges
+                        </p>
 
-                            <p>Part 1 · Molecular and Cellular Pathogenesis</p>
-                            <p>Part 2 · Therapeutic Targets and Current Challenges</p>
-                            <p>Part 3 · Technological Advances and Limitations</p>
-                            <p>Part 4 · Integrative Approaches and Future Perspectives</p>
+                        <p>
+                            Part 3 · Technological Advances and Limitations
+                        </p>
 
-                        </div>
-
-                    </article>
-
-
-                    <!-- CONNECTION -->
-
-                    <div class="workstream-connection">
-
-                        <span>Literature-guided</span>
-
-                        <span class="workstream-arrow"
-                              aria-hidden="true"></span>
-
-                        <span>Research Design</span>
+                        <p>
+                            Part 4 · Integrative Approaches to Regional Neuropathology
+                        </p>
 
                     </div>
+
+                </article>
+
+
+                <!-- CONNECTION -->
+
+                <div class="workstream-connection">
+
+                    <span>Literature-guided</span>
+
+                    <span class="workstream-arrow"
+                          aria-hidden="true"></span>
+
+                    <span>Research Design</span>
+
+                </div>
 
 
                     <!-- PART II -->
@@ -1280,99 +1257,6 @@
 
     </div>
 
-
-    <!-- 06. EXPECTED OUTCOMES -->
-
-    <div class="research-block">
-
-        <p class="research-number">06 / OUTCOMES</p>
-
-        <h3>Expected Outcomes</h3>
-
-        <div class="outcome-grid">
-
-            <article class="outcome-item">
-
-                <span>01</span>
-
-                <h4>Review Article</h4>
-
-                <p>
-                    병리 기전, 치료 표적, 연구 기술의 발전과 한계,
-                    통합적 연구 접근법을 고찰한 리뷰 논문
-                </p>
-
-            </article>
-
-            <article class="outcome-item">
-
-                <span>02</span>
-
-                <h4>Interactive 3D Atlas</h4>
-
-                <p>
-                    해부학적 참조 모델에 영역별 분석 결과를
-                    연계한 인터랙티브 3차원 Atlas
-                </p>
-
-            </article>
-
-            <article class="outcome-item">
-
-                <span>03</span>
-
-                <h4>Spatial Analysis</h4>
-
-                <p>
-                    정량 병리, 세포 구성 및 유전자 발현과
-                    실측 공간 좌표의 탐색적 분석
-                </p>
-
-            </article>
-
-            <article class="outcome-item">
-
-                <span>04</span>
-
-                <h4>Integrated Web Platform</h4>
-
-                <p>
-                    문헌 연구, 3차원 모델, 분석 결과 및
-                    연구 방법을 통합적으로 제공하는 웹 플랫폼
-                </p>
-
-            </article>
-
-            <article class="outcome-item">
-
-                <span>05</span>
-
-                <h4>Scientific Poster</h4>
-
-                <p>
-                    연구 배경, 방법, 결과 및 학술적 의미를
-                    종합적으로 전달하는 학술 포스터
-                </p>
-
-            </article>
-
-            <article class="outcome-item">
-
-                <span>06</span>
-
-                <h4>Oral Presentation</h4>
-
-                <p>
-                    프로젝트의 연구 과정과 주요 성과를
-                    전달하는 성과공유회 구두 발표
-                </p>
-
-            </article>
-
-        </div>
-
-    </div>
-
 </section>
 
         <!-- REVIEW ARTICLE -->
@@ -1410,7 +1294,80 @@
         <section class="explorer-section" id="explorer">
             <p class="section-label">INTERACTIVE NEUROPATHOLOGY ATLAS</p>
             <h2>Brain Explorer</h2>
-            <p lang="ko">뇌 영역별 병리 정량 분석, 전사체 및 공간 지도를 하나의 Atlas에서 탐색한다. HIP의 탐색적 분석을 먼저 제공하며 다른 영역은 결과 통합 후 추가한다.</p>
+            <p lang="ko">7개 뇌 영역의 공통 정량 병리 결과를 통합 지도에서 비교한다. 각 영역의 세부 분석과 전사체·공간 지도는 아래 지역별 Atlas에서 확인할 수 있다.</p>
+
+            <div class="whole-atlas" id="whole-atlas" aria-labelledby="wholeAtlasTitle">
+                <div class="whole-head">
+                    <div><h3 id="wholeAtlasTitle">Integrated Pathology Map</h3>
+                    <p>Grey matter · 7 brain regions · 84 donors</p></div>
+                    <a class="whole-link" href="#methodology">Data &amp; Methods ↗</a>
+                </div>
+                <div class="whole-toolbar">
+                    <label for="wholeMarker">Pathology marker
+                        <select id="wholeMarker">
+                            <option value="abeta_area_pct">Aβ (6E10)</option>
+                            <option value="ptau_area_pct" selected>pTau (AT8)</option>
+                            <option value="iba1_area_pct">IBA1 · microglia marker</option>
+                            <option value="gfap_area_pct">GFAP · astrocyte marker</option>
+                            <option value="neun_cells_per_area">NeuN · neuronal marker</option>
+                        </select>
+                    </label>
+                    <div class="whole-mode-wrap">
+                        <span class="whole-label">Comparison</span>
+                        <div class="whole-tabs" role="group" aria-label="Comparison mode">
+                            <button type="button" data-map-mode="stage" aria-pressed="true">ADNC stage</button>
+                            <button type="button" data-map-mode="clinical" aria-pressed="false">Clinical groups</button>
+                            <button type="button" data-map-mode="effect" aria-pressed="false">AD − Control</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="whole-stage" id="wholeStage">
+                    <div class="whole-stage-title"><label for="wholeSlider">AD neuropathological change</label><output id="wholeStageName" for="wholeSlider">Not AD</output></div>
+                    <input id="wholeSlider" type="range" min="0" max="3" step="1" value="0" aria-valuetext="Not AD">
+                    <div class="whole-stage-ticks" aria-label="ADNC categories">
+                        <button type="button" data-map-stage="0">Not AD</button><button type="button" data-map-stage="1">Low</button><button type="button" data-map-stage="2">Intermediate</button><button type="button" data-map-stage="3">High</button>
+                    </div>
+                </div>
+                <div class="whole-clinical" id="wholeClinical" hidden><div class="whole-tabs" role="group" aria-label="Clinical group">
+                    <button type="button" data-map-clinical="Control" aria-pressed="true"><i class="whole-dot ct"></i>Control</button>
+                    <button type="button" data-map-clinical="AD (checked)" aria-pressed="false"><i class="whole-dot ad"></i>AD</button>
+                </div></div>
+                <p id="wholeModeNote" class="whole-mode-note" aria-live="polite"></p>
+                <div class="whole-grid">
+                    <div class="whole-model-column">
+                        <div class="whole-view" id="wholeView">
+                            <p class="whole-model-status" id="wholeModelStatus" role="status">3D reference loading…</p>
+                            <div class="whole-pins" id="wholePins"></div>
+                            <div class="whole-view-tools">
+                                <button type="button" id="wholeZoomOut" aria-label="Zoom out" disabled>−</button>
+                                <button type="button" id="wholeZoomIn" aria-label="Zoom in" disabled>+</button>
+                                <button type="button" id="wholeReset" disabled>Reset view</button>
+                            </div>
+                            <div class="whole-view-hint">Drag to rotate · Select a region</div>
+                        </div>
+                        <div class="whole-legend">
+                            <div class="whole-legend-title"><span id="wholeLegendTitle">Median</span><span id="wholeUnit">%</span></div>
+                            <div id="wholeGradient" class="whole-gradient"></div>
+                            <div class="whole-legend-values"><span id="wholeLegendMin">0</span><span id="wholeLegendMid"></span><span id="wholeLegendMax"></span></div>
+                        </div>
+                        <p class="whole-caption">영역 위치는 해부학적 참조 표면에 표시한 근사 위치이며 세부 분할 또는 실측 병리 좌표가 아니다. 표식 크기는 실제 병리 범위를 나타내지 않으며 좌·우를 별도 측정한 값으로 해석할 수 없다. <a href="DATA_SOURCES.md">Reference &amp; attribution</a></p>
+                    </div>
+                    <div class="whole-results">
+                        <div class="whole-region-list" id="wholeRegionList" aria-label="Regional comparisons"></div>
+                        <div class="whole-detail" id="wholeDetail" aria-live="polite">
+                            <h4 id="wholeRegionName">Hippocampus</h4>
+                            <p id="wholeSelectedValue"></p>
+                            <div class="whole-pair">
+                                <div><span>Control · median</span><strong id="wholeControlMed" class="whole-ct-text">—</strong><small id="wholeControlN"></small></div>
+                                <div><span>AD · median</span><strong id="wholeAdMed" class="whole-ad-text">—</strong><small id="wholeAdN"></small></div>
+                            </div>
+                            <p id="wholeEffect"></p>
+                            <a class="whole-region-link" id="wholeRegionLink" href="hip-atlas.html">Open Hippocampus Atlas →</a>
+                            <span class="whole-region-pending" id="wholeRegionPending" hidden>Detailed regional atlas in preparation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <div id="explorer-container" class="atlas-directory">
                 <article class="atlas-entry" lang="en" data-region="HIP">
@@ -1474,19 +1431,19 @@
             </div>
 
             <div class="atlas-region-heading">
-                <h3>Additional Brain Regions</h3>
-                <p lang="ko">현재 확보한 데이터에 따른 분석 범위이다. Planned는 통합 예정인 분석, N/A는 이번 데이터셋에서 해당 수준의 자료가 제공되지 않는 경우를 의미한다.</p>
+                <h3>Regional Atlas Directory</h3>
+                <p lang="ko">Level 1 공통 요약값은 통합 지도에서 제공한다. 세부 Atlas는 팀원들의 분석 결과를 수합한 뒤 연결한다. N/A는 해당 수준의 자료가 제공되지 않는 경우이다.</p>
             </div>
             <div class="atlas-region-grid" aria-label="Brain regions in preparation">
                 <article class="atlas-region-card" data-region="MTG">
                     <div class="region-card-top">
                         <span class="atlas-region-code">MTG</span>
-                        <span class="atlas-region-status">In preparation</span>
+                        <span class="atlas-region-status">Detailed atlas pending</span>
                     </div>
                     <h3>Middle Temporal Gyrus</h3>
                     <p lang="ko">5개 세부 ROI · 기증자 및 절편별 공간 지도</p>
                     <div class="region-level-grid" aria-label="MTG planned analysis coverage">
-                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level covered">Level 1<small>Map available</small></span>
                         <span class="region-level covered">Level 2<small>Planned</small></span>
                         <span class="region-level covered">Level 3A<small>Planned</small></span>
                         <span class="region-level covered">Level 3B<small>Planned</small></span>
@@ -1495,12 +1452,12 @@
                 <article class="atlas-region-card" data-region="MEC">
                     <div class="region-card-top">
                         <span class="atlas-region-code">MEC</span>
-                        <span class="atlas-region-status">In preparation</span>
+                        <span class="atlas-region-status">Detailed atlas pending</span>
                     </div>
                     <h3>Medial Entorhinal Cortex</h3>
                     <p lang="ko">2개 세부 ROI · 실측 2D 참조 지도</p>
                     <div class="region-level-grid" aria-label="MEC planned analysis coverage">
-                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level covered">Level 1<small>Map available</small></span>
                         <span class="region-level covered">Level 2<small>Planned</small></span>
                         <span class="region-level covered">Level 3A<small>Planned</small></span>
                         <span class="region-level covered">Level 3B<small>Planned</small></span>
@@ -1509,12 +1466,12 @@
                 <article class="atlas-region-card" data-region="STG">
                     <div class="region-card-top">
                         <span class="atlas-region-code">STG</span>
-                        <span class="atlas-region-status">In preparation</span>
+                        <span class="atlas-region-status">Detailed atlas pending</span>
                     </div>
                     <h3>Superior Temporal Gyrus</h3>
                     <p lang="ko">영역 병리 및 단일핵 전사체</p>
                     <div class="region-level-grid" aria-label="STG planned analysis coverage">
-                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level covered">Level 1<small>Map available</small></span>
                         <span class="region-level not-provided">Level 2<small>N/A</small></span>
                         <span class="region-level covered">Level 3A<small>Planned</small></span>
                         <span class="region-level not-provided">Level 3B<small>N/A</small></span>
@@ -1523,12 +1480,12 @@
                 <article class="atlas-region-card" data-region="DFC">
                     <div class="region-card-top">
                         <span class="atlas-region-code">DFC</span>
-                        <span class="atlas-region-status">In preparation</span>
+                        <span class="atlas-region-status">Detailed atlas pending</span>
                     </div>
                     <h3>Dorsal Prefrontal Cortex (A9)</h3>
                     <p lang="ko">5개 세부 ROI · 단일핵 전사체</p>
                     <div class="region-level-grid" aria-label="DFC planned analysis coverage">
-                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level covered">Level 1<small>Map available</small></span>
                         <span class="region-level covered">Level 2<small>Planned</small></span>
                         <span class="region-level covered">Level 3A<small>Planned</small></span>
                         <span class="region-level not-provided">Level 3B<small>N/A</small></span>
@@ -1537,12 +1494,12 @@
                 <article class="atlas-region-card" data-region="V1C">
                     <div class="region-card-top">
                         <span class="atlas-region-code">V1C</span>
-                        <span class="atlas-region-status">In preparation</span>
+                        <span class="atlas-region-status">Detailed atlas pending</span>
                     </div>
                     <h3>Primary Visual Cortex</h3>
                     <p lang="ko">영역 병리 및 단일핵 전사체</p>
                     <div class="region-level-grid" aria-label="V1C planned analysis coverage">
-                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level covered">Level 1<small>Map available</small></span>
                         <span class="region-level not-provided">Level 2<small>N/A</small></span>
                         <span class="region-level covered">Level 3A<small>Planned</small></span>
                         <span class="region-level not-provided">Level 3B<small>N/A</small></span>
@@ -1551,12 +1508,12 @@
                 <article class="atlas-region-card" data-region="ESOC">
                     <div class="region-card-top">
                         <span class="atlas-region-code">ESOC</span>
-                        <span class="atlas-region-status">In preparation</span>
+                        <span class="atlas-region-status">Detailed atlas pending</span>
                     </div>
                     <h3>Extrastriate Occipital Cortex</h3>
                     <p lang="ko">영역 단위 정량 병리</p>
                     <div class="region-level-grid" aria-label="ESOC planned analysis coverage">
-                        <span class="region-level covered">Level 1<small>Planned</small></span>
+                        <span class="region-level covered">Level 1<small>Map available</small></span>
                         <span class="region-level not-provided">Level 2<small>N/A</small></span>
                         <span class="region-level not-provided">Level 3A<small>N/A</small></span>
                         <span class="region-level not-provided">Level 3B<small>N/A</small></span>
@@ -1571,6 +1528,22 @@
             <p class="section-label">RESEARCH METHODS</p>
             <h2>Methodology</h2>
             <p lang="ko">Seattle Alzheimer’s Disease Brain Cell Atlas (SEA-AD)의 공개 자료를 활용하여 영역별 병리 특성, 기증자 간 변이 및 임상 집단 간 차이를 비교한다. 데이터 유형별 공통 분석 프로토콜을 적용한다.</p>
+
+            <div class="data-curation" aria-labelledby="dataset-title">
+                <div class="data-curation-head"><div><h3 id="dataset-title">Data Acquisition &amp; Curation</h3><p lang="ko">SEA-AD의 Donor Metadata와 Quantitative Neuropathology Summary Data — All Regions를 Donor ID로 연결하여 AD-TRACE Master Dataset을 구축하였다. 원본 측정값과 임상·병리 분류, APOE genotype 등 연구 변수는 유지하고 Grey matter와 세부 ROI를 분리하였다.</p></div>
+                <div class="data-download"><span class="data-file-type">XLSX</span><div><strong>AD-TRACE Master Dataset v0.1</strong><small>5 worksheets · 55 research variables</small></div><a id="masterDownload" href="AD-TRACE_Master_Dataset_v0.1_Public.xlsx" download hidden>Download ↓</a><span id="masterDownloadStatus" class="data-file-status" role="status">Workbook availability pending</span></div></div>
+                <div class="data-curation-stats">
+                    <div><strong>84</strong><span>Donors</span></div><div><strong>7</strong><span>Brain regions</span></div><div><strong>587</strong><span>Grey matter records</span></div><div><strong>2,160</strong><span>Fine ROI records</span></div>
+                </div>
+                <div class="data-curation-flow">
+                    <div><strong>01 · Source</strong><p>Donor Metadata / Quantitative Neuropathology</p></div>
+                    <div><strong>02 · Harmonization</strong><p>Donor ID 연결, 영역·ROI 분리, 중복·결측 확인</p></div>
+                    <div><strong>03 · Dataset</strong><p>Master, Fine_ROI, Coverage, Dictionary, START</p></div>
+                    <div><strong>04 · Analysis</strong><p>기증자 단위 분석 및 해부학적 참조 모델 연계</p></div>
+                </div>
+                <p class="data-conditions" lang="ko">임상 Control 32명, AD 23명, 기타/제외 29명. ADNC는 별도 병리 분류(Not AD / Low / Intermediate / High)이다. 원본 자료와 해당 이용 조건 및 인용 정책을 준수한다.</p>
+                <div class="adtrace-source-links"><a class="adtrace-text-link" href="https://brain-map.org/consortia/sea-ad/our-data" target="_blank" rel="noopener noreferrer">Original SEA-AD data ↗</a><a class="adtrace-text-link" href="https://alleninstitute.org/legal/terms-of-use" target="_blank" rel="noopener noreferrer">Terms of use ↗</a><a class="adtrace-text-link" href="https://alleninstitute.org/legal/citation-policy" target="_blank" rel="noopener noreferrer">Citation policy ↗</a></div>
+            </div>
 
             <div class="adtrace-detail-grid" aria-label="Standardized analysis workflow">
                 <article class="adtrace-detail-card">
@@ -1597,7 +1570,7 @@
 
             <div class="adtrace-method-summary">
                 <h3>Common Analytical Principles</h3>
-                <p lang="ko">기증자를 독립적인 비교 단위로 설정한다. 병리 분석에는 Mann–Whitney U 검정, rank-biserial 효과크기, bootstrap 95% 신뢰구간, BY 다중검정 보정 및 공변량을 고려한 민감도 분석을 적용한다. 측정값의 분포와 효과크기를 함께 해석하며, 임상 Control군을 무병리군으로 간주하지 않는다.</p>
+                <p lang="ko">통합 지도는 각 임상·ADNC 집단의 실제 중앙값과 유효 기증자 수, 임상군 간 rank-biserial r을 기술적으로 표시한다. ADNC는 횡단적 집단 비교이며 개인의 질병 진행 궤적을 재현하지 않는다. 세부 통계 분석에서는 기증자를 독립적인 비교 단위로 설정한다. 병리 분석에는 Mann–Whitney U 검정, rank-biserial 효과크기, bootstrap 95% 신뢰구간, BY 다중검정 보정 및 공변량을 고려한 민감도 분석을 적용한다. 측정값의 분포와 효과크기를 함께 해석하며, 임상 Control군을 무병리군으로 간주하지 않는다.</p>
 
                 <h3>Data Availability</h3>
                 <p lang="ko">동일한 분석 원칙을 적용하되, 각 Level은 해당 데이터가 제공되는 영역에서만 수행한다. 아래는 현재 연구에 확보한 자료의 범위이며 결과 공개 여부와는 구분된다.</p>
@@ -1612,7 +1585,7 @@
                 <p lang="ko">정량 병리 및 전사체 분석 결과를 해부학적 영역 정보에 연계하고, 개별 결과와 한계를 함께 제공한다. 실측 공간전사체 좌표는 원래의 2D 지도에서 해석하며 환자별 3D 재구성으로 간주하지 않는다. 관찰된 연관성은 치료 표적의 후속 검증 가설을 제안하기 위한 근거로 활용하며, 인과관계나 치료 효과로 해석하지 않는다.</p>
                 <div class="adtrace-source-links">
                     <a class="adtrace-text-link" href="https://brain-map.org/consortia/sea-ad/our-data" target="_blank" rel="noopener noreferrer">SEA-AD Data &amp; Downloads ↗</a>
-                    <a class="adtrace-text-link" href="https://github.com/yoorimlee7/AD-TRACE/blob/main/DATA_SOURCES.md" target="_blank" rel="noopener noreferrer">Data Sources &amp; Attribution ↗</a>
+                    <a class="adtrace-text-link" href="DATA_SOURCES.md" target="_blank" rel="noopener noreferrer">Data Sources &amp; Attribution ↗</a>
                     <a class="adtrace-text-link" href="hip-atlas.html#sources">HIP Analysis Methods →</a>
                 </div>
             </div>
@@ -1645,7 +1618,7 @@
 
                 <article class="research-card">
                     <h3>Integrated Web Platform</h3>
-                    <p lang="ko">HIP 탐색적 분석과 인터랙티브 Atlas 제공 중. 다른 영역은 통합 후 추가 예정.</p>
+                    <p lang="ko">7개 뇌 영역의 통합 병리 지도 및 HIP 세부 Atlas 제공 중. 다른 세부 Atlas는 분석 수합 후 연결 예정.</p>
                     <a class="adtrace-text-link" href="hip-atlas.html">Open HIP Atlas →</a>
                 </article>
 
@@ -1693,7 +1666,7 @@
                             </div>
                             <div>
                                 <dt>Neural Circuit Changes</dt>
-                                <dd lang="ko">신경세포와 시냅스 기능 이상 및 신경회로의 변화가 인지 기능 장애와 어떻게 연결되는지 고찰하였다.</dd>
+                                <dd lang="ko">neuron과 시냅스 기능 이상 및 신경회로의 변화가 인지 기능 장애와 어떻게 연결되는지 고찰하였다.</dd>
                             </div>
                             <div>
                                 <dt>Therapeutic Targets</dt>
@@ -1775,7 +1748,7 @@
                         <h3 lang="ko">이유림</h3>
 
                         <p class="team-role">
-                            Team Leader
+                            Term2 Team Leader
                         </p>
 
                         <div class="team-affiliation" lang="ko">
@@ -1901,7 +1874,7 @@
                         <h3 lang="ko">이수인</h3>
 
                         <p class="team-role">
-                            Team Member
+                            Term1 Team Leader
                         </p>
 
                         <div class="team-affiliation" lang="ko">
@@ -2415,4 +2388,3 @@
 </body>
 
 </html>
-

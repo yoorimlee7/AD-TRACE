@@ -22,12 +22,16 @@ Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD), Allen Institute, Universi
 
 These publications document the SEA-AD research resource; they do not establish the validity of the independent AD-TRACE analyses.
 
+## AD-TRACE curated dataset and integrated map
+
+The AD-TRACE Master Dataset joins the publicly released SEA-AD Donor Metadata and Quantitative Neuropathology Summary Data by Donor ID. It preserves the research fields (including APOE genotype); the team assignment column is excluded. The workbook includes 587 Grey matter records across 7 regions and 2,160 fine-ROI records. Empty cells remain missing. The integrated map uses valid per-region, per-group medians (IQR and donor count) for the five quantitative markers. Clinical groups and ADNC categories are distinct. Rank-biserial r is calculated as the difference in the proportions of AD–Control pairs with AD greater versus less; ties contribute zero. The map is descriptive and has no inferential p-value claims. It does not contain donor-level records. The full workbook may be distributed only in compliance with applicable data-provider terms, including external partner terms.
+
 ## Anatomical reference geometry
 
 - BigBrain project, [BigBrain Hippocampus Segmentation, version 1.0](https://portal.conp.ca/dataset?id=projects%2FBigBrain_Hippocampus_Segmentation). The hippocampal reference surface is derived from the [2015 BigBrain release](https://bigbrain-ftp.loris.ca/bigbrain-ftp/BigBrainRelease.2015/Hippocampus_Segmentation/gii/). The surface has been decimated, reoriented, and colored for AD-TRACE; the anatomical geometry is not reconstructed from SEA-AD participants. The adapted BigBrain geometry is distributed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 - DeKraker, J., et al. (2020). Hippocampal subfields revealed through unfolding and unsupervised clustering of laminar and morphological features in 3D BigBrain. *NeuroImage*. https://doi.org/10.1016/j.neuroimage.2019.116328
 - Amunts, K., et al. (2013). BigBrain: An ultrahigh-resolution 3D human brain model. *Science, 340*, 1472–1475. https://doi.org/10.1126/science.1235381
-- Homepage decorative brain: [3DPX-003765 3DModel of Brain by Nevit Dilmen](https://commons.wikimedia.org/wiki/File:3DPX-003765_3DModel_of_Brain_Nevit_Dilmen.stl), adapted for display under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- Homepage decorative brain and integrated map anatomical reference (region markers are approximate; not segmented anatomy or subject-specific reconstruction): [3DPX-003765 3DModel of Brain by Nevit Dilmen](https://commons.wikimedia.org/wiki/File:3DPX-003765_3DModel_of_Brain_Nevit_Dilmen.stl), adapted for display under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ## Software
 
