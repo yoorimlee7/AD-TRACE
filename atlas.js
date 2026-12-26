@@ -63,7 +63,7 @@
     const sum=w.reduce((a,b)=>a+b,0)||1;
     return [1-coverage,...w.map(v=>v*coverage/sum)];
   }
-  let drawModel=()=>{}, pins={};
+  let drawModel=()=>{}, pins={}, staticMode=false;
   const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
   const rgb=a=>'rgb('+a.join(',')+')';
   const ct=[42,178,255],ad=[239,64,95],neutral=[202,213,225],missing=[105,112,126];
@@ -111,13 +111,13 @@
     b.onclick=()=>select(code);$('wholeRegionList').append(b);rows[code]=b;
     const pin=document.createElement('button');pin.type='button';pin.className='whole-pin';pin.hidden=true;
     pin.innerHTML='<span class="pin-dot" aria-hidden="true"></span><span class="pin-stem" aria-hidden="true"></span><span class="pin-tag"></span>';
-    pin.querySelector('.pin-tag').textContent=code;pin.dataset.region=code;pin.onclick=e=>{if(e.detail===0)select(code)};
+    pin.querySelector('.pin-tag').textContent=code;pin.dataset.region=code;pin.onclick=e=>{if(staticMode||e.detail===0)select(code)};
     $('wholePins').append(pin);pins[code]=pin;
   }
   function update(){
     $('wholeMarker').value=marker;
     for(const b of panel.querySelectorAll('[data-map-display]'))b.setAttribute('aria-pressed',String(b.dataset.mapDisplay===mapDisplay));
-    $('wholeMapDisplayNote').textContent=mapDisplay==='surface'?'Illustrative regional overlay · HIP/MEC: reference markers':'Approximate location markers';
+    $('wholeMapDisplayNote').textContent=staticMode?'Static 2D reference · approximate colored point markers':mapDisplay==='surface'?'Illustrative regional overlay · HIP/MEC: reference markers':'Approximate location markers';
     for(const b of panel.querySelectorAll('[data-map-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mapMode===mode));
     $('wholeStage').hidden=mode!=='stage';$('wholeClinical').hidden=mode!=='clinical';
     const isPreview=preview(), lo=STAGES[stageLo()],hi=STAGES[stageHi()];
@@ -165,6 +165,62 @@
     if(info.file){link.href=info.file;link.textContent='Open '+info.name+' Atlas →'}
     drawModel();
   }
+
+  // Static anatomical reference with live data-driven point colors; no surface measurement.
+  const STATIC_POINTS = {"HIP":[0.5645316274542558,0.5768144293116373],"MTG":[0.54835143440256,0.6337075793274205],"MEC":[0.4270684232837275,0.6887588431699234],"STG":[0.5290530723960776,0.5183941744954178],"DFC":[0.33823841731799276,0.3659473147831465],"V1C":[0.7889748701923771,0.5041775817149564],"ESOC":[0.7488843939806286,0.4005973548219915]};
+  function layoutPointLabels(points,w,h){
+        // Small screens: place labels on either side of each projected point.
+        // Reserve room for the toolbar and avoid covering other points.
+        const placed=[],visible=points.filter(p=>p.z>=-1&&p.z<=1&&p.x>=0&&p.x<=w&&p.y>=0&&p.y<=h);
+        for(const p of points){
+          const pin=pins[p.code];
+          if(!visible.includes(p)){pin.hidden=true;continue;}
+          const tag=pin.querySelector('.pin-tag'),stem=pin.querySelector('.pin-stem');
+          const tagW=42, tagH=23, pointX=p.x-8,pointY=p.y;
+          let best=null;
+          const shifts=[0,-29,29,-57,57,-84,84];
+          for(const dy of shifts)for(const dx of [14,-tagW-14,55,-tagW-55]){
+            const x=Math.max(3,Math.min(w-tagW-3,p.x+dx)),y=Math.max(16,Math.min(h-62,p.y+dy));
+            const overlaps=placed.filter(q=>Math.abs(q.y-y)<tagH+3&&x<q.x+tagW+4&&x+tagW+4>q.x).length;
+            const onPoint=visible.filter(q=>q.code!==p.code&&q.x>x-5&&q.x<x+tagW+5&&Math.abs(q.y-y)<tagH/2+4).length;
+            const score=Math.hypot(x+tagW/2-p.x,y-p.y)+overlaps*1000+onPoint*350;
+            if(!best||score<best.score)best={x,y,score};
+          }
+          const x=best.x,y=best.y;
+          // The base flex layout puts the label 21 px to the right of the pin.
+          pin.style.left=pointX+'px';pin.style.top=pointY+'px';
+          const labelDx=x-pointX-21,labelDy=y-pointY;
+          tag.style.transform='translate('+labelDx+'px,'+labelDy+'px)';
+          const endX=x+(x<p.x?tagW:0),lineX=endX-p.x,lineY=y-p.y;
+          stem.style.width=Math.hypot(lineX,lineY)+'px';stem.style.transform='rotate('+Math.atan2(lineY,lineX)+'rad)';
+          pin.hidden=false;placed.push({x,y});
+        }
+  }
+  function activateStaticReference(){
+    if(staticMode)return;
+    staticMode=true;mapDisplay='points';
+    const view=$('wholeView'),status=$('wholeModelStatus');
+    view.classList.add('is-static');
+    view.querySelectorAll('canvas').forEach(canvas=>canvas.remove());
+    $('wholeFallbackImage').hidden=false;
+    status.hidden=true;
+    $('wholeViewHint').textContent='Static reference · Select a region marker or use the results list';
+    $('wholeZoomOut').disabled=true;$('wholeZoomIn').disabled=true;$('wholeReset').disabled=true;
+    const surfaceButton=panel.querySelector('[data-map-display="surface"]');
+    surfaceButton.disabled=true;surfaceButton.title='Interactive 3D rendering unavailable on this device';
+    function layoutFallback(){
+      const w=view.clientWidth,h=view.clientHeight;
+      if(!w||!h)return;
+      const iw=Math.min(w,h*4/3),ih=iw*3/4;
+      const ox=(w-iw)/2,oy=(h-ih)/2;
+      const points=codes.map(code=>({code,x:ox+STATIC_POINTS[code][0]*iw,y:oy+STATIC_POINTS[code][1]*ih,z:0})).sort((a,b)=>a.y-b.y);
+      layoutPointLabels(points,w,h);
+    }
+    drawModel=layoutFallback;
+    new ResizeObserver(layoutFallback).observe(view);
+    update();
+  }
+
   $('wholeMarker').addEventListener('change',e=>{marker=e.target.value;update()});
   $('wholeSlider').addEventListener('input',e=>{stage=Math.max(0,Math.min(3,+e.target.value));update()});
   panel.querySelectorAll('[data-map-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mapMode;update()});
@@ -232,6 +288,7 @@
       renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
       renderer.domElement.setAttribute('aria-label','Rotatable original brain STL with softly edged schematic regional overlay and reference markers');
       view.prepend(renderer.domElement);
+      renderer.domElement.addEventListener('webglcontextlost',activateStaticReference,{once:true});
       // Use the same physically based material and studio reflection method
       // as the homepage brain. Widen and dim the panels instead of removing
       // reflected light; otherwise the surface looks like matte clay.
@@ -426,34 +483,10 @@
           const v=new THREE.Vector3().copy(symbols[code].spot.position).project(camera);
           return {code,x:(v.x*.5+.5)*w,y:(-.5*v.y+.5)*h,z:v.z};
         }).sort((a,b)=>a.y-b.y);
-        // Small screens: place labels on either side of each projected point.
-        // Reserve room for the toolbar and avoid covering other points.
-        const placed=[],visible=points.filter(p=>p.z>=-1&&p.z<=1&&p.x>=0&&p.x<=w&&p.y>=0&&p.y<=h);
-        for(const p of points){
-          const pin=pins[p.code];
-          if(!visible.includes(p)){pin.hidden=true;continue;}
-          const tag=pin.querySelector('.pin-tag'),stem=pin.querySelector('.pin-stem');
-          const tagW=42, tagH=23, pointX=p.x-8,pointY=p.y;
-          let best=null;
-          const shifts=[0,-29,29,-57,57,-84,84];
-          for(const dy of shifts)for(const dx of [14,-tagW-14,55,-tagW-55]){
-            const x=Math.max(3,Math.min(w-tagW-3,p.x+dx)),y=Math.max(16,Math.min(h-62,p.y+dy));
-            const overlaps=placed.filter(q=>Math.abs(q.y-y)<tagH+3&&x<q.x+tagW+4&&x+tagW+4>q.x).length;
-            const onPoint=visible.filter(q=>q.code!==p.code&&q.x>x-5&&q.x<x+tagW+5&&Math.abs(q.y-y)<tagH/2+4).length;
-            const score=Math.hypot(x+tagW/2-p.x,y-p.y)+overlaps*1000+onPoint*350;
-            if(!best||score<best.score)best={x,y,score};
-          }
-          const x=best.x,y=best.y;
-          // The base flex layout puts the label 21 px to the right of the pin.
-          pin.style.left=pointX+'px';pin.style.top=pointY+'px';
-          const labelDx=x-pointX-21,labelDy=y-pointY;
-          tag.style.transform='translate('+labelDx+'px,'+labelDy+'px)';
-          const endX=x+(x<p.x?tagW:0),lineX=endX-p.x,lineY=y-p.y;
-          stem.style.width=Math.hypot(lineX,lineY)+'px';stem.style.transform='rotate('+Math.atan2(lineY,lineX)+'rad)';
-          pin.hidden=false;placed.push({x,y});
-        }
+        layoutPointLabels(points,w,h);
       }
       function render(){
+        if(staticMode)return;
         const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;
         const aspect=w/h,half=3.38/Math.min(1,aspect)/zoom;
         camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;
@@ -492,12 +525,11 @@
           if(!note.textContent.endsWith(suffix))note.textContent+=suffix;
         }
         if(shaderFailed){
-          status.hidden=false;
-          status.textContent='3D 그래픽을 표시할 수 없습니다. 오른쪽 영역별 측정값은 계속 사용할 수 있습니다.';
+          activateStaticReference();return;
         }
         layoutPins(w,h);
       }
-      function resize(){if(view.clientWidth&&view.clientHeight){
+      function resize(){if(!staticMode&&view.clientWidth&&view.clientHeight){
         const w=view.clientWidth,h=view.clientHeight;
         const dpr=Math.min(2.25,Math.max(1.5,window.devicePixelRatio||1),Math.sqrt(1800000/(w*h)));
         renderer.setPixelRatio(dpr);
@@ -520,7 +552,7 @@
       }
       // Entire model, including labels, is a drag target. Selection only on a stationary tap.
       view.addEventListener('pointerdown',e=>{
-        if(e.target.closest('.whole-view-tools')||previous||(e.pointerType==='mouse'&&e.button!==0))return;
+        if(staticMode||e.target.closest('.whole-view-tools')||previous||(e.pointerType==='mouse'&&e.button!==0))return;
         previous={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,id:e.pointerId,moved:false,pin:e.target.closest('.whole-pin')?.dataset.region};
         view.setPointerCapture(e.pointerId);
       });
@@ -544,8 +576,8 @@
       status.hidden=true;resize();update();
     }catch(e){
       console.error('Integrated reference model:',e);
-      if(renderer){renderer.domElement.remove();renderer.dispose()}
-      status.hidden=false;status.textContent='3D 모델을 표시할 수 없습니다. 오른쪽 영역 목록과 측정값은 계속 사용할 수 있습니다. Live Server 또는 배포된 웹사이트에서 다시 시도해 주세요.';
+      if(renderer){try{renderer.domElement.remove();renderer.dispose()}catch(_){}}
+      activateStaticReference();
     }
   }
   if('IntersectionObserver'in window){
@@ -554,13 +586,13 @@
   }else startModel();
 
   // The workbook is published separately only once data-provider conditions are satisfied.
-  const dl=$('masterDownload'),dlStatus=$('masterDownloadStatus');
+  const dl=$('masterDownload'),dlStatus=$('masterDownloadStatus'),dict=$('dictionaryDownload'),dictStatus=$('dictionaryDownloadStatus');
+  function workbookStatus(ok){for(const [link,info] of [[dl,dlStatus],[dict,dictStatus]]){if(!link||!info)continue;link.hidden=!ok;info.hidden=ok;if(!ok)info.textContent='Dataset download not yet available';}}
   if(dl&&dlStatus&&location.protocol.startsWith('http')){
     fetch(new URL(dl.getAttribute('href'),document.baseURI),{method:'HEAD'}).then(r=>{
       const ct=r.headers.get('content-type')||'';
-      if(r.ok&&!ct.includes('text/html')){dl.hidden=false;dlStatus.hidden=true;}
-      else dlStatus.textContent='Dataset download not yet available';
-    }).catch(()=>{dlStatus.textContent='Dataset download not yet available'});
+      workbookStatus(r.ok&&!ct.includes('text/html'));
+    }).catch(()=>workbookStatus(false));
   }
   // Active navigation preserves existing anchor URLs.
   const navLinks=[...document.querySelectorAll('.site-header nav a[href^="#"]')];

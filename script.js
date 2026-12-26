@@ -4,6 +4,14 @@ async function initializeBrain() {
     const container = document.getElementById("brain-container");
 
     if (!container) return;
+    let fallbackShown = false;
+    function showFallback() {
+        if (fallbackShown) return;
+        fallbackShown = true;
+        container.querySelectorAll('canvas').forEach(canvas => canvas.remove());
+        const image = document.getElementById('homeBrainFallback');
+        if (image) image.hidden = false;
+    }
 
     try {
 
@@ -58,6 +66,7 @@ async function initializeBrain() {
         renderer.domElement.style.cursor = "grab";
 
         container.appendChild(renderer.domElement);
+        renderer.domElement.addEventListener('webglcontextlost', showFallback, {once: true});
 
 
         // 02. Crystal Reflection Environment
@@ -455,6 +464,7 @@ const glassMaterial =
 
         function animate() {
 
+            if (fallbackShown) return;
             requestAnimationFrame(animate);
 
             const delta = clock.getDelta();
@@ -469,7 +479,12 @@ const glassMaterial =
 
             controls.update(delta);
 
-            renderer.render(scene, camera);
+            try {
+                renderer.render(scene, camera);
+            } catch (error) {
+                console.warn('Brain rendering unavailable:', error);
+                showFallback();
+            }
 
         }
 
@@ -501,10 +516,7 @@ const glassMaterial =
 
         console.error("Brain model error:", error);
 
-        container.innerHTML =
-            '<p style="color:#aabccc;text-align:center;">' +
-            'Unable to load the 3D brain model.' +
-            '</p>';
+        showFallback();
 
     }
 

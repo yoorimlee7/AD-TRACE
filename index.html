@@ -8,11 +8,11 @@
 
     <title>AD-TRACE Project</title>
 
-    <link rel="stylesheet" href="style.css?v=11">
-    <script src="script.js" defer></script>
-    <script src="atlas.js?v=11" defer></script>
+    <link rel="stylesheet" href="style.css?v=12">
+    <script src="script.js?v=12" defer></script>
+    <script src="atlas.js?v=12" defer></script>
     <style>
-        /* Brain Explorer directory: scoped to preserve the existing site. */
+        /* Pathology Atlas directory: scoped to preserve the existing site. */
         #explorer-container.atlas-directory {
             min-height: 0;
             display: block;
@@ -235,7 +235,7 @@
             .adtrace-detail-card { padding: 20px; }
             .adtrace-coverage > div { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
         }
-        /* Unified Brain Explorer and region-level coverage. */
+        /* Unified Pathology Atlas and region-level coverage. */
         #explorer .atlas-hip-levels {
             margin-top: 28px;
             padding-top: 22px;
@@ -523,7 +523,7 @@
             <a href="#home">Home</a>
             <a href="#research">Research</a>
             <a href="#review">Review Article</a>
-            <a href="#explorer">Brain Explorer</a>
+            <a href="#explorer">Pathology Atlas</a>
             <a href="#methodology">Methodology</a>
             <a href="#outputs">Research Outputs</a>
             <a href="#about">About</a>
@@ -564,7 +564,7 @@
                     </a>
 
                     <a class="button secondary" href="#explorer">
-                        Brain Explorer
+                        Pathology Atlas
                     </a>
 
                 </div>
@@ -572,7 +572,7 @@
             </div>
 
             <div class="hero-visual">
-                <div id="brain-container"></div>
+                <div id="brain-container"><img id="homeBrainFallback" class="home-brain-fallback" src="brain-home-reference.png" alt="Static reference rendering of the original anatomical brain model" hidden></div>
             </div>
 
         </section>
@@ -690,9 +690,9 @@
             <div>
                 <h4>Spatial Neuropathology</h4>
                 <p>
-                    알츠하이머병의 병리적 변화는 뇌 영역과 세부
-                    해부학적 구조에 따라 어떠한 차이를 보이며,
-                    기증자 간 변이와 Control군 및 AD군 간 차이는
+                    알츠하이머병의 영역별 병리 및 전사체 특성은
+                    Control군과 AD군에서 어떠한 차이를 보이며,
+                    세부 영역별 분포와 기증자 간 변이는
                     어떻게 나타나는가?
                 </p>
             </div>
@@ -701,13 +701,13 @@
         <article class="question-item">
             <span class="question-number">RQ 05</span>
             <div>
-                <h4>Regional Pathology & Variation</h4>
+                <h4>Therapeutic Exploration</h4>
                 <p>
-                    Control군과 AD군을 비교했을 때 각 뇌 영역에서
-                    차이가 두드러지는 병리 및 전사체 지표는 무엇이며,
-                    병리의 세부 영역별 분포와 기증자 간 변이는 
-                    어떠한 양상을 보이는가?
+                    영역별 병리 및 전사체 분석 결과는 기존 치료 표적의
+                    생물학적 특성을 이해하고, 향후 치료 전략에 관한
+                    검증 가설을 설정하는 데 어떠한 기여를 할 수 있는가?
                 </p>
+            </div>
         </article>
 
     </div>
@@ -1289,16 +1289,16 @@
         </section>
 
 
-        <!-- BRAIN EXPLORER · INTEGRATED REGIONAL ATLAS -->
+        <!-- PATHOLOGY ATLAS · INTEGRATED REGIONAL ATLAS -->
 
         <section class="explorer-section" id="explorer">
             <p class="section-label">INTERACTIVE NEUROPATHOLOGY ATLAS</p>
-            <h2>Brain Explorer</h2>
+            <h2>Pathology Atlas</h2>
             <p lang="ko">7개 뇌 영역의 공통 정량 병리 결과를 통합 지도에서 비교한다. 각 영역의 세부 분석과 전사체·공간 지도는 아래 지역별 Atlas에서 확인할 수 있다.</p>
 
             <div class="whole-atlas" id="whole-atlas" aria-labelledby="wholeAtlasTitle">
                 <div class="whole-head">
-                    <div><h3 id="wholeAtlasTitle">Integrated Pathology Map</h3>
+                    <div><h3 id="wholeAtlasTitle">Integrated Pathology Atlas</h3>
                     <p>Grey matter · 7 brain regions · 84 donors</p></div>
                     <a class="whole-link" href="#methodology">Data &amp; Methods ↗</a>
                 </div>
@@ -1345,13 +1345,14 @@
                         </div>
                         <div class="whole-view" id="wholeView">
                             <p class="whole-model-status" id="wholeModelStatus" role="status">3D reference loading…</p>
+                            <img id="wholeFallbackImage" class="whole-fallback-image" src="brain-atlas-reference.png" alt="Static reference brain with approximate regional markers" hidden>
                             <div class="whole-pins" id="wholePins"></div>
                             <div class="whole-view-tools">
                                 <button type="button" id="wholeZoomOut" aria-label="Zoom out" disabled>−</button>
                                 <button type="button" id="wholeZoomIn" aria-label="Zoom in" disabled>+</button>
                                 <button type="button" id="wholeReset" disabled>Reset view</button>
                             </div>
-                            <div class="whole-view-hint">Drag anywhere to rotate · Tap to select</div>
+                            <div class="whole-view-hint" id="wholeViewHint">Drag anywhere to rotate · Tap to select</div>
                         </div>
                         <div class="whole-legend">
                             <div class="whole-legend-title"><span id="wholeLegendTitle">Median</span><span id="wholeUnit">%</span></div>
@@ -1551,7 +1552,7 @@
                     <div><strong>03 · Dataset</strong><p>Master, Fine_ROI, Coverage, Dictionary, START</p></div>
                     <div><strong>04 · Analysis</strong><p>기증자 단위 분석 및 해부학적 참조 모델 연계</p></div>
                 </div>
-                <p class="data-conditions" lang="ko">임상 Control 32명, AD 23명, 기타/제외 29명. ADNC는 별도 병리 분류(Not AD / Low / Intermediate / High)이다. 원본 자료와 해당 이용 조건 및 인용 정책을 준수한다.</p>
+                <p class="data-conditions" lang="ko">임상 Control 32명, AD 23명, 기타/제외 29명. ADNC는 별도 병리 분류(Not AD / Low / Intermediate / High)이다. 원본 자료의 출처 및 인용 정책을 명시하며, 공개 파일의 재사용은 각 자료 제공기관의 이용 조건을 따른다.</p>
                 <div class="adtrace-source-links"><a class="adtrace-text-link" href="https://brain-map.org/consortia/sea-ad/our-data" target="_blank" rel="noopener noreferrer">Original SEA-AD data ↗</a><a class="adtrace-text-link" href="https://alleninstitute.org/legal/terms-of-use" target="_blank" rel="noopener noreferrer">Terms of use ↗</a><a class="adtrace-text-link" href="https://alleninstitute.org/legal/citation-policy" target="_blank" rel="noopener noreferrer">Citation policy ↗</a></div>
             </div>
 
@@ -1581,6 +1582,15 @@
             <div class="adtrace-method-summary">
                 <h3>Common Analytical Principles</h3>
                 <p lang="ko">통합 지도는 각 임상·ADNC 집단의 실제 중앙값과 유효 기증자 수, 임상군 간 rank-biserial r을 기술적으로 표시한다. ADNC는 횡단적 집단 비교이며 개인의 질병 진행 궤적을 재현하지 않는다. 세부 통계 분석에서는 기증자를 독립적인 비교 단위로 설정한다. 병리 분석에는 Mann–Whitney U 검정, rank-biserial 효과크기, bootstrap 95% 신뢰구간, BY 다중검정 보정 및 공변량을 고려한 민감도 분석을 적용한다. 측정값의 분포와 효과크기를 함께 해석하며, 임상 Control군을 무병리군으로 간주하지 않는다.</p>
+
+                <div class="public-method-files" aria-label="Research reproducibility resources">
+                    <h3>Reproducibility Resources</h3>
+                    <p lang="ko">공개 자료의 출처와 데이터 정제, 분석 단위 및 통계·시각화 절차를 명시한다. 세부 분석 코드와 최종 결과는 전체 영역의 분석을 수합한 뒤 공개할 예정이다.</p>
+                    <div class="public-method-row"><span class="data-file-type">XLSX</span><div><strong>Master Dataset &amp; Data Dictionary</strong><small>Workbook의 Dictionary 시트 · 변수 정의 및 단위</small></div><a href="AD-TRACE_Master_Dataset_v0.1_Public.xlsx" id="dictionaryDownload" download hidden>Download ↓</a><span id="dictionaryDownloadStatus" class="data-file-status">Workbook availability pending</span></div>
+                    <div class="public-method-row"><span class="data-file-type">MD</span><div><strong>Analysis Protocol &amp; Methods</strong><small>Common workflow · analysis levels · interpretation limits</small></div><a href="ANALYSIS_METHODS.md" download>Download ↓</a></div>
+                    <div class="public-method-row"><span class="data-file-type">MD</span><div><strong>Data Sources &amp; Attribution</strong><small>Original data · reference models · licenses</small></div><a href="DATA_SOURCES.md" download>Download ↓</a></div>
+                    <div class="public-method-row"><span class="data-file-type">IPYNB</span><div><strong>Analysis Code</strong><small>Regional and integrated analysis notebooks</small></div><span class="data-file-status">After final analysis</span></div>
+                </div>
 
                 <h3>Data Availability</h3>
                 <p lang="ko">동일한 분석 원칙을 적용하되, 각 Level은 해당 데이터가 제공되는 영역에서만 수행한다. 아래는 현재 연구에 확보한 자료의 범위이며 결과 공개 여부와는 구분된다.</p>

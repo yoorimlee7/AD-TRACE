@@ -38,3 +38,9 @@ The AD-TRACE Master Dataset joins the publicly released SEA-AD Donor Metadata an
 Three.js — copyright three.js authors, [MIT License](https://github.com/mrdoob/three.js/blob/dev/LICENSE).
 
 The website's source and results are not offered under a single blanket license that supersedes the original providers' terms.
+
+## Static reference images
+
+The compatibility images (brain-home-reference.png and brain-atlas-reference.png) are rendered from the same adapted Nevit Dilmen STL, cropped and shaded in Blender; they are distributed under CC BY-SA 3.0. The hip-reference.png image is rendered from the same adapted BigBrain hippocampal geometry under CC BY-NC-SA 4.0. Their lighting, viewpoints and neutral shading are illustrative, not measured tissue properties. The integrated 2D fallback projects the same approximate reference positions and uses live regional summary colors for point markers only; it does not map or infer anatomical parcel boundaries. The HIP static image does not encode pathology values.
+
+For the current analysis workflow and interpretation limits, see [ANALYSIS_METHODS.md](ANALYSIS_METHODS.md). The final code release is planned after the regional analyses have been integrated and verified.
