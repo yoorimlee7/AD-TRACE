@@ -8,9 +8,9 @@
 
     <title>AD-TRACE Project</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=11">
     <script src="script.js" defer></script>
-    <script src="atlas.js" defer></script>
+    <script src="atlas.js?v=11" defer></script>
     <style>
         /* Brain Explorer directory: scoped to preserve the existing site. */
         #explorer-container.atlas-directory {
@@ -1323,10 +1323,11 @@
                 </div>
                 <div class="whole-stage" id="wholeStage">
                     <div class="whole-stage-title"><label for="wholeSlider">AD neuropathological change</label><output id="wholeStageName" for="wholeSlider">Not AD</output></div>
-                    <input id="wholeSlider" type="range" min="0" max="3" step="1" value="0" aria-valuetext="Not AD">
+                    <input id="wholeSlider" type="range" min="0" max="3" step="0.01" value="0" aria-valuetext="Not AD">
                     <div class="whole-stage-ticks" aria-label="ADNC categories">
                         <button type="button" data-map-stage="0">Not AD</button><button type="button" data-map-stage="1">Low</button><button type="button" data-map-stage="2">Intermediate</button><button type="button" data-map-stage="3">High</button>
                     </div>
+                    <p class="whole-preview-note" id="wholePreviewNote" hidden>중간 위치는 두 독립 집단의 색상 전환만 보여준다. 중간 병리 단계의 측정값이나 개인의 질병 진행을 의미하지 않는다.</p>
                 </div>
                 <div class="whole-clinical" id="wholeClinical" hidden><div class="whole-tabs" role="group" aria-label="Clinical group">
                     <button type="button" data-map-clinical="Control" aria-pressed="true"><i class="whole-dot ct"></i>Control</button>
@@ -1335,6 +1336,13 @@
                 <p id="wholeModeNote" class="whole-mode-note" aria-live="polite"></p>
                 <div class="whole-grid">
                     <div class="whole-model-column">
+                        <div class="whole-display-toolbar">
+                            <div class="whole-tabs" role="group" aria-label="Map display">
+                                <button type="button" data-map-display="surface" aria-pressed="true">Surface map</button>
+                                <button type="button" data-map-display="points" aria-pressed="false">Point markers</button>
+                            </div>
+                            <p id="wholeMapDisplayNote" class="whole-display-note" aria-live="polite">Illustrative regional overlay · HIP/MEC: reference markers</p>
+                        </div>
                         <div class="whole-view" id="wholeView">
                             <p class="whole-model-status" id="wholeModelStatus" role="status">3D reference loading…</p>
                             <div class="whole-pins" id="wholePins"></div>
@@ -1343,16 +1351,18 @@
                                 <button type="button" id="wholeZoomIn" aria-label="Zoom in" disabled>+</button>
                                 <button type="button" id="wholeReset" disabled>Reset view</button>
                             </div>
-                            <div class="whole-view-hint">Drag to rotate · Select a region</div>
+                            <div class="whole-view-hint">Drag anywhere to rotate · Tap to select</div>
                         </div>
                         <div class="whole-legend">
                             <div class="whole-legend-title"><span id="wholeLegendTitle">Median</span><span id="wholeUnit">%</span></div>
                             <div id="wholeGradient" class="whole-gradient"></div>
-                            <div class="whole-legend-values"><span id="wholeLegendMin">0</span><span id="wholeLegendMid"></span><span id="wholeLegendMax"></span></div>
+                            <div class="whole-legend-values"><span id="wholeLegendMin">0</span><span id="wholeLegendQ1"></span><span id="wholeLegendMid"></span><span id="wholeLegendQ3"></span><span id="wholeLegendMax"></span></div>
+                            <div class="whole-scale-notes"><span id="wholeScaleNote"></span><span><i class="whole-unmapped"></i>Unmapped surface</span></div>
                         </div>
-                        <p class="whole-caption">영역 위치는 해부학적 참조 표면에 표시한 근사 위치이며 세부 분할 또는 실측 병리 좌표가 아니다. 표식 크기는 실제 병리 범위를 나타내지 않으며 좌·우를 별도 측정한 값으로 해석할 수 없다. <a href="DATA_SOURCES.md">Reference &amp; attribution</a></p>
+                        <p class="whole-caption">색상은 선택한 지표의 영역별 집단 중앙값 또는 효과크기를 나타낸다. 색이 진하거나 높다고 해서 모든 지표에서 병리 중증도가 높다는 뜻은 아니다. 홈페이지와 같은 참조 뇌 표면에 영역별 색을 개략적으로 표시했다. 부드러운 색상 경계는 시각적 표현이며 실측 해부학적 경계, 병리의 공간적 농도 또는 병변 크기를 의미하지 않는다. 청록색 참조 표면은 매핑되지 않은 위치이며 병리가 없다는 뜻이 아니다. HIP와 MEC는 내부 참조 표식으로 표시한다. 좌우에 같은 값을 표시하며 별도의 좌우 측정 결과가 아니다. <a href="DATA_SOURCES.md">Reference &amp; attribution</a></p>
                     </div>
                     <div class="whole-results">
+                        <p id="wholeResultsContext" class="whole-results-context"></p>
                         <div class="whole-region-list" id="wholeRegionList" aria-label="Regional comparisons"></div>
                         <div class="whole-detail" id="wholeDetail" aria-live="polite">
                             <h4 id="wholeRegionName">Hippocampus</h4>
@@ -1748,7 +1758,7 @@
                         <h3 lang="ko">이유림</h3>
 
                         <p class="team-role">
-                            Term2 Team Leader
+                            Team Leader
                         </p>
 
                         <div class="team-affiliation" lang="ko">
@@ -1874,7 +1884,7 @@
                         <h3 lang="ko">이수인</h3>
 
                         <p class="team-role">
-                            Term1 Team Leader
+                            Team Member
                         </p>
 
                         <div class="team-affiliation" lang="ko">

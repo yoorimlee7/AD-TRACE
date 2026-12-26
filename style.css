@@ -1336,3 +1336,63 @@ a, a *, button, button * {
 @media(max-width:600px){.site-header nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:16px;white-space:nowrap;padding-bottom:10px}.whole-head{flex-direction:column;gap:4px}.whole-toolbar{gap:12px}.whole-toolbar label,.whole-mode-wrap{width:100%}.whole-toolbar select{width:100%}.whole-tabs button{padding:8px 9px;flex:1;font-size:11px}.whole-view{height:340px}.whole-view-hint{font-size:9px;bottom:55px}.whole-view-tools{bottom:10px;right:10px}.whole-pin{font-size:10px}.whole-pin .pin-dot{width:13px;height:13px}.whole-pin .pin-tag{padding:1px 3px}.data-curation-stats,.data-curation-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.whole-row{grid-template-columns:42px minmax(0,1fr) minmax(65px,auto)}}
 
 .whole-pin .pin-dot{opacity:.90;position:relative;z-index:2}.whole-pin .pin-tag{position:relative;z-index:2}.whole-pin .pin-stem{position:absolute;height:1px;background:#87bbce;left:8px;top:50%;transform-origin:0 0;opacity:.72;pointer-events:none}
+
+/* v2.1 — surface colors and readable map labels */
+.whole-display-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;flex-wrap:wrap}.whole-display-toolbar .whole-tabs{margin:0}.whole-display-toolbar .whole-tabs button{min-height:34px;padding:6px 11px}.whole-display-note{margin:0;color:#b3ceda;font-size:11px;line-height:1.5}.whole-pin .pin-tag{min-width:37px;text-align:center;font-size:10px;line-height:1.4}.whole-pin .pin-dot{width:16px;height:16px}.whole-pin .pin-stem{left:8px}.whole-pin .pin-tag{border-color:#7694a4}.whole-view-hint{max-width:48%;line-height:1.25;bottom:15px}.whole-view{background:radial-gradient(ellipse at 48% 47%,#183345 0,#0a1a2b 75%)}@media(max-width:600px){.whole-display-toolbar{display:block}.whole-display-toolbar .whole-tabs{display:flex}.whole-display-note{margin-top:8px}.whole-view-hint{bottom:54px;max-width:95%;left:10px;font-size:10px}.whole-pin .pin-dot{width:16px;height:16px}.whole-pin .pin-tag{padding:2px 4px;font-size:10px}}
+
+/* Integrated map: continuous cohort color preview, sharp schematic boundaries. */
+#wholeSlider{appearance:none;-webkit-appearance:none;height:8px;border-radius:6px;background:linear-gradient(to right,#43cce8 0 var(--progress,0%),#3a5068 var(--progress,0%) 100%);margin:19px 0 12px;touch-action:pan-y}
+#wholeSlider::-webkit-slider-thumb{-webkit-appearance:none;width:23px;height:23px;background:#fafcff;border:3px solid #39bedd;border-radius:50%;box-shadow:0 0 0 3px #132d43;cursor:grab}
+#wholeSlider::-moz-range-thumb{width:19px;height:19px;background:#fafcff;border:3px solid #39bedd;border-radius:50%;cursor:grab}
+#wholeSlider:focus-visible{outline:2px solid #90deff;outline-offset:5px}
+.whole-stage-title output{font-size:14px;text-align:right}
+.whole-preview-note{margin:8px 0 0;font-size:11px;line-height:1.6;color:#f3d698}
+.whole-preview-note[hidden]{display:none}
+.whole-view,.whole-pin,.whole-pin .pin-tag{touch-action:none;user-select:none;-webkit-user-select:none}
+.whole-view.is-dragging,.whole-view.is-dragging *{cursor:grabbing!important}
+.whole-pin .pin-tag{background:#08172bef;border-color:var(--pin);font-size:11px;min-width:39px;padding:3px 4px;box-shadow:0 1px 4px #071524}
+.whole-pin[aria-pressed=true] .pin-tag{background:#eef8fe;color:#10283f;border-color:white;box-shadow:0 0 0 2px var(--pin)}
+.whole-pin .pin-dot{box-shadow:0 0 0 2px #0d2033;border:2px solid #e8f2ff}
+.whole-pin .pin-stem{background:#dbe7f1;opacity:.9}
+.whole-view{background:radial-gradient(ellipse at 50% 47%,#20354d 0,#101e31 78%);height:clamp(365px,37vw,520px)}
+.whole-gradient{height:16px;border-radius:3px;border:1px solid #a4b6c870}
+.whole-legend-values{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font-size:11px;margin-top:5px;font-variant-numeric:tabular-nums}
+.whole-legend-values span{text-align:center;white-space:nowrap}
+.whole-legend-values span:first-child{text-align:left}.whole-legend-values span:last-child{text-align:right}
+.whole-scale-notes{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:10px;line-height:1.4;color:#c0cedf;margin-top:9px}
+.whole-unmapped{display:inline-block;width:10px;height:10px;background:#65717f;border:1px solid #d6e1ed;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.whole-results-context{color:#b7cbdc;font-size:12px;font-weight:650;margin:0 0 8px}
+.whole-row{grid-template-columns:65px minmax(16px,1fr) minmax(74px,auto);gap:7px}
+.whole-row .whole-code{display:flex;align-items:center;gap:6px}
+.whole-swatch{display:block;flex:none;width:15px;height:15px;border-radius:3px;background:var(--swatch);border:1px solid #e2edffb0}
+.whole-row .whole-bar{height:10px}
+#wholeSelectedValue{white-space:pre-line}
+@media(max-width:600px){.whole-view{height:350px}.whole-pin .pin-tag{font-size:10px;min-width:34px;padding:2px 3px}.whole-view-hint{font-size:10px}.whole-legend-values{font-size:10px}.whole-row{grid-template-columns:58px minmax(12px,1fr) minmax(65px,auto);gap:5px}.whole-row .whole-val{font-size:11px}.whole-stage-title{align-items:flex-start}.whole-stage-title output{max-width:52%;line-height:1.25}}
+
+.whole-row.is-preview .whole-bar{visibility:hidden}.whole-row.is-preview{grid-template-columns:65px minmax(0,1fr) auto}.whole-row.is-preview .whole-val{white-space:nowrap}
+@media(max-width:600px){.whole-row.is-preview{grid-template-columns:58px minmax(0,1fr) auto}}
+.whole-legend-values{display:block;position:relative;height:17px}
+.whole-legend-values span{position:absolute;top:0;transform:translateX(-50%)}
+.whole-legend-values span:nth-child(1){left:0;transform:none}
+.whole-legend-values span:nth-child(2){left:25%}
+.whole-legend-values span:nth-child(3){left:50%}
+.whole-legend-values span:nth-child(4){left:75%}
+.whole-legend-values span:nth-child(5){right:0;transform:none}
+.whole-stage-ticks{position:relative;display:block;height:37px}
+.whole-stage-ticks button{position:absolute;top:0;transform:translateX(-50%)}
+.whole-stage-ticks button:nth-child(1){left:0;transform:none}
+.whole-stage-ticks button:nth-child(2){left:33.333%}
+.whole-stage-ticks button:nth-child(3){left:66.667%}
+.whole-stage-ticks button:nth-child(4){right:0;transform:none}
+
+/* Crystal context: quiet cool backdrop, clear highlights, saturation preserved. */
+.whole-view{background:radial-gradient(ellipse at 48% 43%,#14384b 0,#0b1e30 46%,#081522 86%);border-color:#345669}
+.whole-unmapped{background:#278f9e55;box-shadow:inset 0 0 3px #b9eef6a0;border-color:#86cfda}
+.whole-pin .pin-tag{border-color:var(--pin);background:#091b2deb}
+
+/* Original cyan reference brain, quiet lighting and no mesh boundary strokes. */
+.whole-view{background:radial-gradient(ellipse at 48% 45%,#14374a 0,#0c2031 48%,#081522 88%);border-color:#345669}
+.whole-unmapped{background:#48c4d499;box-shadow:none;border-color:#70bcc8}
+.whole-pin .pin-stem{background:#9ab6c2;opacity:.54}
+.whole-pin .pin-dot{box-shadow:0 0 0 1px #183344;border-color:#d1e6ed}
+.whole-pin .pin-tag{background:#091b2dec;box-shadow:none}

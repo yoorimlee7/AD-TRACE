@@ -26,18 +26,59 @@
     ESOC:{name:'Extrastriate Occipital Cortex',pos:[1.65,.72,1.25],file:null}
   };
   const codes = Object.keys(REGIONS);
-  let marker='ptau_area_pct', mode='stage', stage=0, clinical='Control', region='HIP';
+  let marker='ptau_area_pct', mode='stage', stage=0, clinical='Control', region='HIP', mapDisplay='surface';
+  // Fixed schematic zones on the reference STL. The radii set only the
+  // display footprint; these are NOT registered anatomical masks or lesion extents.
+  const SURFACE_ZONES = [
+    {code:'DFC',radius:[.94,.89,.87]},
+    {code:'STG',radius:[1.05,.42,.66]},
+    {code:'MTG',radius:[1.03,.52,.72]},
+    {code:'V1C',radius:[.70,.79,.91]},
+    {code:'ESOC',radius:[.80,.71,.83]}
+  ];
+  const INTERNAL = new Set(['HIP','MEC']);
+  function zoneAt(x,y,z){
+    let index=-1,distance=1.14;
+    for(let j=0;j<SURFACE_ZONES.length;j++){
+      const zone=SURFACE_ZONES[j],p=REGIONS[zone.code].pos,r=zone.radius;
+      // Regional observations are not hemisphere-specific; mirror the schematic only.
+      const d=Math.hypot((x-p[0])/r[0],(y-p[1])/r[1],(Math.abs(z)-p[2])/r[2]);
+      if(d<distance){distance=d;index=j}
+    }
+    // Approximate region choice for anchors and interaction only.
+    return index;
+  }
+  // Feather only the display edge, not the underlying measurements. The region
+  // with the nearest normalized center owns the core. A narrow transition
+  // softens boundaries on the STL, not a claim about tissue-level gradients.
+  function displayWeights(x,y,z){
+    const ds=SURFACE_ZONES.map(({code,radius:r})=>{
+      const p=REGIONS[code].pos;
+      return Math.hypot((x-p[0])/r[0],(y-p[1])/r[1],(Math.abs(z)-p[2])/r[2]);
+    });
+    const nearest=Math.min(...ds);
+    const smooth=(a,b,v)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
+    const coverage=1-smooth(.98,1.16,nearest);
+    const w=ds.map(d=>1-smooth(0,.15,d-nearest));
+    const sum=w.reduce((a,b)=>a+b,0)||1;
+    return [1-coverage,...w.map(v=>v*coverage/sum)];
+  }
   let drawModel=()=>{}, pins={};
   const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
   const rgb=a=>'rgb('+a.join(',')+')';
-  const ct=[23,207,238],ad=[255,85,56],neutral=[104,116,128],missing=[93,108,122];
-  function medColor(v) {
-    if(v==null) return rgb(missing);
-    const t=Math.max(0,Math.min(1,v/MARKERS[marker].scale));
-    return rgb(t<.5?mix([36,156,181],[255,201,67],2*t):mix([255,201,67],ad,(t-.5)*2));
+  const ct=[42,178,255],ad=[239,64,95],neutral=[202,213,225],missing=[105,112,126];
+  // Fixed per-marker asinh scale highlights small nonzero values without changing the data.
+  const stretch=40;
+  const paletteStops=[[25,86,183],[25,188,229],[251,222,92],[250,139,44],[216,37,88]];
+  const scaled=v=>Math.asinh(stretch*Math.max(0,Math.min(1,v/MARKERS[marker].scale)))/Math.asinh(stretch);
+  const unscaled=t=>MARKERS[marker].scale*Math.sinh(t*Math.asinh(stretch))/stretch;
+  function medRGB(v) {
+    if(v==null)return missing;
+    const t=scaled(v)*4, i=Math.min(3,Math.floor(t));
+    return mix(paletteStops[i],paletteStops[i+1],t-i);
   }
-  function effectColor(v) {
-    return v==null?rgb(missing):rgb(mix(neutral,v>0?ad:ct,Math.pow(Math.min(1,Math.abs(v)),.72)));
+  function effectRGB(v) {
+    return v==null?missing:mix(neutral,v>0?ad:ct,Math.min(1,Math.abs(v)));
   }
   function fmt(v,precision=3) {
     if(v==null||!Number.isFinite(v))return '—';
@@ -45,52 +86,77 @@
     return v.toLocaleString('en-US',{maximumFractionDigits:precision});
   }
   const signed=v=>v==null?'—':(v>0?'+':'')+fmt(v,3);
-  const activeGroup=()=>mode==='stage'?STAGES[stage]:clinical;
+  const stageLo=()=>Math.floor(stage+1e-9);
+  const stageHi=()=>Math.min(3,Math.ceil(stage-1e-9));
+  const preview=()=>mode==='stage'&&stageLo()!==stageHi();
+  const activeGroup=()=>mode==='stage'?STAGES[Math.round(stage)]:clinical;
   const value=code=>mode==='effect'?DATA[marker][code].effect:DATA[marker][code][activeGroup()].median;
+  function regionColor(code){
+    const d=DATA[marker][code];
+    if(mode==='effect')return rgb(effectRGB(d.effect));
+    if(preview()){
+      const lo=d[STAGES[stageLo()]].median,hi=d[STAGES[stageHi()]].median;
+      if(lo==null||hi==null)return rgb(missing);
+      return rgb(mix(medRGB(lo),medRGB(hi),stage-stageLo()));
+    }
+    return rgb(medRGB(value(code)));
+  }
   function select(code) {if(!REGIONS[code])return;region=code;update();}
   const rows={};
   for(const code of codes){
     const b=document.createElement('button');
     b.className='whole-row'; b.type='button';b.dataset.region=code;
-    b.innerHTML='<span class="whole-code"></span><span class="whole-bar"><i></i></span><span class="whole-val"><span></span><small></small></span>';
-    b.querySelector('.whole-code').textContent=code;
+    b.innerHTML='<span class="whole-code"><i class="whole-swatch" aria-hidden="true"></i><span></span></span><span class="whole-bar"><i></i></span><span class="whole-val"><span></span><small></small></span>';
+    b.querySelector('.whole-code span').textContent=code;
     b.onclick=()=>select(code);$('wholeRegionList').append(b);rows[code]=b;
     const pin=document.createElement('button');pin.type='button';pin.className='whole-pin';pin.hidden=true;
     pin.innerHTML='<span class="pin-dot" aria-hidden="true"></span><span class="pin-stem" aria-hidden="true"></span><span class="pin-tag"></span>';
-    pin.querySelector('.pin-tag').textContent=code;pin.onclick=()=>select(code);
+    pin.querySelector('.pin-tag').textContent=code;pin.dataset.region=code;pin.onclick=e=>{if(e.detail===0)select(code)};
     $('wholePins').append(pin);pins[code]=pin;
   }
   function update(){
     $('wholeMarker').value=marker;
+    for(const b of panel.querySelectorAll('[data-map-display]'))b.setAttribute('aria-pressed',String(b.dataset.mapDisplay===mapDisplay));
+    $('wholeMapDisplayNote').textContent=mapDisplay==='surface'?'Illustrative regional overlay · HIP/MEC: reference markers':'Approximate location markers';
     for(const b of panel.querySelectorAll('[data-map-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mapMode===mode));
     $('wholeStage').hidden=mode!=='stage';$('wholeClinical').hidden=mode!=='clinical';
-    $('wholeSlider').value=String(stage);$('wholeSlider').setAttribute('aria-valuetext',STAGES[stage]);$('wholeStageName').textContent=STAGES[stage];
+    const isPreview=preview(), lo=STAGES[stageLo()],hi=STAGES[stageHi()];
+    const stageText=stageLo()!==stageHi()?lo+' → '+hi:STAGES[stageLo()];
+    $('wholeSlider').value=String(stage);$('wholeSlider').setAttribute('aria-valuetext',stageText+(stageLo()!==stageHi()?' (color transition only)':''));$('wholeStageName').textContent=stageText;
+    $('wholePreviewNote').hidden=!isPreview;
+    $('wholeSlider').style.setProperty('--progress',100*stage/3+'%');
     for(const b of panel.querySelectorAll('[data-map-stage]'))b.setAttribute('aria-pressed',String(+b.dataset.mapStage===stage));
     for(const b of panel.querySelectorAll('[data-map-clinical]'))b.setAttribute('aria-pressed',String(b.dataset.mapClinical===clinical));
     const effect=mode==='effect', group=activeGroup(), unit=MARKERS[marker].unit,max=MARKERS[marker].scale;
     $('wholeModeNote').textContent=mode==='stage'?'ADNC는 사후 조직의 병리학적 분류이다. 각 단계의 독립적인 기증자 집단 중앙값을 비교하며, 개인의 시간적 진행을 재구성한 것이 아니다.':mode==='clinical'?'임상 분류에 따른 Control 또는 AD 집단의 중앙값이다. Control은 병리가 없는 집단을 의미하지 않는다. 두 군에 동일한 색상 범위를 적용한다.':'Rank-biserial r은 AD와 Control의 상대적인 분포 차이(−1~+1)이다. 양수는 AD에서 상대적으로 높은 방향이고, 통계적 유의성을 나타내지 않는다.';
-    $('wholeLegendTitle').textContent=effect?'Rank-biserial effect size (r)':'Group median · '+MARKERS[marker].label;
+    $('wholeLegendTitle').textContent=effect?'Rank-biserial effect size (r)':isPreview?'Color transition · '+MARKERS[marker].label:'Group median · '+MARKERS[marker].label;
     $('wholeUnit').textContent=effect?'−1 to +1':unit;
-    $('wholeGradient').style.background=effect?'linear-gradient(90deg,#17cfee,#687480,#ff5538)':'linear-gradient(90deg,#249cb5,#ffc943,#ff5538)';
-    $('wholeLegendMin').textContent=effect?'−1 · Control ↑':'0';
-    $('wholeLegendMid').textContent=effect?'0':fmt(max/2,4);
-    $('wholeLegendMax').textContent=effect?'+1 · AD ↑':fmt(max,4);
+    $('wholeGradient').style.background=effect?'linear-gradient(90deg,#2ab2ff,#cad5e1,#ef405f)':'linear-gradient(90deg,'+paletteStops.map(rgb).join(',')+')';
+    $('wholeLegendMin').textContent=effect?'−1':'0';
+    $('wholeLegendQ1').textContent=effect?'−0.5':fmt(unscaled(.25),4);
+    $('wholeLegendMid').textContent=effect?'0':fmt(unscaled(.5),4);
+    $('wholeLegendQ3').textContent=effect?'+0.5':fmt(unscaled(.75),4);
+    $('wholeLegendMax').textContent=effect?'+1':fmt(max,4);
+    $('wholeScaleNote').textContent=effect?'Blue: Control ↑ · Red: AD ↑':'비선형 색상 척도 (asinh) · 모든 집단에 동일 적용';
+    $('wholeResultsContext').textContent=isPreview?lo+' → '+hi+' · observed medians':effect?'AD − Control · rank-biserial r':group+' · observed median';
     for(const code of codes){
-      const d=DATA[marker][code],v=value(code),c=effect?effectColor(v):medColor(v),b=rows[code],p=pins[code];
-      const val=effect?signed(v):fmt(v,4);
+      const d=DATA[marker][code],v=value(code),c=regionColor(code),b=rows[code],p=pins[code];
+      const val=effect?signed(v):isPreview?fmt(d[lo].median,4)+' → '+fmt(d[hi].median,4):fmt(v,4);
       b.setAttribute('aria-pressed',String(code===region));p.setAttribute('aria-pressed',String(code===region));
-      const count=effect?'n='+d.Control.n+'/'+d['AD (checked)'].n:'n='+d[group].n;
+      const count=effect?'n='+d.Control.n+'/'+d['AD (checked)'].n:isPreview?'n='+d[lo].n+' → '+d[hi].n:'n='+d[group].n;
       const description=REGIONS[code].name+', '+val+', '+count;
       b.setAttribute('aria-label',description);p.setAttribute('aria-label',description);p.title=description;
       b.querySelector('.whole-val span').textContent=val;b.querySelector('.whole-val small').textContent=count;
       const bar=b.querySelector('.whole-bar i');
-      bar.style.setProperty('--bar',c);p.style.setProperty('--pin',c);
+      bar.style.setProperty('--bar',c);p.style.setProperty('--pin',c);b.style.setProperty('--swatch',c);
       bar.style.left=effect?(v==null?'50%':(v<0?50+50*v:50)+'%'):'0%';
-      bar.style.width=v==null?'0%':effect?Math.abs(v)*50+'%':Math.max(0,Math.min(100,v/max*100))+'%';
+      b.classList.toggle('is-preview',isPreview);
+      bar.style.width=isPreview?'0%':v==null?'0%':effect?Math.abs(v)*50+'%':Math.max(0,Math.min(100,v/max*100))+'%';
     }
     const d=DATA[marker][region],g=d[group],info=REGIONS[region];
     $('wholeRegionName').textContent=info.name+' ('+region+')';
-    $('wholeSelectedValue').textContent=effect?'AD − Control: r = '+signed(d.effect):group+' · median '+fmt(g.median,4)+' '+unit+' | IQR '+fmt(g.q1,4)+'–'+fmt(g.q3,4)+' | n = '+g.n;
+    const actual=x=>x+' · median '+fmt(d[x].median,4)+' '+unit+' | IQR '+fmt(d[x].q1,4)+'–'+fmt(d[x].q3,4)+' | n = '+d[x].n;
+    $('wholeSelectedValue').textContent=effect?'AD − Control: r = '+signed(d.effect):isPreview?actual(lo)+'\n'+actual(hi):actual(group);
     $('wholeControlMed').textContent=fmt(d.Control.median,4);$('wholeAdMed').textContent=fmt(d['AD (checked)'].median,4);
     $('wholeControlN').textContent='n = '+d.Control.n+' · '+unit;
     $('wholeAdN').textContent='n = '+d['AD (checked)'].n+' · '+unit;
@@ -100,10 +166,11 @@
     drawModel();
   }
   $('wholeMarker').addEventListener('change',e=>{marker=e.target.value;update()});
-  $('wholeSlider').addEventListener('input',e=>{stage=+e.target.value;update()});
+  $('wholeSlider').addEventListener('input',e=>{stage=Math.max(0,Math.min(3,+e.target.value));update()});
   panel.querySelectorAll('[data-map-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mapMode;update()});
   panel.querySelectorAll('[data-map-stage]').forEach(b=>b.onclick=()=>{stage=+b.dataset.mapStage;update()});
   panel.querySelectorAll('[data-map-clinical]').forEach(b=>b.onclick=()=>{clinical=b.dataset.mapClinical;update()});
+  panel.querySelectorAll('[data-map-display]').forEach(b=>b.onclick=()=>{mapDisplay=b.dataset.mapDisplay;update()});
   update();
   // Same binary STL as the existing decorative brain; keep the geometry and trim the spinal extension.
   function makeGeometry(THREE, buffer){
@@ -161,51 +228,228 @@
       const geometry=makeGeometry(THREE,await response.arrayBuffer());
       const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-4,4,3.5,-3.5,.1,100);
       renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+      renderer.setPixelRatio(Math.min(2.25,Math.max(1.5,window.devicePixelRatio||1)));
       renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;
-      renderer.domElement.setAttribute('aria-label','Rotatable anatomical brain reference with seven approximate region markers');
+      renderer.domElement.setAttribute('aria-label','Rotatable original brain STL with softly edged schematic regional overlay and reference markers');
       view.prepend(renderer.domElement);
-      const shell=new THREE.Mesh(geometry,new THREE.MeshPhongMaterial({color:0x86c1d8,transparent:true,opacity:.37,depthWrite:false,side:THREE.FrontSide,shininess:26,specular:0x8bd4df}));
-      scene.add(shell);
+      // Use the same physically based material and studio reflection method
+      // as the homepage brain. Widen and dim the panels instead of removing
+      // reflected light; otherwise the surface looks like matte clay.
+      let shaderFailed=false,fallbackActive=false;
+      if(renderer.debug)renderer.debug.onShaderError=(gl,program,vertex,fragment)=>{
+        shaderFailed=true;
+        console.warn('AD-TRACE surface shader:',gl.getProgramInfoLog(program),gl.getShaderInfoLog(vertex),gl.getShaderInfoLog(fragment));
+      };
+      renderer.toneMapping=THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure=1.0;
+      let environmentTarget=null;
+      try{
+        const studio=new THREE.Scene();
+        studio.background=new THREE.Color(0x030b13);
+        function lightPanel(color,intensity,width,height,x,y,z){
+          const panel=new THREE.Mesh(new THREE.PlaneGeometry(width,height),
+            new THREE.MeshBasicMaterial({color:new THREE.Color(color).multiplyScalar(intensity),side:THREE.DoubleSide}));
+          panel.position.set(x,y,z);panel.lookAt(0,0,0);studio.add(panel);
+        }
+        lightPanel(0xd0f3f6,2.9,3.2,7,-5,3,4);
+        lightPanel(0x35ffc4,1.7,3,6,5,1,-3);
+        lightPanel(0x79cfff,2.1,5,2.0,0,6,0);
+        lightPanel(0x00a88c,1.0,3,4,-3,-2,-5);
+        const pmrem=new THREE.PMREMGenerator(renderer);
+        try{
+          environmentTarget=pmrem.fromScene(studio,.025);
+          scene.environment=environmentTarget.texture;
+        }finally{
+          pmrem.dispose();
+          studio.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}});
+        }
+      }catch(error){
+        console.warn('AD-TRACE reflection map unavailable:',error);
+        shaderFailed=true;
+      }
+      const shellMaterial=new THREE.MeshPhysicalMaterial({
+        color:0xffffff,vertexColors:true,
+        metalness:.02,roughness:.25,transparent:true,opacity:1,
+        transmission:0,thickness:0,ior:1.46,
+        clearcoat:.42,clearcoatRoughness:.31,
+        envMapIntensity:1.48,emissive:0x167e96,emissiveIntensity:.035,
+        specularColor:0xc6eaec,specularIntensity:.65,
+        depthWrite:true,depthTest:true,side:THREE.FrontSide
+      });
+      // A restrained tint on the rear-facing original STL surface shows
+      // through the front, rather than filling it with a flat opaque color.
+      // It is anatomical reference context, never a second set of data.
+      const backMaterial=new THREE.MeshPhysicalMaterial({
+        color:0x329aa8,metalness:.02,roughness:.38,
+        transparent:true,opacity:.19,transmission:0,
+        clearcoat:.12,clearcoatRoughness:.40,envMapIntensity:.85,
+        specularIntensity:.30,side:THREE.BackSide,depthWrite:true,depthTest:true
+      });
+      const positions=geometry.getAttribute('position'),indices=geometry.index.array;
+      const owner=new Int8Array(indices.length/3),anchors={};
+      // Store weights once on indexed vertices: smooth within triangles and
+      // across shared edges. This eliminates the old white zigzag outlines.
+      const weights=new Float32Array(positions.count*(SURFACE_ZONES.length+1));
+      for(let i=0;i<positions.count;i++){
+        weights.set(displayWeights(positions.getX(i),positions.getY(i),positions.getZ(i)),i*(SURFACE_ZONES.length+1));
+      }
+      for(let i=0;i<indices.length;i+=3){
+        const a=indices[i],b=indices[i+1],c=indices[i+2];
+        const x=(positions.getX(a)+positions.getX(b)+positions.getX(c))/3,y=(positions.getY(a)+positions.getY(b)+positions.getY(c))/3,zz=(positions.getZ(a)+positions.getZ(b)+positions.getZ(c))/3;
+        const z=zoneAt(x,y,zz);
+        if(z>=0){
+          const code=SURFACE_ZONES[z].code,p=REGIONS[code].pos,side=zz<0?-1:1,key=code+side;
+          const dist=Math.hypot(x-p[0],y-p[1],zz-side*Math.abs(p[2]));
+          if(!anchors[key]||dist<anchors[key].dist)anchors[key]={pos:[x,y,zz],dist};
+        }
+        owner[i/3]=z;
+      }
+      // Smooth normal directions, not vertex positions. This mutes the STL's
+      // microfacet noise while preserving the exact original brain silhouette.
+      const normal=geometry.getAttribute('normal');
+      const adjacent=Array.from({length:positions.count},()=>new Set());
+      for(let i=0;i<indices.length;i+=3){
+        const a=indices[i],b=indices[i+1],c=indices[i+2];
+        adjacent[a].add(b).add(c);adjacent[b].add(a).add(c);adjacent[c].add(a).add(b);
+      }
+      for(let pass=0;pass<2;pass++){
+        const next=new Float32Array(normal.array.length);
+        for(let i=0;i<positions.count;i++){
+          const x=normal.getX(i),y=normal.getY(i),z=normal.getZ(i);
+          let ax=x,ay=y,az=z,count=1;
+          for(const j of adjacent[i]){
+            const nx=normal.getX(j),ny=normal.getY(j),nz=normal.getZ(j);
+            // Do not average across opposing sulcal surfaces or sharp edges.
+            if(x*nx+y*ny+z*nz>.35){ax+=nx;ay+=ny;az+=nz;count++}
+          }
+          const bx=.42*x+.58*ax/count,by=.42*y+.58*ay/count,bz=.42*z+.58*az/count;
+          const len=Math.hypot(bx,by,bz)||1;
+          next.set([bx/len,by/len,bz/len],i*3);
+        }
+        normal.array.set(next);
+      }
+      normal.needsUpdate=true;
+      const displayGeometry=geometry;
+      const shell=new THREE.Mesh(displayGeometry,shellMaterial);scene.add(shell);
+      function useFallbackMaterial(){
+        if(fallbackActive)return;
+        fallbackActive=true;shaderFailed=false;
+        scene.environment=null;
+        shell.material=new THREE.MeshPhongMaterial({
+          vertexColors:true,color:0xffffff,transparent:false,opacity:1,depthWrite:true,
+          shininess:12,specular:0x163640,side:THREE.FrontSide
+        });
+        const ambient=new THREE.HemisphereLight(0xe7faff,0x83a6b8,1.0);
+        const key=new THREE.DirectionalLight(0xffffff,.78);key.position.set(-5,7,7);
+        const fill=new THREE.DirectionalLight(0xc5ecf1,.26);fill.position.set(6,1,4);
+        scene.add(ambient,key,fill);
+      }
+      const colors=new Float32Array(positions.count*4);
+      displayGeometry.setAttribute('color',new THREE.BufferAttribute(colors,4));
+      const baseSurface=new THREE.Color(0x48c4d4),pointBase=new THREE.Color(0x48c4d4);
+      let colorKey='';
+      function paintSurface(){
+        const key=[mapDisplay,marker,mode,stage,clinical].join('|');
+        if(key===colorKey)return;colorKey=key;
+        const surface=mapDisplay==='surface';
+        const palette=[surface?baseSurface:pointBase,...SURFACE_ZONES.map(z=>new THREE.Color(regionColor(z.code)))];
+        for(let i=0;i<positions.count;i++){
+          let r=0,g=0,b=0;
+          const offset=i*palette.length;
+          for(let j=0;j<palette.length;j++){
+            const w=surface?weights[offset+j]:(j===0?1:0),c=palette[j];
+            r+=c.r*w;g+=c.g*w;b+=c.b*w;
+          }
+          const weight=surface?1-weights[offset]:0;
+          colors[i*4]=r;colors[i*4+1]=g;colors[i*4+2]=b;
+          // Same translucent physical material for both context and data.
+          colors[i*4+3]=(surface?.60:.56)+.17*weight;
+        }
+        displayGeometry.getAttribute('color').needsUpdate=true;
+      }
       const symbols={};
       const symbolGeometry=new THREE.SphereGeometry(.13,20,14);
-      const haloGeometry=new THREE.SphereGeometry(.23,20,14);
+      const haloGeometry=new THREE.SphereGeometry(.23,24,16);
       for(const code of codes){
-        const spot=new THREE.Mesh(symbolGeometry,new THREE.MeshBasicMaterial({color:0x24aec0,depthTest:false,depthWrite:false}));
+        const spot=new THREE.Mesh(symbolGeometry,new THREE.MeshBasicMaterial({color:0x24aec0,transparent:true,opacity:1,depthTest:false,depthWrite:false,toneMapped:false}));
         spot.position.set(...REGIONS[code].pos);spot.renderOrder=3;scene.add(spot);
-        const halo=new THREE.Mesh(haloGeometry,new THREE.MeshBasicMaterial({color:0x24aec0,transparent:true,opacity:.21,depthTest:false,depthWrite:false}));
+        const halo=new THREE.Mesh(haloGeometry,new THREE.MeshBasicMaterial({color:0x24aec0,transparent:true,opacity:.21,depthTest:false,depthWrite:false,toneMapped:false}));
         halo.position.copy(spot.position);halo.renderOrder=2;scene.add(halo);
         symbols[code]={spot,halo};
       }
-      scene.add(new THREE.HemisphereLight(0xc7f0ff,0x142a42,1.15));
-      for(const [color,intensity,pos] of [[0xe7fbff,2.0,[-6,7,9]],[0x42a9bd,1.15,[5,2,-7]]]){
-        const light=new THREE.DirectionalLight(color,intensity);light.position.set(...pos);scene.add(light);
+      // Separate closest-depth passes for the rear and front surfaces.
+      // Each material is used unchanged for both its depth and color pass.
+      // The two transparent layers provide depth without arbitrary overlapping
+      // triangles and without relying on custom shader keywords.
+      function drawShell(){
+        if(fallbackActive){renderer.render(scene,camera);return}
+        if(shaderFailed)return; // caller switches to the built-in fallback
+        const previousAutoClear=renderer.autoClear;
+        const markerVisibility=[];
+        for(const {spot,halo} of Object.values(symbols)){
+          markerVisibility.push([spot,spot.visible],[halo,halo.visible]);
+          spot.visible=false;halo.visible=false;
+        }
+        try{
+          renderer.autoClear=false;
+          renderer.clear(true,true,true);
+          for(const material of [backMaterial,shellMaterial]){
+            shell.material=material;
+            material.colorWrite=false;
+            material.depthWrite=true;
+            material.depthFunc=THREE.LessEqualDepth;
+            renderer.render(scene,camera);
+            if(shaderFailed)return;
+            if(material===shellMaterial){
+              for(const [mesh,visible] of markerVisibility)mesh.visible=visible;
+            }
+            material.colorWrite=true;
+            material.depthWrite=false;
+            renderer.render(scene,camera);
+            if(shaderFailed)return;
+            if(material===backMaterial)renderer.clearDepth();
+          }
+        }finally{
+          shell.material=shellMaterial;
+          for(const material of [backMaterial,shellMaterial]){
+            material.colorWrite=true;material.depthWrite=true;
+          }
+          renderer.autoClear=previousAutoClear;
+          for(const [mesh,visible] of markerVisibility)mesh.visible=visible;
+        }
       }
       // Label markers use projected reference positions, not anatomical masks.
       let theta=-.23,phi=1.40,zoom=1;
       function layoutPins(w,h){
         // Resolve overlap along the vertical axis while retaining each point's projected x coordinate.
         const points=codes.map(code=>{
-          const v=new THREE.Vector3(...REGIONS[code].pos).project(camera);
+          const v=new THREE.Vector3().copy(symbols[code].spot.position).project(camera);
           return {code,x:(v.x*.5+.5)*w,y:(-.5*v.y+.5)*h,z:v.z};
         }).sort((a,b)=>a.y-b.y);
-        const placed=[];
+        // Small screens: place labels on either side of each projected point.
+        // Reserve room for the toolbar and avoid covering other points.
+        const placed=[],visible=points.filter(p=>p.z>=-1&&p.z<=1&&p.x>=0&&p.x<=w&&p.y>=0&&p.y<=h);
         for(const p of points){
           const pin=pins[p.code];
-          if(p.z<-1||p.z>1||p.x<0||p.x>w||p.y<0||p.y>h){pin.hidden=true;continue;}
-          // For close points keep a distinct readable label by using a short alternate vertical placement.
-          const x=Math.max(4,Math.min(w-58,p.x-8));
-          let y=Math.max(14,Math.min(h-48,p.y));
-          for(let tries=0;tries<8;tries++){
-            if(!placed.some(q=>Math.abs(q.x-x)<56&&Math.abs(q.y-y)<25))break;
-            y+=25;if(y>h-48)y=Math.max(14,p.y-25*(tries+1));
-          }
+          if(!visible.includes(p)){pin.hidden=true;continue;}
           const tag=pin.querySelector('.pin-tag'),stem=pin.querySelector('.pin-stem');
-          const pointX=p.x-8,pointY=p.y,dx=x-pointX,dy=y-pointY;
+          const tagW=42, tagH=23, pointX=p.x-8,pointY=p.y;
+          let best=null;
+          const shifts=[0,-29,29,-57,57,-84,84];
+          for(const dy of shifts)for(const dx of [14,-tagW-14,55,-tagW-55]){
+            const x=Math.max(3,Math.min(w-tagW-3,p.x+dx)),y=Math.max(16,Math.min(h-62,p.y+dy));
+            const overlaps=placed.filter(q=>Math.abs(q.y-y)<tagH+3&&x<q.x+tagW+4&&x+tagW+4>q.x).length;
+            const onPoint=visible.filter(q=>q.code!==p.code&&q.x>x-5&&q.x<x+tagW+5&&Math.abs(q.y-y)<tagH/2+4).length;
+            const score=Math.hypot(x+tagW/2-p.x,y-p.y)+overlaps*1000+onPoint*350;
+            if(!best||score<best.score)best={x,y,score};
+          }
+          const x=best.x,y=best.y;
+          // The base flex layout puts the label 21 px to the right of the pin.
           pin.style.left=pointX+'px';pin.style.top=pointY+'px';
-          tag.style.transform='translate('+dx+'px,'+dy+'px)';
-          const length=Math.hypot(dx+22,dy);
-          stem.style.width=length+'px';stem.style.transform='rotate('+Math.atan2(dy,dx+22)+'rad)';
+          const labelDx=x-pointX-21,labelDy=y-pointY;
+          tag.style.transform='translate('+labelDx+'px,'+labelDy+'px)';
+          const endX=x+(x<p.x?tagW:0),lineX=endX-p.x,lineY=y-p.y;
+          stem.style.width=Math.hypot(lineX,lineY)+'px';stem.style.transform='rotate('+Math.atan2(lineY,lineX)+'rad)';
           pin.hidden=false;placed.push({x,y});
         }
       }
@@ -215,23 +459,86 @@
         camera.left=-half*aspect;camera.right=half*aspect;camera.top=half;camera.bottom=-half;
         camera.position.set(Math.sin(phi)*Math.sin(theta)*15,Math.cos(phi)*15,Math.sin(phi)*Math.cos(theta)*15);
         camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld();
+        paintSurface();
+        const surface=mapDisplay==='surface',nearSide=camera.position.z<0?-1:1;
         for(const code of codes){
-          const v=value(code),c=mode==='effect'?effectColor(v):medColor(v);
-          symbols[code].spot.material.color.set(c);symbols[code].halo.material.color.set(c);
-          symbols[code].halo.material.opacity=code===region?.34:.17;
+          const c=regionColor(code);
+          const {spot,halo}=symbols[code],p=REGIONS[code].pos,internal=INTERNAL.has(code);
+          // Keep the 7 labels on the visible hemibrain. All values remain regional,
+          // not left-vs-right measurements. HIP/MEC use fixed-size internal glyphs.
+          const anchor=surface&&!internal?anchors[code+nearSide]?.pos:null;
+          spot.position.set(...(anchor||[p[0],p[1],nearSide*Math.abs(p[2])]));halo.position.copy(spot.position);
+          spot.material.color.set(c);halo.material.color.set(c);
+          spot.visible=!surface||internal;
+          halo.visible=!surface||internal;
+          spot.scale.setScalar(surface&&internal?1.70:1);
+          halo.scale.setScalar(surface&&internal?1.7:1);
+          halo.material.opacity=code===region?.19:surface&&internal?.13:.09;
         }
-        renderer.render(scene,camera);layoutPins(w,h);
+        try{
+          drawShell();
+        }catch(error){
+          if(fallbackActive)throw error;
+          console.warn('AD-TRACE switching surface material:',error);
+          shaderFailed=true;
+        }
+        if(shaderFailed&&!fallbackActive){
+          useFallbackMaterial();
+          renderer.render(scene,camera);
+        }
+        if(fallbackActive){
+          const note=$('wholeMapDisplayNote');
+          const suffix=' · Compatibility lighting';
+          if(!note.textContent.endsWith(suffix))note.textContent+=suffix;
+        }
+        if(shaderFailed){
+          status.hidden=false;
+          status.textContent='3D 그래픽을 표시할 수 없습니다. 오른쪽 영역별 측정값은 계속 사용할 수 있습니다.';
+        }
+        layoutPins(w,h);
       }
-      function resize(){if(view.clientWidth&&view.clientHeight){renderer.setSize(view.clientWidth,view.clientHeight,false);render()}}
+      function resize(){if(view.clientWidth&&view.clientHeight){
+        const w=view.clientWidth,h=view.clientHeight;
+        const dpr=Math.min(2.25,Math.max(1.5,window.devicePixelRatio||1),Math.sqrt(1800000/(w*h)));
+        renderer.setPixelRatio(dpr);
+        renderer.setSize(w,h,false);render()
+      }}
       function reset(){theta=-.23;phi=1.40;zoom=1;render()}
       function setZoom(factor){zoom=Math.max(.75,Math.min(2.3,zoom*factor));render()}
       drawModel=render;
       new ResizeObserver(resize).observe(view);
-      let previous=null,cv=renderer.domElement;
-      cv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;previous={x:e.clientX,y:e.clientY,id:e.pointerId};cv.setPointerCapture(e.pointerId)});
-      cv.addEventListener('pointermove',e=>{if(!previous||previous.id!==e.pointerId)return;theta-=(e.clientX-previous.x)*.008;phi=Math.max(.12,Math.min(Math.PI-.12,phi+(e.clientY-previous.y)*.008));previous.x=e.clientX;previous.y=e.clientY;render()});
-      const end=e=>{if(previous?.id===e.pointerId)previous=null;};
-      cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('lostpointercapture',end);
+      let previous=null,cv=renderer.domElement,frame=0;
+      const requestRender=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;render()})};
+      const raycaster=new THREE.Raycaster(),ndc=new THREE.Vector2();
+      function pickSurface(e){
+        if(mapDisplay!=='surface')return;
+        const rect=cv.getBoundingClientRect();
+        ndc.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
+        raycaster.setFromCamera(ndc,camera);
+        const hit=raycaster.intersectObject(shell,false)[0];
+        if(hit&&hit.faceIndex!=null){const z=owner[hit.faceIndex];if(z>=0)select(SURFACE_ZONES[z].code)}
+      }
+      // Entire model, including labels, is a drag target. Selection only on a stationary tap.
+      view.addEventListener('pointerdown',e=>{
+        if(e.target.closest('.whole-view-tools')||previous||(e.pointerType==='mouse'&&e.button!==0))return;
+        previous={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,id:e.pointerId,moved:false,pin:e.target.closest('.whole-pin')?.dataset.region};
+        view.setPointerCapture(e.pointerId);
+      });
+      view.addEventListener('pointermove',e=>{
+        if(!previous||previous.id!==e.pointerId)return;
+        if(!previous.moved&&Math.hypot(e.clientX-previous.sx,e.clientY-previous.sy)<4)return;
+        previous.moved=true;view.classList.add('is-dragging');
+        theta-=(e.clientX-previous.x)*.009;phi=Math.max(.08,Math.min(Math.PI-.08,phi+(e.clientY-previous.y)*.009));
+        previous.x=e.clientX;previous.y=e.clientY;requestRender();
+      });
+      const cancel=e=>{if(previous?.id===e.pointerId){previous=null;view.classList.remove('is-dragging')}};
+      view.addEventListener('pointerup',e=>{
+        if(previous?.id!==e.pointerId)return;
+        const {moved,pin,sx,sy}=previous;previous=null;view.classList.remove('is-dragging');
+        if(moved||Math.hypot(e.clientX-sx,e.clientY-sy)>=4){requestRender();return}
+        if(pin)select(pin);else pickSurface(e);
+      });
+      view.addEventListener('pointercancel',cancel);view.addEventListener('lostpointercapture',cancel);
       $('wholeReset').disabled=false;$('wholeZoomIn').disabled=false;$('wholeZoomOut').disabled=false;
       $('wholeReset').onclick=reset;$('wholeZoomIn').onclick=()=>setZoom(1.18);$('wholeZoomOut').onclick=()=>setZoom(1/1.18);
       status.hidden=true;resize();update();
