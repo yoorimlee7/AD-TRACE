@@ -1,0 +1,220 @@
+{
+  "project": "AD-TRACE Project",
+  "date": "2026-12-26",
+  "website_version": "v12",
+  "status": "public-source curated analysis inputs and website v12 exploratory results; final team integration pending",
+  "files": {
+    "AD-TRACE_Master_Dataset_v0.1_Public.xlsx": {
+      "source": "AD-TRACE_Master_Dataset_v0.1_Public.xlsx",
+      "kind": "curated research input",
+      "description": "AD-TRACE curated donor-linked pathology workbook from openly released SEA-AD donor metadata and quantitative neuropathology. All research variables retained, including APOE; internal responsibility column excluded in this existing public version.",
+      "bytes": 1136137,
+      "sha256": "a2a1b6526add0dcaebaa70e5cf2fce5541368e7e9dafbe947852e40748b73392"
+    },
+    "AD-TRACE_Data_Dictionary_v0.1_Public.csv": {
+      "source": "AD-TRACE_Master_Dataset_v0.1_Public.xlsx / Dictionary",
+      "kind": "metadata / aggregate coverage",
+      "description": "55 field definitions of the public workbook, including research variables and provenance fields.",
+      "bytes": 10821,
+      "sha256": "fe05b0e96be82d18cd76a99003fd9add808b2cc227cdcdbf2b993caf9063e6de"
+    },
+    "AD-TRACE_Level1_Level2_Coverage_v0.1.csv": {
+      "source": "AD-TRACE_Master_Dataset_v0.1_Public.xlsx / Coverage",
+      "kind": "metadata / aggregate coverage",
+      "description": "Measurement availability and group-level valid/missing counts in Grey matter and Fine ROI.",
+      "bytes": 10298,
+      "sha256": "61dd2f639ed8c2d42d064d2aa14ab79f9791c79f80c15705cb821b0197bd13c9"
+    },
+    "AD-TRACE_Integrated_Atlas_Data_v12.json": {
+      "source": "atlas.js v12 / DATA",
+      "kind": "published-view snapshot",
+      "description": "Regional median, IQR, valid n and rank-biserial effect values used by the integrated Pathology Atlas.",
+      "bytes": 19451,
+      "sha256": "549afda34f0cc90cafa76878b2642a5a80ab326323e8e2e3ccaa213649c457c0"
+    },
+    "AD-TRACE_Integrated_Atlas_Summary_v12.csv": {
+      "source": "AD-TRACE_Integrated_Atlas_Data_v12.json",
+      "kind": "published-view aggregate",
+      "description": "35 region-marker combinations and six group summaries; clinical groups and ADNC stages are distinct.",
+      "bytes": 22332,
+      "sha256": "94b5dd1d24e35f395a1d7afbfeaff442340bdd75c394bae65ae47ddf541a55d6"
+    },
+    "AD-TRACE_Integrated_Atlas_Effect_Size_v12.csv": {
+      "source": "AD-TRACE_Integrated_Atlas_Data_v12.json",
+      "kind": "published-view aggregate",
+      "description": "AD vs Control descriptive effect sizes, not inferential p-values.",
+      "bytes": 2158,
+      "sha256": "622fa68825a335db7504a804932444afeaad4f00b27e84eec329318f87968360"
+    },
+    "AD-TRACE_HIP_Atlas_Data_v12.json": {
+      "source": "hip-atlas.html v12 / data",
+      "kind": "published-view snapshot",
+      "description": "Exact exploratory HIP dashboard payload, including aggregate tables, histogram data and the existing sampled spatial display payload (not full source).",
+      "bytes": 1634899,
+      "sha256": "c1e67cf6927621144b2c9084d0fc0f10cebde04a9dd2f8d0cba8cae9fd6dd99d"
+    },
+    "AD-TRACE_HIP_Pathology_Results_v12.csv": {
+      "source": "AD-TRACE_HIP_Atlas_Data_v12.json",
+      "kind": "published-view exploratory aggregate",
+      "description": "Exploratory HIP pathology statistics for Grey matter and 14 ROI, including confidence intervals and multiple-testing outputs as shown on the current page.",
+      "bytes": 18074,
+      "sha256": "08c4ca1a0a607e6f743702c49dd7388f18e21e90f23feed4087e1109f7fd087b"
+    },
+    "AD-TRACE_HIP_Cell_Composition_v12.csv": {
+      "source": "AD-TRACE_HIP_Atlas_Data_v12.json",
+      "kind": "published-view exploratory aggregate",
+      "description": "Exploratory donor-level pseudobulk group summaries of class and subclass composition; not individual-donor rows.",
+      "bytes": 4271,
+      "sha256": "1a3028e9831a58d84d9e4ac59fb5f273211008a0c1c2c63b8ca316c574af1308"
+    },
+    "AD-TRACE_HIP_Gene_Expression_v12.csv": {
+      "source": "AD-TRACE_HIP_Atlas_Data_v12.json",
+      "kind": "published-view exploratory aggregate",
+      "description": "Exploratory HIP candidate gene expression comparisons, group medians and test outputs; not individual-donor expression.",
+      "bytes": 65580,
+      "sha256": "d39e5be38dbc9535b44ff55305f27038a07ca369db890f6d37c4086b48f52e82"
+    },
+    "AD-TRACE_HIP_Pathology_Expression_Associations_v12.csv": {
+      "source": "AD-TRACE_HIP_Atlas_Data_v12.json",
+      "kind": "published-view exploratory aggregate",
+      "description": "Exploratory same-donor same-region associations summarized by group; no donor identifiers.",
+      "bytes": 2926,
+      "sha256": "a80adef8792ed86fe7322053f505ceb4a03a257c0d72444e3d319456de9c7926"
+    },
+    "AD-TRACE_HIP_Spatial_Summary_v12.csv": {
+      "source": "AD-TRACE_HIP_Atlas_Data_v12.json",
+      "kind": "published-view exploratory aggregate",
+      "description": "HIP reference map cell-type/gene source-X summaries; no clinical grouping or patient-specific coordinates.",
+      "bytes": 11967,
+      "sha256": "176cff3ef5f50030fb06e2d31eb0b63772fde83b3eb8b669d3c465f52884a2e3"
+    },
+    "AD-TRACE_Level3A_Coverage_v1.0.csv": {
+      "source": "coverage.csv",
+      "kind": "aggregate coverage",
+      "description": "Available region, library preparation and clinical-group cohort counts; not final analysis results.",
+      "bytes": 1232,
+      "sha256": "f8bd0b0156b5eb97a3e46c0a0b25d7110dc1917b28834f812afcdb7fe393d082"
+    },
+    "AD-TRACE_Level3B_Coverage_v1.0.csv": {
+      "source": "Level3B_spatial_inventory.csv",
+      "kind": "aggregate coverage",
+      "description": "Spatial transcriptomics inventory and QC counts for HIP, MEC and MTG; not final group comparisons.",
+      "bytes": 386,
+      "sha256": "b8107bc80726ad3619e66abcfee330fb6e1cb2f03968d2626b9f5ba4f6c9a0e6"
+    },
+    "AD-TRACE_Level3A_Master_v1.0_Public.zip": {
+      "source": "AD-TRACE_Level3A_Master_v1.0.zip",
+      "kind": "curated research input",
+      "description": "Public-source donor-level pseudobulk cohort, composition and expression for 6 regions and 20 candidate genes. Only the internal owner field was removed; no biological values changed.",
+      "bytes": 8911158,
+      "sha256": "055ef7e49ba9717507bce0ced5f24027d596be07d9848e595513c9aa6f73b576"
+    },
+    "AD-TRACE_Level3B_HIP_v1.0.zip": {
+      "source": "AD-TRACE_Level3B_HIP_v1.0.zip",
+      "kind": "curated spatial reference input",
+      "description": "HIP selected spatial coordinates, cell labels and six genes, with source/QC manifest. No donor IDs supplied; reference-only, not Control/AD comparison.",
+      "bytes": 3828869,
+      "sha256": "111a54644270158979501f82bb847397ffa421c2dd3a9316539a28a7cae12bab"
+    },
+    "AD-TRACE_Level3B_MEC_v1.0.zip": {
+      "source": "AD-TRACE_Level3B_MEC_v1.0.zip",
+      "kind": "curated spatial reference input",
+      "description": "MEC selected spatial coordinates, cell labels and six genes, with source/QC manifest. No donor IDs supplied; reference-only, not Control/AD comparison.",
+      "bytes": 3762588,
+      "sha256": "5b1cc0ecad8b9c8595b9343b5203a71bd638e33faabf9383caef938aecddd177"
+    },
+    "AD-TRACE_Level3B_MTG_Manifest_v1.0.json": {
+      "source": "AD-TRACE_Level3B_MTG_v1.0.zip / manifest.json",
+      "kind": "curated spatial input metadata",
+      "description": "Existing MTG QC, source provenance or public-source donor metadata; retained without changes.",
+      "bytes": 1668,
+      "sha256": "0887d91c936d128c54716b72b9d3f6273113622877866622893bf08f4347cb0c"
+    },
+    "AD-TRACE_Level3B_MTG_Map_QC_v1.0.csv": {
+      "source": "AD-TRACE_Level3B_MTG_v1.0.zip / map_qc.csv",
+      "kind": "curated spatial input metadata",
+      "description": "Existing MTG QC, source provenance or public-source donor metadata; retained without changes.",
+      "bytes": 9824,
+      "sha256": "fd02a59bc1265d43bf5c734528193f113d62e73d3b9671db592d4e3f73ce31cb"
+    },
+    "AD-TRACE_Level3B_MTG_Donor_Metadata_v1.0.csv": {
+      "source": "AD-TRACE_Level3B_MTG_v1.0.zip / donor_metadata.csv",
+      "kind": "curated spatial input metadata",
+      "description": "Existing MTG QC, source provenance or public-source donor metadata; retained without changes.",
+      "bytes": 4249,
+      "sha256": "3093f1a40679c03341ce6a1d7c5e9239569c2d2828ce6f740ce0485b24409114"
+    },
+    "AD-TRACE_Level3B_MTG_Cells_v1.0_Part01.parquet": {
+      "source": "MTG_cells.parquet",
+      "kind": "curated spatial input",
+      "description": "QC-retained spatial cells, part 1, 300,000 rows; source measurement scale preserved.",
+      "bytes": 14165310,
+      "sha256": "2d6530ae8ebe033910685ffd788ad0278619a4d46bae07409a0b6b2221cf4916"
+    },
+    "AD-TRACE_Level3B_MTG_Cells_v1.0_Part02.parquet": {
+      "source": "MTG_cells.parquet",
+      "kind": "curated spatial input",
+      "description": "QC-retained spatial cells, part 2, 300,000 rows; source measurement scale preserved.",
+      "bytes": 14204855,
+      "sha256": "3e131b846828a4838006d2fa719fd6eec1aaa4aa76c587aec83c1762030e5942"
+    },
+    "AD-TRACE_Level3B_MTG_Cells_v1.0_Part03.parquet": {
+      "source": "MTG_cells.parquet",
+      "kind": "curated spatial input",
+      "description": "QC-retained spatial cells, part 3, 300,000 rows; source measurement scale preserved.",
+      "bytes": 14215803,
+      "sha256": "cddfe5ed9064f19cafeadb3d54164da3c63813ab3d0ce4ef951ad2d4be460ca4"
+    },
+    "AD-TRACE_Level3B_MTG_Cells_v1.0_Part04.parquet": {
+      "source": "MTG_cells.parquet",
+      "kind": "curated spatial input",
+      "description": "QC-retained spatial cells, part 4, 300,000 rows; source measurement scale preserved.",
+      "bytes": 14183571,
+      "sha256": "d5322b632fdfd8db16d636acf58189ade2e6ba3a7276b16913f38086ff56718b"
+    },
+    "AD-TRACE_Level3B_MTG_Cells_v1.0_Part05.parquet": {
+      "source": "MTG_cells.parquet",
+      "kind": "curated spatial input",
+      "description": "QC-retained spatial cells, part 5, 218,255 rows; source measurement scale preserved.",
+      "bytes": 10695383,
+      "sha256": "d26e975cd69488848f67130eb6a46a384603101177760faa048ad328bb1b0c00"
+    },
+    "AD-TRACE_Level3B_MTG_Parts_Index.json": {
+      "source": "MTG_cells.parquet",
+      "kind": "part index",
+      "description": "Reassembly instructions for MTG spatial inputs, split to satisfy browser upload limit.",
+      "bytes": 862,
+      "sha256": "d32f5c88dca1f576fddaf6ee241d579ad3e5a9d92a9b983188d51b0aec89efae"
+    },
+    "DATA_SOURCE_CATALOG.csv": {
+      "source": "public source portal and previously recorded source manifests",
+      "kind": "provenance",
+      "description": "Download paths for the original public datasets used to reconstruct the research inputs. Source data access is distinct from unrestricted licensing.",
+      "bytes": 5601,
+      "sha256": "17981ca0bc15003b78ac8329fb7e36f8602fcf2bd4dd59be26fa687858a9a1c5"
+    },
+    "DATA_REUSE.md": {
+      "source": "official Allen Institute/SEA-AD/GitHub terms and current source documentation",
+      "kind": "reuse documentation",
+      "description": "Attribution, noncommercial permission, continuing partner terms and release scope.",
+      "bytes": 3784,
+      "sha256": "c784d112a8bd86d15de6ef468f36ba1ecb1c044c7c7e46f8c206a7369c8bb66e"
+    },
+    "ANALYSIS_METHODS.md": {
+      "source": "ANALYSIS_METHODS.md",
+      "kind": "method documentation",
+      "description": "Existing v12 analysis method, assumptions and limitations.",
+      "bytes": 10794,
+      "sha256": "d17ddd37cc162e83efecd4e3a724d47c285a4ef0867e26cbe95f3463c9695b81"
+    },
+    "DATA_SOURCES.md": {
+      "source": "website v12 DATA_SOURCES.md plus checked reuse statement",
+      "kind": "source documentation",
+      "description": "Attribution and technical provenance for the website and data.",
+      "bytes": 7460,
+      "sha256": "8913e2cd65dd48c09971df0d1179c72db6558f07f1a4d6d518f074909cb25b80"
+    }
+  },
+  "release": "v0.2",
+  "reuse": "General Allen Institute noncommercial redistribution permission; source citation and applicable partner conditions remain."
+}

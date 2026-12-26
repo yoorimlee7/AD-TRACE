@@ -1,0 +1,28 @@
+brain_region,library_prep,primary_prep,clinical_group,n_donors,n_pathology_matched,n_demographic_conflict
+DFC,10xMultiome;GEX,False,AD (checked),5,5,0
+DFC,10xMultiome;GEX,False,Control,11,11,0
+DFC,10xMultiome;GEX,False,Other / excluded,5,5,0
+DFC,10xV3.1,True,AD (checked),21,21,0
+DFC,10xV3.1,True,Control,32,32,3
+DFC,10xV3.1,True,Other / excluded,27,27,3
+HIP,10xMultiome;GEX,True,AD (checked),12,12,0
+HIP,10xMultiome;GEX,True,Control,19,19,0
+HIP,10xMultiome;GEX,True,Other / excluded,9,9,1
+MEC,10xV3.1,True,AD (checked),21,21,0
+MEC,10xV3.1,True,Control,32,32,3
+MEC,10xV3.1,True,Other / excluded,28,27,3
+MTG,10xMultiome;GEX,False,AD (checked),8,8,0
+MTG,10xMultiome;GEX,False,Control,12,12,0
+MTG,10xMultiome;GEX,False,Other / excluded,8,8,1
+MTG,10xV3.1,True,AD (checked),23,23,0
+MTG,10xV3.1,True,Control,32,32,3
+MTG,10xV3.1,True,Other / excluded,29,29,3
+STG,10xV3.1_HT,True,AD (checked),13,13,0
+STG,10xV3.1_HT,True,Control,19,19,0
+STG,10xV3.1_HT,True,Other / excluded,11,11,1
+V1C,10xMultiome;GEX,False,AD (checked),4,4,0
+V1C,10xMultiome;GEX,False,Control,11,11,0
+V1C,10xMultiome;GEX,False,Other / excluded,5,5,0
+V1C,10xV3.1_HT,True,AD (checked),13,13,0
+V1C,10xV3.1_HT,True,Control,19,19,0
+V1C,10xV3.1_HT,True,Other / excluded,11,11,1

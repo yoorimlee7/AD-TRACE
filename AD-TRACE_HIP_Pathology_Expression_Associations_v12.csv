@@ -1,0 +1,25 @@
+﻿brain_region,library_prep,primary_prep,scope,cell_level,cell_type,gene,marker,n,rho,p,q_BY
+HIP,10xMultiome;GEX,True,Control+AD,class,Neuronal: Glutamatergic,APP,abeta_area_pct,31,-0.1697580645,0.3612515851,1.0
+HIP,10xMultiome;GEX,True,Control,class,Neuronal: Glutamatergic,APP,abeta_area_pct,19,-0.0385964912,0.8753438786,1.0
+HIP,10xMultiome;GEX,True,AD (checked),class,Neuronal: Glutamatergic,APP,abeta_area_pct,12,-0.4965034965,0.1006026318,0.9490617228
+HIP,10xMultiome;GEX,True,Control+AD,class,Neuronal: GABAergic,APP,abeta_area_pct,31,-0.2233870968,0.2270500699,1.0
+HIP,10xMultiome;GEX,True,Control,class,Neuronal: GABAergic,APP,abeta_area_pct,19,-0.2754385965,0.2537237033,1.0
+HIP,10xMultiome;GEX,True,AD (checked),class,Neuronal: GABAergic,APP,abeta_area_pct,12,-0.2447552448,0.4432619365,1.0
+HIP,10xMultiome;GEX,True,Control+AD,class,Neuronal: Glutamatergic,MAPT,ptau_area_pct,31,0.0383064516,0.8378912813,1.0
+HIP,10xMultiome;GEX,True,Control,class,Neuronal: Glutamatergic,MAPT,ptau_area_pct,19,0.0175438596,0.9431706685,1.0
+HIP,10xMultiome;GEX,True,AD (checked),class,Neuronal: Glutamatergic,MAPT,ptau_area_pct,12,-0.2167832168,0.4985559855,1.0
+HIP,10xMultiome;GEX,True,Control+AD,class,Neuronal: GABAergic,MAPT,ptau_area_pct,31,-0.2137096774,0.2483424104,1.0
+HIP,10xMultiome;GEX,True,Control,class,Neuronal: GABAergic,MAPT,ptau_area_pct,19,-0.1964912281,0.4201015343,1.0
+HIP,10xMultiome;GEX,True,AD (checked),class,Neuronal: GABAergic,MAPT,ptau_area_pct,12,-0.0979020979,0.762121656,1.0
+HIP,10xMultiome;GEX,True,Control+AD,subclass,Immune,AIF1,iba1_area_pct,31,-0.202016129,0.2757830441,1.0
+HIP,10xMultiome;GEX,True,Control,subclass,Immune,AIF1,iba1_area_pct,19,-0.5403508772,0.01691949,0.3678780534
+HIP,10xMultiome;GEX,True,AD (checked),subclass,Immune,AIF1,iba1_area_pct,12,0.4615384615,0.1309480695,0.9490617228
+HIP,10xMultiome;GEX,True,Control+AD,subclass,Astrocyte,GFAP,gfap_area_pct,31,0.0879032258,0.6381950173,1.0
+HIP,10xMultiome;GEX,True,Control,subclass,Astrocyte,GFAP,gfap_area_pct,19,0.0877192982,0.7210236536,1.0
+HIP,10xMultiome;GEX,True,AD (checked),subclass,Astrocyte,GFAP,gfap_area_pct,12,0.1958041958,0.5419358857,1.0
+HIP,10xMultiome;GEX,True,Control+AD,class,Neuronal: Glutamatergic,RBFOX3,neun_cells_per_area,31,-0.2072580645,0.2632493246,1.0
+HIP,10xMultiome;GEX,True,Control,class,Neuronal: Glutamatergic,RBFOX3,neun_cells_per_area,19,0.0315789474,0.8978832032,1.0
+HIP,10xMultiome;GEX,True,AD (checked),class,Neuronal: Glutamatergic,RBFOX3,neun_cells_per_area,12,-0.5174825175,0.0848687711,0.9490617228
+HIP,10xMultiome;GEX,True,Control+AD,class,Neuronal: GABAergic,RBFOX3,neun_cells_per_area,31,-0.0189516129,0.919398984,1.0
+HIP,10xMultiome;GEX,True,Control,class,Neuronal: GABAergic,RBFOX3,neun_cells_per_area,19,0.101754386,0.6785046196,1.0
+HIP,10xMultiome;GEX,True,AD (checked),class,Neuronal: GABAergic,RBFOX3,neun_cells_per_area,12,-0.2727272727,0.3910967709,1.0

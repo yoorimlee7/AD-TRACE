@@ -1,0 +1,58 @@
+{
+  "dataset_version": "Level3B_v1.0",
+  "brain_region": "MTG",
+  "source": {
+    "source": "https://sea-ad-spatial-transcriptomics.s3.amazonaws.com/middle-temporal-gyrus/combined_anndata_object/SEAAD_MTG_MERFISH.2024-12-11.h5ad",
+    "cells": 1887729,
+    "coordinate_source": "X_spatial_raw",
+    "selected_genes": [
+      "RBFOX3",
+      "GAD2",
+      "SLC32A1",
+      "SATB2",
+      "CUX2",
+      "RORB",
+      "FOXP2",
+      "PVALB",
+      "VIP",
+      "LAMP5",
+      "LHX6",
+      "CD74",
+      "CTSS",
+      "MOG"
+    ],
+    "X_normalization": "ln(Spots per 10K +1)"
+  },
+  "source_zip_sha256": "70e27553bb6dfae3ac56f443470e395d4e706d5aaa48ee9a10e6aa53c4de6d76",
+  "master_sha256": "a1bf8987aca901204afd43a94614f8d5b45c9c2c4beb2c7d87e49469a92221ca",
+  "source_rows": 1887729,
+  "retained_rows": 1418255,
+  "excluded_rows": 469474,
+  "source_donors": 27,
+  "retained_donors": 25,
+  "source_sections": 69,
+  "retained_sections": 62,
+  "clinical_groups": {
+    "Control": 12,
+    "Other / excluded": 11,
+    "AD (checked)": 2
+  },
+  "annotated_layer_rows": 303583,
+  "selected_genes": [
+    "RBFOX3",
+    "GAD2",
+    "SLC32A1",
+    "SATB2",
+    "CUX2",
+    "RORB",
+    "FOXP2",
+    "PVALB",
+    "VIP",
+    "LAMP5",
+    "LHX6",
+    "CD74",
+    "CTSS",
+    "MOG"
+  ],
+  "limitations": "Source X metadata says ln(Spots per 10K +1), but source contains integer values exceeding that possible log scale and duplicated identity/xy with count-like and fractional values. Seven affected sections excluded. Retained X values are not relabeled as raw counts, not re-normalized, and are visualized only on a within-map source scale. No across-donor gene differential test."
+}

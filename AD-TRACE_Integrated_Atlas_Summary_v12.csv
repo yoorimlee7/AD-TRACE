@@ -1,0 +1,211 @@
+﻿brain_region,marker,unit,group,classification,n_valid,median,q1,q3
+HIP,abeta_area_pct,% positive area,Not AD,ADNC,9,0.0250289219374167,0.0048038704364068,0.0272932632380952
+HIP,abeta_area_pct,% positive area,Low,ADNC,12,0.022161911190619648,0.003104950720971225,0.32607897478432374
+HIP,abeta_area_pct,% positive area,Intermediate,ADNC,21,0.495991908013627,0.250189598133059,1.30652143863355
+HIP,abeta_area_pct,% positive area,High,ADNC,42,1.05020950436487,0.5878097741269902,1.9284821239675776
+HIP,abeta_area_pct,% positive area,Control,clinical,32,0.254956296920898,0.021453259154276625,1.0573550317980946
+HIP,abeta_area_pct,% positive area,AD (checked),clinical,23,1.01991713865995,0.465352605684428,2.25289885441299
+MTG,abeta_area_pct,% positive area,Not AD,ADNC,9,0.0011082220432272,0.000532483542417,0.0012949619388974
+MTG,abeta_area_pct,% positive area,Low,ADNC,12,0.0150008639800261,0.00133912081591385,0.15669294872651499
+MTG,abeta_area_pct,% positive area,Intermediate,ADNC,21,1.30767552133297,0.622260667788556,2.11639554810184
+MTG,abeta_area_pct,% positive area,High,ADNC,42,3.046418444054125,1.82902718592171,4.595773714268507
+MTG,abeta_area_pct,% positive area,Control,clinical,32,0.205042347409439,0.00124827696497985,2.217707775526333
+MTG,abeta_area_pct,% positive area,AD (checked),clinical,23,2.50434234974592,1.3900516161478,4.464381899777825
+MEC,abeta_area_pct,% positive area,Not AD,ADNC,9,0.0142916510903426,0.0063195071868583,0.0164824390243902
+MEC,abeta_area_pct,% positive area,Low,ADNC,12,0.326646847218702,0.001674076415276675,0.716467615878679
+MEC,abeta_area_pct,% positive area,Intermediate,ADNC,20,1.53339077352834,0.6512377358900143,3.2680274564484098
+MEC,abeta_area_pct,% positive area,High,ADNC,42,2.338685157774595,1.42918204460687,2.9492796636635927
+MEC,abeta_area_pct,% positive area,Control,clinical,32,0.5622675086221335,0.013280072959562626,2.91026880194562
+MEC,abeta_area_pct,% positive area,AD (checked),clinical,23,1.6072489453125,1.350932496998795,2.99450494334818
+STG,abeta_area_pct,% positive area,Not AD,ADNC,9,0.000202,0.0,0.000424
+STG,abeta_area_pct,% positive area,Low,ADNC,12,0.04325,0.00141,0.18541875000000002
+STG,abeta_area_pct,% positive area,Intermediate,ADNC,21,0.878926,0.320487,1.8031
+STG,abeta_area_pct,% positive area,High,ADNC,42,3.030495,1.8872499999999999,3.95518
+STG,abeta_area_pct,% positive area,Control,clinical,32,0.2939385,0.000552,2.05996
+STG,abeta_area_pct,% positive area,AD (checked),clinical,23,2.55033,1.6899899999999999,3.616815
+DFC,abeta_area_pct,% positive area,Not AD,ADNC,9,0.0022255903225806,0.0006974963041182,0.0052508200999444
+DFC,abeta_area_pct,% positive area,Low,ADNC,12,0.023922928337600402,0.0021770729898293,0.43572261289458003
+DFC,abeta_area_pct,% positive area,Intermediate,ADNC,21,0.446952183090379,0.210688391576176,0.885359117900172
+DFC,abeta_area_pct,% positive area,High,ADNC,42,2.049948872628025,0.8613675287150633,3.2993942984618876
+DFC,abeta_area_pct,% positive area,Control,clinical,32,0.2199544376580235,0.004939724521483475,1.0302102803558535
+DFC,abeta_area_pct,% positive area,AD (checked),clinical,23,1.5249245167557,0.557642835849729,3.056765859748845
+V1C,abeta_area_pct,% positive area,Not AD,ADNC,9,0,0.0,0.0
+V1C,abeta_area_pct,% positive area,Low,ADNC,12,0.030517455,0.000228664,0.34838375
+V1C,abeta_area_pct,% positive area,Intermediate,ADNC,21,0.478503,0.0332400999999999,1.27603
+V1C,abeta_area_pct,% positive area,High,ADNC,42,1.85352,1.1742825,2.8013624999999998
+V1C,abeta_area_pct,% positive area,Control,clinical,32,0.3840175,0.0,1.1959175
+V1C,abeta_area_pct,% positive area,AD (checked),clinical,23,1.45732999999999,1.0195949999999998,2.58131
+ESOC,abeta_area_pct,% positive area,Not AD,ADNC,9,0,0.0,0.0
+ESOC,abeta_area_pct,% positive area,Low,ADNC,12,0.11089204999999999,0.003529267,0.5799695
+ESOC,abeta_area_pct,% positive area,Intermediate,ADNC,21,0.813923999999999,0.0621965,1.31656
+ESOC,abeta_area_pct,% positive area,High,ADNC,42,1.63538,1.069935,2.3658475
+ESOC,abeta_area_pct,% positive area,Control,clinical,32,0.47109599999999996,0.0,1.5653699999999975
+ESOC,abeta_area_pct,% positive area,AD (checked),clinical,23,1.19363,0.950206,2.303765
+HIP,ptau_area_pct,% positive area,Not AD,ADNC,9,1.65751478490134,0.742237823568377,2.95086367066222
+HIP,ptau_area_pct,% positive area,Low,ADNC,12,1.960233659796085,1.1320115417942849,7.9915876498311595
+HIP,ptau_area_pct,% positive area,Intermediate,ADNC,21,3.32930996493438,1.24870336048199,5.70649147884581
+HIP,ptau_area_pct,% positive area,High,ADNC,42,9.148725537652414,7.87049962798025,11.13025649418835
+HIP,ptau_area_pct,% positive area,Control,clinical,32,3.1400868177983,1.4273952452176175,8.239020808598866
+HIP,ptau_area_pct,% positive area,AD (checked),clinical,23,9.83836419479106,8.168477621223985,12.752465874352001
+MTG,ptau_area_pct,% positive area,Not AD,ADNC,9,0.0177134809187772,0.0135025486954265,0.0231345514465067
+MTG,ptau_area_pct,% positive area,Low,ADNC,12,0.03726410188362175,0.02432781876393062,0.0656071561381156
+MTG,ptau_area_pct,% positive area,Intermediate,ADNC,21,0.0728758845507447,0.045866304324455,0.127550187819583
+MTG,ptau_area_pct,% positive area,High,ADNC,42,1.78584730992008,0.9049199793637518,2.9662633869101476
+MTG,ptau_area_pct,% positive area,Control,clinical,32,0.08108305123592145,0.027030059112015774,0.488648641915373
+MTG,ptau_area_pct,% positive area,AD (checked),clinical,23,1.605939851838,0.776813224567706,2.733385877413395
+MEC,ptau_area_pct,% positive area,Not AD,ADNC,9,1.17025783933083,0.224640677947061,2.86229374352309
+MEC,ptau_area_pct,% positive area,Low,ADNC,12,1.8606649276292049,1.0835226717195838,7.953027033261008
+MEC,ptau_area_pct,% positive area,Intermediate,ADNC,20,3.391343079698205,1.0736874951466875,8.198429803136163
+MEC,ptau_area_pct,% positive area,High,ADNC,42,10.8696507187224,6.3635308988838055,15.298311269523825
+MEC,ptau_area_pct,% positive area,Control,clinical,32,3.78878075871267,1.1153811792093449,8.606723768847726
+MEC,ptau_area_pct,% positive area,AD (checked),clinical,23,14.1203001307232,6.089428640600476,16.977110235434303
+STG,ptau_area_pct,% positive area,Not AD,ADNC,9,0.011604,0.010737,0.041619
+STG,ptau_area_pct,% positive area,Low,ADNC,12,0.0388275,0.017056250000000002,0.09387025
+STG,ptau_area_pct,% positive area,Intermediate,ADNC,21,0.025875,0.009151,0.246324
+STG,ptau_area_pct,% positive area,High,ADNC,42,3.0683185,1.34193775,5.85913675
+STG,ptau_area_pct,% positive area,Control,clinical,32,0.0680055,0.0139595,0.56442125
+STG,ptau_area_pct,% positive area,AD (checked),clinical,23,3.180589,1.0915735,5.202883
+DFC,ptau_area_pct,% positive area,Not AD,ADNC,9,0.0771714223416691,0.0245178431925814,0.146212631971278
+DFC,ptau_area_pct,% positive area,Low,ADNC,12,0.11177169806327279,0.0306218074199452,0.21629995221009402
+DFC,ptau_area_pct,% positive area,Intermediate,ADNC,21,0.124999936885467,0.0969609180451681,0.22620312954515
+DFC,ptau_area_pct,% positive area,High,ADNC,42,1.1114245468386899,0.38668993274871977,5.28254919801109
+DFC,ptau_area_pct,% positive area,Control,clinical,32,0.1185524307513965,0.0541353740669774,0.2063946552702955
+DFC,ptau_area_pct,% positive area,AD (checked),clinical,23,1.35593255389538,0.4241024270529625,4.872699503248715
+V1C,ptau_area_pct,% positive area,Not AD,ADNC,9,0.000665,0.0004179999999999,0.001561
+V1C,ptau_area_pct,% positive area,Low,ADNC,12,0.0007165,0.00028775000000000003,0.0027665
+V1C,ptau_area_pct,% positive area,Intermediate,ADNC,21,0.003583,0.002647,0.0120209999999999
+V1C,ptau_area_pct,% positive area,High,ADNC,42,0.10108249999999999,0.027777499999999976,0.869679
+V1C,ptau_area_pct,% positive area,Control,clinical,32,0.0031985,0.00085925,0.012994999999999925
+V1C,ptau_area_pct,% positive area,AD (checked),clinical,23,0.125959,0.02794599999999995,1.228008
+ESOC,ptau_area_pct,% positive area,Not AD,ADNC,9,0.000643,0.000356,0.001541
+ESOC,ptau_area_pct,% positive area,Low,ADNC,12,0.00072699999999995,0.0004165,0.00564825
+ESOC,ptau_area_pct,% positive area,Intermediate,ADNC,21,0.004774,0.002393,0.038904
+ESOC,ptau_area_pct,% positive area,High,ADNC,42,1.250164,0.12623075,5.0936872499999994
+ESOC,ptau_area_pct,% positive area,Control,clinical,32,0.0033885,0.00070175,0.0550055
+ESOC,ptau_area_pct,% positive area,AD (checked),clinical,23,2.832175,0.09895999999999999,5.7201265
+HIP,iba1_area_pct,% positive area,Not AD,ADNC,9,2.36641037450066,1.156664257514,4.71836918780952
+HIP,iba1_area_pct,% positive area,Low,ADNC,12,3.259669487222015,2.4971360103990574,3.864751913279585
+HIP,iba1_area_pct,% positive area,Intermediate,ADNC,21,3.88027260630373,2.74160987628866,4.90899024553505
+HIP,iba1_area_pct,% positive area,High,ADNC,42,2.843671454190435,1.8352565360292825,4.44622653510478
+HIP,iba1_area_pct,% positive area,Control,clinical,32,3.221780080878005,2.3525455236371076,4.485152327571813
+HIP,iba1_area_pct,% positive area,AD (checked),clinical,23,2.67042527724665,1.9016434755940148,4.726159643437795
+MTG,iba1_area_pct,% positive area,Not AD,ADNC,9,3.44424651271582,2.47517476757055,4.2369408802139
+MTG,iba1_area_pct,% positive area,Low,ADNC,12,2.82268958977411,2.54579469778978,3.8758779973698028
+MTG,iba1_area_pct,% positive area,Intermediate,ADNC,21,3.78024990352628,2.74012890928068,4.12342418789043
+MTG,iba1_area_pct,% positive area,High,ADNC,42,3.60300850362083,1.8613771587595376,5.763625245652707
+MTG,iba1_area_pct,% positive area,Control,clinical,32,3.063018327007915,2.4537064157752724,4.01230221843753
+MTG,iba1_area_pct,% positive area,AD (checked),clinical,23,4.04095418786928,2.692833797437395,5.52547050563151
+MEC,iba1_area_pct,% positive area,Not AD,ADNC,9,1.84756598130841,0.995542459273798,3.79072
+MEC,iba1_area_pct,% positive area,Low,ADNC,12,3.27946617474955,2.06797088947087,4.05955256997612
+MEC,iba1_area_pct,% positive area,Intermediate,ADNC,20,3.0830649609549248,1.9375313271738401,3.73965476285202
+MEC,iba1_area_pct,% positive area,High,ADNC,42,2.15153792894581,1.3846842107935724,3.7483422583570825
+MEC,iba1_area_pct,% positive area,Control,clinical,32,2.7916202569411297,1.6878825804264999,3.708887668024435
+MEC,iba1_area_pct,% positive area,AD (checked),clinical,23,2.27668621181262,1.2627371794380648,3.649913928478875
+STG,iba1_area_pct,% positive area,Not AD,ADNC,9,2.54385,2.17472,3.92949
+STG,iba1_area_pct,% positive area,Low,ADNC,12,3.0174950000000003,2.091995,4.381125
+STG,iba1_area_pct,% positive area,Intermediate,ADNC,21,3.29582,1.7037,4.4831
+STG,iba1_area_pct,% positive area,High,ADNC,42,2.45568,1.758655,3.6722075000000003
+STG,iba1_area_pct,% positive area,Control,clinical,32,2.575345,1.9767575000000002,3.9745399999999997
+STG,iba1_area_pct,% positive area,AD (checked),clinical,23,2.68852,2.202765,4.6169150000000005
+DFC,iba1_area_pct,% positive area,Not AD,ADNC,9,1.96130181051265,1.75378919389053,2.06636403870967
+DFC,iba1_area_pct,% positive area,Low,ADNC,12,2.41432123269532,1.7022441810422275,3.7461720169112027
+DFC,iba1_area_pct,% positive area,Intermediate,ADNC,21,2.51846333527696,1.99428974182444,3.79792403789224
+DFC,iba1_area_pct,% positive area,High,ADNC,42,2.6579160079802397,1.6041066120981375,3.977115169058245
+DFC,iba1_area_pct,% positive area,Control,clinical,32,2.04704745547466,1.573550764136755,3.13722006625314
+DFC,iba1_area_pct,% positive area,AD (checked),clinical,23,3.05369015072083,2.09533963377319,4.3399363327640295
+V1C,iba1_area_pct,% positive area,Not AD,ADNC,9,0.754701,0.508853,1.00464
+V1C,iba1_area_pct,% positive area,Low,ADNC,12,1.309945,0.8686215,2.3254275
+V1C,iba1_area_pct,% positive area,Intermediate,ADNC,21,1.19601,0.861543,2.44574
+V1C,iba1_area_pct,% positive area,High,ADNC,42,1.3551549999999999,0.7798465,1.93614
+V1C,iba1_area_pct,% positive area,Control,clinical,32,1.165705,0.7461352499999997,2.2599875000000003
+V1C,iba1_area_pct,% positive area,AD (checked),clinical,23,1.41214,1.05275,2.150795
+ESOC,iba1_area_pct,% positive area,Not AD,ADNC,9,0.79796,0.535793,1.05518
+ESOC,iba1_area_pct,% positive area,Low,ADNC,12,1.338905,0.953844,2.2707775
+ESOC,iba1_area_pct,% positive area,Intermediate,ADNC,21,1.20718,1.01951,1.93574
+ESOC,iba1_area_pct,% positive area,High,ADNC,42,1.295235,0.774823,1.9521475
+ESOC,iba1_area_pct,% positive area,Control,clinical,32,1.1895250000000002,0.791511,2.1976400000000003
+ESOC,iba1_area_pct,% positive area,AD (checked),clinical,23,1.43760999999999,1.080505,2.009125
+HIP,gfap_area_pct,% positive area,Not AD,ADNC,9,20.227895465958,13.1262378449388,24.6384494574792
+HIP,gfap_area_pct,% positive area,Low,ADNC,12,16.127500667821252,11.903285656060776,23.8274054405592
+HIP,gfap_area_pct,% positive area,Intermediate,ADNC,21,15.0067942708006,12.1853663823435,26.9414463619208
+HIP,gfap_area_pct,% positive area,High,ADNC,42,22.25463531789375,15.123383636437374,28.2797108997062
+HIP,gfap_area_pct,% positive area,Control,clinical,32,16.127500667821252,11.903285656060776,24.23874956057925
+HIP,gfap_area_pct,% positive area,AD (checked),clinical,23,21.5860704254207,14.8058870870184,27.84841148561805
+MTG,gfap_area_pct,% positive area,Not AD,ADNC,9,3.24190533297385,1.8452613804686,4.90033819512901
+MTG,gfap_area_pct,% positive area,Low,ADNC,12,2.64487575823511,1.6946352022072224,4.337841985902745
+MTG,gfap_area_pct,% positive area,Intermediate,ADNC,21,3.67306203931672,2.38389537592236,6.6015736480312
+MTG,gfap_area_pct,% positive area,High,ADNC,42,6.564300160447975,4.48162232446796,9.924303885397357
+MTG,gfap_area_pct,% positive area,Control,clinical,32,2.885443252191735,1.847151522584405,6.26036355922231
+MTG,gfap_area_pct,% positive area,AD (checked),clinical,23,7.76471172654196,4.22503779018497,10.034845526453559
+MEC,gfap_area_pct,% positive area,Not AD,ADNC,9,13.6125957957974,7.84472123812798,17.6778554823465
+MEC,gfap_area_pct,% positive area,Low,ADNC,12,11.6422213193949,8.43617130679538,17.940802311246152
+MEC,gfap_area_pct,% positive area,Intermediate,ADNC,20,10.4529867831172,7.1362099776928645,14.513995347245974
+MEC,gfap_area_pct,% positive area,High,ADNC,42,15.93412636096625,10.579540670678321,23.46593793371465
+MEC,gfap_area_pct,% positive area,Control,clinical,32,10.901511275565149,8.175696081977296,15.11332594026415
+MEC,gfap_area_pct,% positive area,AD (checked),clinical,23,19.5234627455505,12.5634552300327,27.237216581787152
+STG,gfap_area_pct,% positive area,Not AD,ADNC,9,16.950434,9.162689,22.536489
+STG,gfap_area_pct,% positive area,Low,ADNC,12,12.76338,9.35528575,20.76025125
+STG,gfap_area_pct,% positive area,Intermediate,ADNC,21,16.691982,12.313451,25.729738
+STG,gfap_area_pct,% positive area,High,ADNC,42,18.194160500000002,13.143992,25.0209385
+STG,gfap_area_pct,% positive area,Control,clinical,32,14.9939435,10.733961,21.935676
+STG,gfap_area_pct,% positive area,AD (checked),clinical,23,21.262823,16.509093,27.2355375
+DFC,gfap_area_pct,% positive area,Not AD,ADNC,9,12.264461784454,9.5748394264204,16.4830540012392
+DFC,gfap_area_pct,% positive area,Low,ADNC,12,14.956114313967099,12.169055932160225,17.241073804881673
+DFC,gfap_area_pct,% positive area,Intermediate,ADNC,21,16.2749559246285,10.2361511047938,22.4574326519632
+DFC,gfap_area_pct,% positive area,High,ADNC,42,17.941289170572702,12.201866257783701,24.97697050142565
+DFC,gfap_area_pct,% positive area,Control,clinical,32,13.27840536776605,9.588321259330817,16.454294354311575
+DFC,gfap_area_pct,% positive area,AD (checked),clinical,23,20.2457808198512,14.3790622355287,27.44415192432325
+V1C,gfap_area_pct,% positive area,Not AD,ADNC,9,26.936689,21.529402,29.57786
+V1C,gfap_area_pct,% positive area,Low,ADNC,11,27.670557,23.9834195,30.871084
+V1C,gfap_area_pct,% positive area,Intermediate,ADNC,21,22.44482,17.307417,27.204393
+V1C,gfap_area_pct,% positive area,High,ADNC,42,25.5806895,19.398152000000003,31.764135
+V1C,gfap_area_pct,% positive area,Control,clinical,32,28.095646,21.9271645,31.977191249999997
+V1C,gfap_area_pct,% positive area,AD (checked),clinical,23,22.361174,19.265631,30.740327999999998
+ESOC,gfap_area_pct,% positive area,Not AD,ADNC,9,29.003433,21.530476,33.682079
+ESOC,gfap_area_pct,% positive area,Low,ADNC,11,25.791346,20.0778915,33.319826
+ESOC,gfap_area_pct,% positive area,Intermediate,ADNC,21,20.777252,17.524704,29.210331
+ESOC,gfap_area_pct,% positive area,High,ADNC,42,25.472313,17.1049615,32.755848
+ESOC,gfap_area_pct,% positive area,Control,clinical,32,26.96845399999995,18.92293275,33.76681125
+ESOC,gfap_area_pct,% positive area,AD (checked),clinical,23,25.16736,15.841970499999999,32.1247375
+HIP,neun_cells_per_area,positive cells / area (source unit),Not AD,ADNC,9,0.0001938374853011,0.0001637613544998,0.0001993295182116
+HIP,neun_cells_per_area,positive cells / area (source unit),Low,ADNC,12,0.00016400174787255,0.00013157804554937501,0.0001884149307018
+HIP,neun_cells_per_area,positive cells / area (source unit),Intermediate,ADNC,21,0.000136795732037,0.0001049499484235,0.0001691254288659
+HIP,neun_cells_per_area,positive cells / area (source unit),High,ADNC,42,0.00016941614307435,8.957637743520268e-05,0.0002069354703859
+HIP,neun_cells_per_area,positive cells / area (source unit),Control,clinical,32,0.0001746842482629,0.000137385531973175,0.00019816019104305
+HIP,neun_cells_per_area,positive cells / area (source unit),AD (checked),clinical,23,0.0001531771381037,8.218801094880455e-05,0.00021338749097449998
+MTG,neun_cells_per_area,positive cells / area (source unit),Not AD,ADNC,9,0.0003354286497035,0.0002890031178661,0.0004131919560584
+MTG,neun_cells_per_area,positive cells / area (source unit),Low,ADNC,12,0.0003592597987448,0.00028329443366780004,0.000430630209717875
+MTG,neun_cells_per_area,positive cells / area (source unit),Intermediate,ADNC,21,0.0003165370873802,0.0002151869755394,0.0003817506989629
+MTG,neun_cells_per_area,positive cells / area (source unit),High,ADNC,42,0.0003130101045664,0.0002257123630554,0.000397788461546475
+MTG,neun_cells_per_area,positive cells / area (source unit),Control,clinical,32,0.00032486354629315,0.000255888414432825,0.00041079215268530005
+MTG,neun_cells_per_area,positive cells / area (source unit),AD (checked),clinical,23,0.0003231429439774,0.00022125027534670001,0.0003837374085424
+MEC,neun_cells_per_area,positive cells / area (source unit),Not AD,ADNC,9,0.000319327834312,0.000297745220131,0.0003617032625065
+MEC,neun_cells_per_area,positive cells / area (source unit),Low,ADNC,12,0.00026103961917505,0.000225753092824125,0.00033994705301494996
+MEC,neun_cells_per_area,positive cells / area (source unit),Intermediate,ADNC,20,0.0002572831449927,0.00016567075202207502,0.000371070188376575
+MEC,neun_cells_per_area,positive cells / area (source unit),High,ADNC,42,0.0002300206500965,0.00013646936049492502,0.0003210165445699
+MEC,neun_cells_per_area,positive cells / area (source unit),Control,clinical,32,0.0002891878712645,0.000251315777276425,0.000371070188376575
+MEC,neun_cells_per_area,positive cells / area (source unit),AD (checked),clinical,23,0.0002059382874142,9.02460175935583e-05,0.000312749032507
+STG,neun_cells_per_area,positive cells / area (source unit),Not AD,ADNC,9,0.000342395526017,0.0003073172361517,0.0004407283320792
+STG,neun_cells_per_area,positive cells / area (source unit),Low,ADNC,12,0.0003361987317812,0.00030609860564165,0.0003986983793777
+STG,neun_cells_per_area,positive cells / area (source unit),Intermediate,ADNC,21,0.0003028277191385,0.0002612580418071,0.0003776249811246
+STG,neun_cells_per_area,positive cells / area (source unit),High,ADNC,42,0.0003373265539789,0.000270645257932325,0.000400199310931575
+STG,neun_cells_per_area,positive cells / area (source unit),Control,clinical,32,0.000340881746348,0.000288603490813275,0.000424653220310725
+STG,neun_cells_per_area,positive cells / area (source unit),AD (checked),clinical,23,0.0003584241175364,0.00027230686804045,0.00042686410397545
+DFC,neun_cells_per_area,positive cells / area (source unit),Not AD,ADNC,9,0.0003528593322071,0.0002960320886278,0.000363333044728
+DFC,neun_cells_per_area,positive cells / area (source unit),Low,ADNC,12,0.00030540261630999997,0.00025474930827315,0.00034401880391565
+DFC,neun_cells_per_area,positive cells / area (source unit),Intermediate,ADNC,21,0.000295917716374,0.0002221322776958,0.0003583690335497
+DFC,neun_cells_per_area,positive cells / area (source unit),High,ADNC,42,0.00029192143698224997,0.000217514403443125,0.00036230488754295003
+DFC,neun_cells_per_area,positive cells / area (source unit),Control,clinical,32,0.0003075220558329,0.00027051685548492503,0.00036244273917355
+DFC,neun_cells_per_area,positive cells / area (source unit),AD (checked),clinical,23,0.0002940286044574,0.0002190253965622,0.0003591880408058
+V1C,neun_cells_per_area,positive cells / area (source unit),Not AD,ADNC,9,0.0009309219069109,0.000693021350109,0.0010111547234008
+V1C,neun_cells_per_area,positive cells / area (source unit),Low,ADNC,12,0.0007623386504002,0.000350983527484975,0.00089462313527585
+V1C,neun_cells_per_area,positive cells / area (source unit),Intermediate,ADNC,21,0.0008604546946048,0.0005192979111536,0.0010703264996419
+V1C,neun_cells_per_area,positive cells / area (source unit),High,ADNC,38,0.00080798518630665,0.000380489146370525,0.0009906185123575999
+V1C,neun_cells_per_area,positive cells / area (source unit),Control,clinical,31,0.000806412569676,0.0005467664769930999,0.0009509423265347
+V1C,neun_cells_per_area,positive cells / area (source unit),AD (checked),clinical,22,0.00080798518630665,0.000346141687712225,0.000980081563271225
+ESOC,neun_cells_per_area,positive cells / area (source unit),Not AD,ADNC,9,0.0006798142384143,0.0005670625625969,0.0007861011777297
+ESOC,neun_cells_per_area,positive cells / area (source unit),Low,ADNC,12,0.00048524423342475003,0.00039269686427202504,0.000707373298490975
+ESOC,neun_cells_per_area,positive cells / area (source unit),Intermediate,ADNC,21,0.0005731490488459,0.0003834553449042,0.0008438514406608
+ESOC,neun_cells_per_area,positive cells / area (source unit),High,ADNC,38,0.00055885248907875,0.000421766011273675,0.0007176491100355
+ESOC,neun_cells_per_area,positive cells / area (source unit),Control,clinical,31,0.0005909547608977,0.0004665380522063,0.00071229967504335
+ESOC,neun_cells_per_area,positive cells / area (source unit),AD (checked),clinical,22,0.00053863663524125,0.000420496475781675,0.000760066110217625

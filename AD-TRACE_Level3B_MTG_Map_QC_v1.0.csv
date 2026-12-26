@@ -1,0 +1,70 @@
+donor_id,map_id,specimen_barcode,source_rows,excluded,annotated_layer_rows,clinical_group,adnc,qc_reason,retained_rows
+H20.33.001,H20.33.001.CX28.MTG.02.007.1.02.02,1217500585,61893,False,7622,Control,Low,No repeated identity or xy detected,61893
+H20.33.001,H20.33.001.CX28.MTG.02.007.1.02.03,1217500590,64448,False,14811,Control,Low,No repeated identity or xy detected,64448
+H20.33.001,H20.33.001.Cx28.MTG.02.007.1.01.03,1194111462,62045,False,6314,Control,Low,No repeated identity or xy detected,62045
+H20.33.004,H20.33.004.Cx26.MTG.02.007.1.01.04,1185930845,29678,False,5066,AD (checked),High,No repeated identity or xy detected,29678
+H20.33.004,H20.33.004.Cx26.MTG.02.007.1.01.05,1185930850,24596,False,3031,AD (checked),High,No repeated identity or xy detected,24596
+H20.33.004,H20.33.004.Cx26.MTG.02.007.1.02.02,1218552387,33937,False,3878,AD (checked),High,No repeated identity or xy detected,33937
+H20.33.004,H20.33.004.Cx26.MTG.02.007.1.02.03,1218552392,39406,False,4477,AD (checked),High,No repeated identity or xy detected,39406
+H20.33.004,H20.33.004.Cx26.MTG.02.007.1.02.04,1218552402,38582,False,6350,AD (checked),High,No repeated identity or xy detected,38582
+H20.33.012,H20.33.012.Cx24.MTG.02.007.1.01.01,1194113131,21350,False,3365,Control,Low,No repeated identity or xy detected,21350
+H20.33.012,H20.33.012.Cx24.MTG.02.007.1.03.02,1218552479,19651,False,3094,Control,Low,No repeated identity or xy detected,19651
+H20.33.012,H20.33.012.Cx24.MTG.02.007.1.03.03,1218552485,24278,False,3631,Control,Low,No repeated identity or xy detected,24278
+H20.33.015,H20.33.015.CX24.MTG.02.007.1.03.01,1296199271,63412,True,6213,AD (checked),Intermediate,Repeated cell identity and xy; conflicting annotation or expression; whole section excluded,0
+H20.33.015,H20.33.015.CX24.MTG.02.007.1.03.02,1296199276,67970,True,2781,AD (checked),Intermediate,Repeated cell identity and xy; conflicting annotation or expression; whole section excluded,0
+H20.33.015,H20.33.015.CX24.MTG.02.007.1.03.03,1296199281,57298,True,5717,AD (checked),Intermediate,Repeated cell identity and xy; conflicting annotation or expression; whole section excluded,0
+H20.33.025,H20.33.025.Cx28.MTG.02.007.1.01.02,1176833728,16712,False,5270,Control,High,No repeated identity or xy detected,16712
+H20.33.025,H20.33.025.Cx28.MTG.02.007.1.01.04,1176833739,19793,False,4827,Control,High,No repeated identity or xy detected,19793
+H20.33.025,H20.33.025.Cx28.MTG.02.007.1.01.06,1176833749,15583,False,3320,Control,High,No repeated identity or xy detected,15583
+H20.33.035,H20.33.035.Cx26.MTG.02.007.1.01.03,1194111807,46620,False,5661,Control,Not AD,No repeated identity or xy detected,46620
+H20.33.035,H20.33.035.Cx26.MTG.02.007.1.01.04,1194111812,45441,False,4321,Control,Not AD,No repeated identity or xy detected,45441
+H20.33.040,H20.33.040.Cx25.MTG.02.007.1.01.03,1195928136,22024,False,8442,Other / excluded,Intermediate,No repeated identity or xy detected,22024
+H20.33.040,H20.33.040.Cx25.MTG.02.007.1.01.04,1195928141,27161,False,6092,Other / excluded,Intermediate,No repeated identity or xy detected,27161
+H20.33.044,H20.33.044.Cx26.MTG.02.007.1.01.02,1172983297,17086,False,2874,Control,Not AD,No repeated identity or xy detected,17086
+H20.33.044,H20.33.044.Cx26.MTG.02.007.1.01.03,1172983302,20894,False,4854,Control,Not AD,No repeated identity or xy detected,20894
+H20.33.044,H20.33.044.Cx26.MTG.02.007.1.01.04,1172983307,22158,False,6182,Control,Not AD,No repeated identity or xy detected,22158
+H21.33.001,H21.33.001.Cx22.MTG.02.007.1.01.03,1192523789,34656,False,10076,Other / excluded,Low,No repeated identity or xy detected,34656
+H21.33.001,H21.33.001.Cx22.MTG.02.007.1.01.04,1192523794,35863,False,5986,Other / excluded,Low,No repeated identity or xy detected,35863
+H21.33.005,H21.33.005.Cx18.MTG.02.007.02.03,1217500871,9755,False,2035,AD (checked),Intermediate,No repeated identity or xy detected,9755
+H21.33.005,H21.33.005.Cx18.MTG.02.007.02.04,1217500876,12135,False,3633,AD (checked),Intermediate,No repeated identity or xy detected,12135
+H21.33.006,H21.33.006.Cx28.MTG.02.007.1.01.09.02,1175046718,10147,False,1819,Other / excluded,Intermediate,No repeated identity or xy detected,10147
+H21.33.006,H21.33.006.Cx28.MTG.02.007.1.01.09.03,1175046724,5732,False,719,Other / excluded,Intermediate,No repeated identity or xy detected,5732
+H21.33.006,H21.33.006.Cx28.MTG.02.007.1.01.09.04,1175046730,14762,False,2684,Other / excluded,Intermediate,No repeated identity or xy detected,14762
+H21.33.011,H21.33.011.Cx26.MTG.02.007.3.01.04,1217500806,22422,False,6354,Other / excluded,Not AD,No repeated identity or xy detected,22422
+H21.33.011,H21.33.011.Cx26.MTG.02.007.3.01.05,1217500810,20898,False,6254,Other / excluded,Not AD,No repeated identity or xy detected,20898
+H21.33.011,H21.33.011.Cx26.MTG.02.007.3.01.06,1217500814,21729,False,5192,Other / excluded,Not AD,No repeated identity or xy detected,21729
+H21.33.012,H21.33.012.Cx26.MTG.02.007.1.01.04,1174511265,14640,False,5518,Other / excluded,Intermediate,No repeated identity or xy detected,14640
+H21.33.012,H21.33.012.Cx26.MTG.02.007.1.01.05,1174511271,17447,False,7218,Other / excluded,Intermediate,No repeated identity or xy detected,17447
+H21.33.012,H21.33.012.Cx26.MTG.02.007.1.01.06,1174511279,20749,False,6660,Other / excluded,Intermediate,No repeated identity or xy detected,20749
+H21.33.013,H21.33.013.Cx24.MTG.02.007.1.06,1116997297,12496,False,2112,Other / excluded,High,No repeated identity or xy detected,12496
+H21.33.014,H21.33.014.CX26.MTG.02.007.1.02.02,1217501462,30082,False,3879,Control,Intermediate,No repeated identity or xy detected,30082
+H21.33.015,H21.33.015.Cx26.MTG.02.007.1.0,1162693722,27229,False,7430,Control,Low,No repeated identity or xy detected,27229
+H21.33.015,H21.33.015.Cx26.MTG.02.007.1.1,1162693727,27977,False,10895,Control,Low,No repeated identity or xy detected,27977
+H21.33.015,H21.33.015.Cx26.MTG.02.007.1.2,1162693732,25847,False,7725,Control,Low,No repeated identity or xy detected,25847
+H21.33.016,H21.33.016.Cx26.MTG.02.007.3.01.01,1217499815,18439,False,4394,Other / excluded,Low,No repeated identity or xy detected,18439
+H21.33.016,H21.33.016.Cx26.MTG.02.007.3.01.02,1217499820,17587,False,5569,Other / excluded,Low,No repeated identity or xy detected,17587
+H21.33.016,H21.33.016.Cx26.MTG.02.007.3.01.03,1217499825,18765,False,5334,Other / excluded,Low,No repeated identity or xy detected,18765
+H21.33.019,H21.33.019.Cx30.MTG.02.007.5.0,1238559004,18937,False,3853,Other / excluded,Low,No repeated identity or xy detected,18937
+H21.33.019,H21.33.019.Cx30.MTG.02.007.5.1,1238559483,19158,False,5108,Other / excluded,Low,No repeated identity or xy detected,19158
+H21.33.021,H21.33.021.Cx26.MTG.02.007.1.04,1170797664,7170,False,4517,Other / excluded,Intermediate,No repeated identity or xy detected,7170
+H21.33.021,H21.33.021.Cx26.MTG.02.007.1.06,1170797669,6257,False,3461,Other / excluded,Intermediate,No repeated identity or xy detected,6257
+H21.33.022,H21.33.022.Cx26.MTG.02.007.2.M.02,1182389655,12207,False,1672,Other / excluded,Intermediate,No repeated identity or xy detected,12207
+H21.33.022,H21.33.022.Cx26.MTG.02.007.2.M.03,1182389662,12260,False,2136,Other / excluded,Intermediate,No repeated identity or xy detected,12260
+H21.33.022,H21.33.022.Cx26.MTG.02.007.2.M.04,1182389669,12786,False,2188,Other / excluded,Intermediate,No repeated identity or xy detected,12786
+H21.33.023,H21.33.023.Cx26.MTG.02.007.1.03.01,1218552275,13997,False,6562,Control,Not AD,No repeated identity or xy detected,13997
+H21.33.023,H21.33.023.Cx26.MTG.02.007.1.03.04,1218552293,21419,False,7974,Control,Not AD,No repeated identity or xy detected,21419
+H21.33.023,H21.33.023.Cx26.MTG.02.007.1.03.05,1218552298,18139,False,6969,Control,Not AD,No repeated identity or xy detected,18139
+H21.33.025,H21.33.025.CX26.MTG.02.007.4.01.02,1218552010,31447,False,2927,Other / excluded,Intermediate,No repeated identity or xy detected,31447
+H21.33.025,H21.33.025.CX26.MTG.02.007.4.01.04,1218552020,27943,False,2540,Other / excluded,Intermediate,No repeated identity or xy detected,27943
+H21.33.025,H21.33.025.CX26.MTG.02.007.4.01.06,1218552030,31859,False,1780,Other / excluded,Intermediate,No repeated identity or xy detected,31859
+H21.33.028,H21.33.028.CX28.MTG.02.007.1.01.01,1195927756,9767,False,2277,Control,Low,No repeated identity or xy detected,9767
+H21.33.028,H21.33.028.Cx28.MTG.02.007.1.02.02,1217500948,8244,False,3134,Control,Low,No repeated identity or xy detected,8244
+H21.33.028,H21.33.028.Cx28.MTG.02.007.1.02.04,1217500958,7000,False,2862,Control,Low,No repeated identity or xy detected,7000
+H21.33.031,H21.33.031.CX24.MTG.02.007.1.01.01,1296510469,128300,True,8600,Other / excluded,High,Repeated cell identity and xy; conflicting annotation or expression; whole section excluded,0
+H21.33.031,H21.33.031.CX24.MTG.02.007.1.01.02,1296510477,74740,True,7181,Other / excluded,High,Repeated cell identity and xy; conflicting annotation or expression; whole section excluded,0
+H21.33.032,H21.33.032.CX24.MTG.02.007.1.01.04,1196150174,18085,False,4798,Control,Low,No repeated identity or xy detected,18085
+H21.33.038,H21.33.038.Cx20.MTG.02.007.3.01.02,1218552100,9483,False,2295,Control,Low,No repeated identity or xy detected,9483
+H21.33.038,H21.33.038.Cx20.MTG.02.007.3.01.04,1218552111,12859,False,3990,Control,Low,No repeated identity or xy detected,12859
+H21.33.040,H21.33.040.Cx22.MTG.02.007.3.03.01,1296199298,36580,True,2796,Control,High,Repeated cell identity and xy; conflicting annotation or expression; whole section excluded,0
+H21.33.040,H21.33.040.Cx22.MTG.02.007.3.03.03,1296199308,41174,True,4724,Control,High,Repeated cell identity and xy; conflicting annotation or expression; whole section excluded,0
+H21.33.040,H21.33.040.Cx22.MTG.02.007.3.03.04,1296199314,26545,False,7572,Control,High,No repeated identity or xy detected,26545

@@ -1,0 +1,33 @@
+{
+  "source": "AD-TRACE_Level3B_MTG_v1.0.zip",
+  "total_rows": 1418255,
+  "join": "Concatenate the Parquet parts in Part01–Part05 order; do not merge on cell identity.",
+  "parts": [
+    {
+      "file": "AD-TRACE_Level3B_MTG_Cells_v1.0_Part01.parquet",
+      "rows": 300000,
+      "offset": 0
+    },
+    {
+      "file": "AD-TRACE_Level3B_MTG_Cells_v1.0_Part02.parquet",
+      "rows": 300000,
+      "offset": 300000
+    },
+    {
+      "file": "AD-TRACE_Level3B_MTG_Cells_v1.0_Part03.parquet",
+      "rows": 300000,
+      "offset": 600000
+    },
+    {
+      "file": "AD-TRACE_Level3B_MTG_Cells_v1.0_Part04.parquet",
+      "rows": 300000,
+      "offset": 900000
+    },
+    {
+      "file": "AD-TRACE_Level3B_MTG_Cells_v1.0_Part05.parquet",
+      "rows": 218255,
+      "offset": 1200000
+    }
+  ],
+  "original_manifest": "AD-TRACE_Level3B_MTG_Manifest_v1.0.json"
+}

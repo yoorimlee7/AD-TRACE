@@ -1,0 +1,29 @@
+﻿level,dataset,release_or_access,source_url,description
+Levels 1–2,Donor Metadata.xlsx,June 2026 update,https://brain-map.org/consortia/sea-ad/our-data,Public donor metadata; source of Master
+Levels 1–2,Quantitative Neuropathology Summary Data — All Regions.xlsx,June 2026 update,https://brain-map.org/consortia/sea-ad/our-data,Public quantitative pathology; source of Master
+Level 3A,obs_metadata.parquet,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/metadata/obs_metadata.parquet,Public processed pseudobulk viewer input
+Level 3A,gene_map.parquet,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/metadata/gene_map.parquet,Public processed pseudobulk viewer input
+Level 3A,CPM_scaling.csv,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/metadata/CPM_scaling.csv,Public processed pseudobulk viewer input
+Level 3A,APP,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=APP/data.parquet,Public processed gene counts
+Level 3A,BACE1,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=BACE1/data.parquet,Public processed gene counts
+Level 3A,PSEN1,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=PSEN1/data.parquet,Public processed gene counts
+Level 3A,PSEN2,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=PSEN2/data.parquet,Public processed gene counts
+Level 3A,MAPT,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=MAPT/data.parquet,Public processed gene counts
+Level 3A,APOE,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=APOE/data.parquet,Public processed gene counts
+Level 3A,TREM2,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=TREM2/data.parquet,Public processed gene counts
+Level 3A,AIF1,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=AIF1/data.parquet,Public processed gene counts
+Level 3A,P2RY12,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=P2RY12/data.parquet,Public processed gene counts
+Level 3A,GFAP,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=GFAP/data.parquet,Public processed gene counts
+Level 3A,AQP4,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=AQP4/data.parquet,Public processed gene counts
+Level 3A,RBFOX3,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=RBFOX3/data.parquet,Public processed gene counts
+Level 3A,SNAP25,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=SNAP25/data.parquet,Public processed gene counts
+Level 3A,SYP,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=SYP/data.parquet,Public processed gene counts
+Level 3A,GAD1,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=GAD1/data.parquet,Public processed gene counts
+Level 3A,SLC17A7,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=SLC17A7/data.parquet,Public processed gene counts
+Level 3A,C1QA,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=C1QA/data.parquet,Public processed gene counts
+Level 3A,C3,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=C3/data.parquet,Public processed gene counts
+Level 3A,OLIG2,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=OLIG2/data.parquet,Public processed gene counts
+Level 3A,MBP,Multiregion 2026,https://sea-ad-single-cell-profiling.s3.amazonaws.com/Multiregion_2026/viewer/SEAAD_multiregion/counts_by_gene/gene=MBP/data.parquet,Public processed gene counts
+Level 3B,HIP,as accessed 2026-12-24,https://sea-ad-spatial-transcriptomics.s3.amazonaws.com/hippocampus/combined_anndata_object/1444211893_HPF_mapped.h5ad,Public processed spatial reference or section-level data
+Level 3B,MEC,as accessed 2026-12-24,https://sea-ad-spatial-transcriptomics.s3.amazonaws.com/medial-entorhinal-cortex/combined_anndata_object/1444201261_MEC_mapped.h5ad,Public processed spatial reference or section-level data
+Level 3B,MTG,as accessed 2026-12-24,https://sea-ad-spatial-transcriptomics.s3.amazonaws.com/middle-temporal-gyrus/combined_anndata_object/SEAAD_MTG_MERFISH.2024-12-11.h5ad,Public processed spatial reference or section-level data

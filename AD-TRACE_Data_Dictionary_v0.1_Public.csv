@@ -1,0 +1,56 @@
+﻿field,source_column,unit_or_type,meaning,source
+donor_id,Donor ID,identifier,"SEA-AD 기증자 ID, 결합 키",두 원본 XLSX
+brain_region,brain region,category,원본 영역 코드; DFC = dorsal prefrontal cortex (A9),QNP XLSX
+analysis_region,analysis region,category,Grey matter 또는 원본 ROI 코드. L/R은 원본 표기를 유지,QNP XLSX
+adnc,Overall AD neuropathological Change,category,NIA-AA 기반 병리학적 중증도; 임상 진단과 구별,Donor XLSX 및 Donor metadata brief descriptions.pdf
+clinical_group,clinical_control + clinical_ad,category,제안 비교군: Control 체크 또는 AD 체크. 기타/possible-only 제외. 원본 플래그는 별도 유지,원본 임상 체크박스로 파생
+abeta_area_pct,percent 6e10 positive area,%,6E10 양성 염색 면적 비율; plaque 관련 병리 지표,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+ptau_area_pct,percent AT8 positive area,%,AT8 양성 염색 면적 비율; p-Tau 병리 지표,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+iba1_area_pct,percent Iba1 positive area,%,IBA1 양성 면적 비율; microglia 관련 염색 지표,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+gfap_area_pct,percent GFAP positive area,%,GFAP 양성 면적 비율; astrocyte 관련 염색 지표,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+neun_cells_per_area,number of NeuN positive cells per area,cells / tissue area,NeuN 양성 세포 수 면적 정규화 원본값; tissue area는 µm²로 보고되나 환산 전 분모 확인 권장,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+age_at_death,Age at Death,years,사망 당시 연령,Donor XLSX 및 Donor metadata brief descriptions.pdf
+sex,Sex,category,생물학적 성별,Donor XLSX 및 Donor metadata brief descriptions.pdf
+apoe_genotype,APOE Genotype,category,APOE allele; 텍스트 유지,Donor XLSX 및 Donor metadata brief descriptions.pdf
+cognitive_status,Cognitive Status,category,DSM-IV 기반 치매 여부,Donor XLSX 및 Donor metadata brief descriptions.pdf
+clinical_control,Consensus Clinical Dx (choice=Control),flag,원본 Checked/Unchecked 유지,Donor XLSX 및 Donor metadata brief descriptions.pdf
+clinical_ad,Consensus Clinical Dx (choice=Alzheimers disease),flag,원본 Checked/Unchecked 유지,Donor XLSX 및 Donor metadata brief descriptions.pdf
+clinical_ad_possible,Consensus Clinical Dx (choice=Alzheimers Possible/ Probable),flag,원본 Checked/Unchecked 유지,Donor XLSX 및 Donor metadata brief descriptions.pdf
+thal,Thal,ordinal category,Aβ plaque 해부학적 분포,Donor XLSX 및 Donor metadata brief descriptions.pdf
+braak,Braak,ordinal category,NFT 해부학적 분포,Donor XLSX 및 Donor metadata brief descriptions.pdf
+cerad,CERAD score,ordinal category,neuritic plaque 반정량 밀도,Donor XLSX 및 Donor metadata brief descriptions.pdf
+pmi_hours,PMI,hours,사망부터 뇌 적출까지 시간,Donor XLSX 및 Donor metadata brief descriptions.pdf
+caa,Overall CAA Score,category,cerebral amyloid angiopathy 중증도,Donor XLSX 및 Donor metadata brief descriptions.pdf
+lewy_body,Highest Lewy Body Disease,category,Lewy body 분포,Donor XLSX 및 Donor metadata brief descriptions.pdf
+late,LATE,category,LATE-NC 병리 단계,Donor XLSX 및 Donor metadata brief descriptions.pdf
+severely_affected,Severely Affected Donor,flag,원본 Y 또는 공란; 공란을 No로 변환하지 않음,Donor XLSX 및 Donor metadata brief descriptions.pdf
+average_6e10_positive_object_area,average 6e10 positive object area,µm² (source area),추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+average_6e10_positive_object_median_diameter,average 6e10 positive object median diameter,µm (source length),추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+average_iba1_positive_process_area_per_cell,average Iba1 positive process area per cell,µm² (source area),추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+average_iba1_positive_process_length_per_cell,average Iba1 positive process length per cell,µm (source length),추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+number_of_6e10_positive_objects_colocalized_with_iba1_positive_objects_per_area,number of 6e10 positive objects colocalized with Iba1 positive objects per area,count / tissue area,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+number_of_6e10_positive_objects_per_area,number of 6e10 positive objects per area,count / tissue area,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+number_of_iba1_positive_cells_per_area,number of Iba1 positive cells per area,count / tissue area,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+number_of_activated_iba1_positive_cells_per_area,number of activated Iba1 positive cells per area,count / tissue area,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+number_of_inactivated_iba1_positive_cells_per_area,number of inactivated Iba1 positive cells per area,count / tissue area,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+percent_6e10_dense_core_plaque_area,percent 6e10 dense core plaque area,%,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+percent_6e10_diffuse_plaque_area,percent 6e10 diffuse plaque area,%,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+percent_6e10_fibrilar_plaque_area,percent 6e10 fibrilar plaque area,%,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+percent_of_6e10_positive_objects_colocalized_with_iba1_positive_objects,percent of 6e10 positive objects colocalized with Iba1 positive objects,%,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+average_hematoxylin_positive_nucleus_area,average Hematoxylin positive nucleus area,µm² (source area),추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+average_hematoxylin_positive_nucleus_perimeter,average Hematoxylin positive nucleus perimeter,µm (source length),추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+average_hematoxylin_positive_nucleus_roundness,average Hematoxylin positive nucleus roundness,dimensionless,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+number_of_hematoxylin_positive_nuclei_per_area,number of Hematoxylin positive nuclei per area,count / tissue area,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+average_asyn_positive_cell_area,average aSyn positive cell area,µm² (source area),추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+number_of_asyn_positive_cells_per_area,number of aSyn positive cells per area,count / tissue area,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+percent_asyn_positive_area,percent aSyn positive area,%,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+average_at8_positive_cell_area,average AT8 positive cell area,µm² (source area),추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+average_ptdp43_positive_cell_area,average pTDP43 positive cell area,µm² (source area),추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+number_of_at8_positive_cells_per_area,number of AT8 positive cells per area,count / tissue area,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+number_of_ptdp43_positive_cells_per_area,number of pTDP43 positive cells per area,count / tissue area,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+percent_ptdp43_positive_area,percent pTDP43 positive area,%,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+average_neun_positive_cell_area,average NeuN positive cell area,µm² (source area),추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+percent_neun_positive_area,percent NeuN positive area,%,추가 QNP 지표; 원본 값 유지. 단위와 해석은 공식 QNP 문서 pp. 10–13 참고,QNP XLSX 및 Neuropathology Images and Quantifications pp. 10–13
+qnp_source_sheet,worksheet title,text,QNP 원본 시트명,QNP XLSX
+qnp_source_row,Excel row,integer,QNP 원본 행 번호(헤더 포함),QNP XLSX
+donor_source_row,Excel row,integer,Donor Metadata 원본 행 번호(헤더 포함),Donor XLSX

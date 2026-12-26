@@ -1,0 +1,157 @@
+﻿map_id,cell_type,n_cells,source_X_mean,source_X_gt0_fraction,layer,cell_level,gene
+HIP_reference_xy,Neuronal: GABAergic,4582,4.5491051942,0.7939764295,ALL,class,GFAP
+HIP_reference_xy,Neuronal: Glutamatergic,18458,5.1149637014,0.8381731499,ALL,class,GFAP
+HIP_reference_xy,Non-neuronal and Non-neural,109080,7.3868078475,0.8009992666,ALL,class,GFAP
+HIP_reference_xy,Neuronal: GABAergic,4582,1.7762985596,0.5353557399,ALL,class,AQP4
+HIP_reference_xy,Neuronal: Glutamatergic,18458,2.9960992524,0.6581428107,ALL,class,AQP4
+HIP_reference_xy,Non-neuronal and Non-neural,109080,7.0174917492,0.476540154,ALL,class,AQP4
+HIP_reference_xy,Neuronal: GABAergic,4582,5.0329550415,0.8147097337,ALL,class,RBFOX3
+HIP_reference_xy,Neuronal: Glutamatergic,18458,10.0348358435,0.9182468306,ALL,class,RBFOX3
+HIP_reference_xy,Non-neuronal and Non-neural,109080,0.1233590026,0.0926567657,ALL,class,RBFOX3
+HIP_reference_xy,Neuronal: GABAergic,4582,26.2136621563,0.9541684854,ALL,class,GAD1
+HIP_reference_xy,Neuronal: Glutamatergic,18458,0.733394734,0.2465597573,ALL,class,GAD1
+HIP_reference_xy,Non-neuronal and Non-neural,109080,0.123789879,0.0920792079,ALL,class,GAD1
+HIP_reference_xy,Neuronal: GABAergic,4582,1.9227411611,0.5611086862,ALL,class,SLC17A7
+HIP_reference_xy,Neuronal: Glutamatergic,18458,70.7741900531,0.9990789901,ALL,class,SLC17A7
+HIP_reference_xy,Non-neuronal and Non-neural,109080,0.7311422809,0.3006508984,ALL,class,SLC17A7
+HIP_reference_xy,Neuronal: GABAergic,4582,0.6898734177,0.2103884766,ALL,class,C3
+HIP_reference_xy,Neuronal: Glutamatergic,18458,2.329775707,0.3910499512,ALL,class,C3
+HIP_reference_xy,Non-neuronal and Non-neural,109080,2.0416666667,0.2849009901,ALL,class,C3
+HIP_reference_xy,Astrocyte,21989,20.0407476466,0.9396061667,ALL,subclass,GFAP
+HIP_reference_xy,CA2-4,3198,11.1344590369,0.9609130707,ALL,subclass,GFAP
+HIP_reference_xy,Chandelier,164,2.9390243902,0.7134146341,ALL,subclass,GFAP
+HIP_reference_xy,DG,4067,7.9183673469,0.9454143103,ALL,subclass,GFAP
+HIP_reference_xy,Endothelial,6395,6.3906176701,0.7756059421,ALL,subclass,GFAP
+HIP_reference_xy,Ependymal,1766,12.0713476784,0.969988675,ALL,subclass,GFAP
+HIP_reference_xy,Immune,24261,5.0258027287,0.7687646841,ALL,subclass,GFAP
+HIP_reference_xy,L5 ET,1693,2.1659775546,0.7341996456,ALL,subclass,GFAP
+HIP_reference_xy,L6 CT,1866,2.5594855305,0.7797427653,ALL,subclass,GFAP
+HIP_reference_xy,L6 IT,562,1.9572953737,0.7348754448,ALL,subclass,GFAP
+HIP_reference_xy,L6b,1233,2.2570965126,0.7810218978,ALL,subclass,GFAP
+HIP_reference_xy,Lamp5,514,5.6964980545,0.8385214008,ALL,subclass,GFAP
+HIP_reference_xy,Lamp5 Lhx6,504,6.1845238095,0.8432539683,ALL,subclass,GFAP
+HIP_reference_xy,OPC,6004,3.5929380413,0.7561625583,ALL,subclass,GFAP
+HIP_reference_xy,Oligodendrocyte,43089,3.1403374411,0.765555014,ALL,subclass,GFAP
+HIP_reference_xy,Pax6,537,5.3109869646,0.8584729981,ALL,subclass,GFAP
+HIP_reference_xy,Pvalb,811,3.2626387176,0.7928483354,ALL,subclass,GFAP
+HIP_reference_xy,Sncg,135,3.3481481481,0.8,ALL,subclass,GFAP
+HIP_reference_xy,Sst,871,5.1768082664,0.8025258324,ALL,subclass,GFAP
+HIP_reference_xy,Sst Chodl,17,2.0588235294,0.7058823529,ALL,subclass,GFAP
+HIP_reference_xy,Sub-CA1,5839,2.4445966775,0.7670834047,ALL,subclass,GFAP
+HIP_reference_xy,VLMC & Perivascular,5576,4.3174318508,0.6924318508,ALL,subclass,GFAP
+HIP_reference_xy,Vip,1029,3.7152575316,0.7210884354,ALL,subclass,GFAP
+HIP_reference_xy,Astrocyte,21989,30.5790622584,0.9738505616,ALL,subclass,AQP4
+HIP_reference_xy,CA2-4,3198,7.1210131332,0.8270794246,ALL,subclass,AQP4
+HIP_reference_xy,Chandelier,164,1.5487804878,0.5487804878,ALL,subclass,AQP4
+HIP_reference_xy,DG,4067,2.7622326039,0.7219080403,ALL,subclass,AQP4
+HIP_reference_xy,Endothelial,6395,0.8481626271,0.3665363565,ALL,subclass,AQP4
+HIP_reference_xy,Ependymal,1766,11.8952434881,0.9479048698,ALL,subclass,AQP4
+HIP_reference_xy,Immune,24261,1.0494208812,0.376859981,ALL,subclass,AQP4
+HIP_reference_xy,L5 ET,1693,1.7330183107,0.5959834613,ALL,subclass,AQP4
+HIP_reference_xy,L6 CT,1866,2.2240085745,0.6505894962,ALL,subclass,AQP4
+HIP_reference_xy,L6 IT,562,1.3185053381,0.5889679715,ALL,subclass,AQP4
+HIP_reference_xy,L6b,1233,1.0178426602,0.4744525547,ALL,subclass,AQP4
+HIP_reference_xy,Lamp5,514,2.5564202335,0.5019455253,ALL,subclass,AQP4
+HIP_reference_xy,Lamp5 Lhx6,504,2.875,0.7718253968,ALL,subclass,AQP4
+HIP_reference_xy,OPC,6004,1.4445369753,0.4755163225,ALL,subclass,AQP4
+HIP_reference_xy,Oligodendrocyte,43089,0.6837475922,0.3006335724,ALL,subclass,AQP4
+HIP_reference_xy,Pax6,537,1.0595903166,0.4208566108,ALL,subclass,AQP4
+HIP_reference_xy,Pvalb,811,1.7225647349,0.5869297164,ALL,subclass,AQP4
+HIP_reference_xy,Sncg,135,0.9555555556,0.4296296296,ALL,subclass,AQP4
+HIP_reference_xy,Sst,871,1.9138920781,0.543053961,ALL,subclass,AQP4
+HIP_reference_xy,Sst Chodl,17,1.0,0.5294117647,ALL,subclass,AQP4
+HIP_reference_xy,Sub-CA1,5839,2.0919678027,0.5870868299,ALL,subclass,AQP4
+HIP_reference_xy,VLMC & Perivascular,5576,0.5450143472,0.2864060258,ALL,subclass,AQP4
+HIP_reference_xy,Vip,1029,1.3051506317,0.4606413994,ALL,subclass,AQP4
+HIP_reference_xy,Astrocyte,21989,0.227795716,0.157351403,ALL,subclass,RBFOX3
+HIP_reference_xy,CA2-4,3198,13.2191994997,0.9418386492,ALL,subclass,RBFOX3
+HIP_reference_xy,Chandelier,164,1.6585365854,0.5426829268,ALL,subclass,RBFOX3
+HIP_reference_xy,DG,4067,9.603639046,0.9542660438,ALL,subclass,RBFOX3
+HIP_reference_xy,Endothelial,6395,0.0789679437,0.0683346364,ALL,subclass,RBFOX3
+HIP_reference_xy,Ependymal,1766,0.080407701,0.0379388448,ALL,subclass,RBFOX3
+HIP_reference_xy,Immune,24261,0.1191212234,0.0943901735,ALL,subclass,RBFOX3
+HIP_reference_xy,L5 ET,1693,8.3018310691,0.8948611931,ALL,subclass,RBFOX3
+HIP_reference_xy,L6 CT,1866,13.5568060021,0.9560557342,ALL,subclass,RBFOX3
+HIP_reference_xy,L6 IT,562,10.9412811388,0.9679715302,ALL,subclass,RBFOX3
+HIP_reference_xy,L6b,1233,5.6747769667,0.8702351987,ALL,subclass,RBFOX3
+HIP_reference_xy,Lamp5,514,6.3443579767,0.8988326848,ALL,subclass,RBFOX3
+HIP_reference_xy,Lamp5 Lhx6,504,9.0476190476,0.9424603175,ALL,subclass,RBFOX3
+HIP_reference_xy,OPC,6004,0.2101932045,0.1425716189,ALL,subclass,RBFOX3
+HIP_reference_xy,Oligodendrocyte,43089,0.0763535937,0.0629394973,ALL,subclass,RBFOX3
+HIP_reference_xy,Pax6,537,5.0689013035,0.7467411546,ALL,subclass,RBFOX3
+HIP_reference_xy,Pvalb,811,3.8655980271,0.7916152898,ALL,subclass,RBFOX3
+HIP_reference_xy,Sncg,135,5.9333333333,0.9037037037,ALL,subclass,RBFOX3
+HIP_reference_xy,Sst,871,4.7738231917,0.7795637199,ALL,subclass,RBFOX3
+HIP_reference_xy,Sst Chodl,17,2.7647058824,0.8823529412,ALL,subclass,RBFOX3
+HIP_reference_xy,Sub-CA1,5839,8.8015071074,0.8802877205,ALL,subclass,RBFOX3
+HIP_reference_xy,VLMC & Perivascular,5576,0.0642037303,0.0511119082,ALL,subclass,RBFOX3
+HIP_reference_xy,Vip,1029,3.9893100097,0.824101069,ALL,subclass,RBFOX3
+HIP_reference_xy,Astrocyte,21989,0.1018691164,0.0825867479,ALL,subclass,GAD1
+HIP_reference_xy,CA2-4,3198,0.1660412758,0.1163227017,ALL,subclass,GAD1
+HIP_reference_xy,Chandelier,164,17.1829268293,0.7987804878,ALL,subclass,GAD1
+HIP_reference_xy,DG,4067,2.6469141874,0.6894516843,ALL,subclass,GAD1
+HIP_reference_xy,Endothelial,6395,0.0569194683,0.0522283034,ALL,subclass,GAD1
+HIP_reference_xy,Ependymal,1766,0.1251415629,0.0906002265,ALL,subclass,GAD1
+HIP_reference_xy,Immune,24261,0.0914224475,0.0786859569,ALL,subclass,GAD1
+HIP_reference_xy,L5 ET,1693,0.2250443001,0.1258121677,ALL,subclass,GAD1
+HIP_reference_xy,L6 CT,1866,0.2159699893,0.1334405145,ALL,subclass,GAD1
+HIP_reference_xy,L6 IT,562,0.1868327402,0.1387900356,ALL,subclass,GAD1
+HIP_reference_xy,L6b,1233,0.1540957015,0.1175993512,ALL,subclass,GAD1
+HIP_reference_xy,Lamp5,514,18.8968871595,0.9688715953,ALL,subclass,GAD1
+HIP_reference_xy,Lamp5 Lhx6,504,30.3412698413,0.9880952381,ALL,subclass,GAD1
+HIP_reference_xy,OPC,6004,0.6517321785,0.3446035976,ALL,subclass,GAD1
+HIP_reference_xy,Oligodendrocyte,43089,0.0977279584,0.0805077862,ALL,subclass,GAD1
+HIP_reference_xy,Pax6,537,15.0707635009,0.9404096834,ALL,subclass,GAD1
+HIP_reference_xy,Pvalb,811,53.7077681874,0.9913686806,ALL,subclass,GAD1
+HIP_reference_xy,Sncg,135,14.1925925926,0.8518518519,ALL,subclass,GAD1
+HIP_reference_xy,Sst,871,25.7876004592,0.9586681975,ALL,subclass,GAD1
+HIP_reference_xy,Sst Chodl,17,10.2941176471,1.0,ALL,subclass,GAD1
+HIP_reference_xy,Sub-CA1,5839,0.1990066792,0.1181709197,ALL,subclass,GAD1
+HIP_reference_xy,VLMC & Perivascular,5576,0.0602582496,0.0514705882,ALL,subclass,GAD1
+HIP_reference_xy,Vip,1029,15.6326530612,0.9416909621,ALL,subclass,GAD1
+HIP_reference_xy,Astrocyte,21989,1.1633089272,0.3950611669,ALL,subclass,SLC17A7
+HIP_reference_xy,CA2-4,3198,125.5747342089,1.0,ALL,subclass,SLC17A7
+HIP_reference_xy,Chandelier,164,2.6463414634,0.6829268293,ALL,subclass,SLC17A7
+HIP_reference_xy,DG,4067,47.3348905827,0.9977870666,ALL,subclass,SLC17A7
+HIP_reference_xy,Endothelial,6395,0.6242376857,0.319781079,ALL,subclass,SLC17A7
+HIP_reference_xy,Ependymal,1766,0.4275198188,0.1381653454,ALL,subclass,SLC17A7
+HIP_reference_xy,Immune,24261,0.849140596,0.3381971065,ALL,subclass,SLC17A7
+HIP_reference_xy,L5 ET,1693,47.8564678086,0.9982279976,ALL,subclass,SLC17A7
+HIP_reference_xy,L6 CT,1866,67.884244373,1.0,ALL,subclass,SLC17A7
+HIP_reference_xy,L6 IT,562,47.5604982206,1.0,ALL,subclass,SLC17A7
+HIP_reference_xy,L6b,1233,36.6147607461,1.0,ALL,subclass,SLC17A7
+HIP_reference_xy,Lamp5,514,0.9474708171,0.4416342412,ALL,subclass,SLC17A7
+HIP_reference_xy,Lamp5 Lhx6,504,3.2003968254,0.6428571429,ALL,subclass,SLC17A7
+HIP_reference_xy,OPC,6004,1.4078947368,0.4515323118,ALL,subclass,SLC17A7
+HIP_reference_xy,Oligodendrocyte,43089,0.4060200979,0.216783866,ALL,subclass,SLC17A7
+HIP_reference_xy,Pax6,537,1.4767225326,0.5121042831,ALL,subclass,SLC17A7
+HIP_reference_xy,Pvalb,811,2.5918618989,0.6781750925,ALL,subclass,SLC17A7
+HIP_reference_xy,Sncg,135,1.0,0.4,ALL,subclass,SLC17A7
+HIP_reference_xy,Sst,871,1.5901262916,0.5453501722,ALL,subclass,SLC17A7
+HIP_reference_xy,Sst Chodl,17,0.4117647059,0.2941176471,ALL,subclass,SLC17A7
+HIP_reference_xy,Sub-CA1,5839,74.1022435349,0.999143689,ALL,subclass,SLC17A7
+HIP_reference_xy,VLMC & Perivascular,5576,0.5159612626,0.2801291248,ALL,subclass,SLC17A7
+HIP_reference_xy,Vip,1029,1.8017492711,0.5335276968,ALL,subclass,SLC17A7
+HIP_reference_xy,Astrocyte,21989,0.9090909091,0.2617672473,ALL,subclass,C3
+HIP_reference_xy,CA2-4,3198,3.1366479049,0.5156347717,ALL,subclass,C3
+HIP_reference_xy,Chandelier,164,0.3780487805,0.237804878,ALL,subclass,C3
+HIP_reference_xy,DG,4067,0.8866486354,0.3026801082,ALL,subclass,C3
+HIP_reference_xy,Endothelial,6395,0.3177482408,0.1448006255,ALL,subclass,C3
+HIP_reference_xy,Ependymal,1766,1.2865232163,0.4156285391,ALL,subclass,C3
+HIP_reference_xy,Immune,24261,7.6798153415,0.6752813157,ALL,subclass,C3
+HIP_reference_xy,L5 ET,1693,0.6887182516,0.2516243355,ALL,subclass,C3
+HIP_reference_xy,L6 CT,1866,1.3542336549,0.3306538049,ALL,subclass,C3
+HIP_reference_xy,L6 IT,562,0.7633451957,0.2953736655,ALL,subclass,C3
+HIP_reference_xy,L6b,1233,1.8061638281,0.3325223033,ALL,subclass,C3
+HIP_reference_xy,Lamp5,514,0.2898832685,0.1595330739,ALL,subclass,C3
+HIP_reference_xy,Lamp5 Lhx6,504,0.6428571429,0.2162698413,ALL,subclass,C3
+HIP_reference_xy,OPC,6004,0.3887408394,0.1638907395,ALL,subclass,C3
+HIP_reference_xy,Oligodendrocyte,43089,0.1894915176,0.1275035392,ALL,subclass,C3
+HIP_reference_xy,Pax6,537,0.47858473,0.1973929236,ALL,subclass,C3
+HIP_reference_xy,Pvalb,811,1.261405672,0.2823674476,ALL,subclass,C3
+HIP_reference_xy,Sncg,135,0.2074074074,0.1259259259,ALL,subclass,C3
+HIP_reference_xy,Sst,871,0.533869116,0.2261768083,ALL,subclass,C3
+HIP_reference_xy,Sst Chodl,17,0.4117647059,0.1764705882,ALL,subclass,C3
+HIP_reference_xy,Sub-CA1,5839,3.9419421134,0.4656619284,ALL,subclass,C3
+HIP_reference_xy,VLMC & Perivascular,5576,0.2855093257,0.143472023,ALL,subclass,C3
+HIP_reference_xy,Vip,1029,0.8221574344,0.1768707483,ALL,subclass,C3

@@ -1,0 +1,166 @@
+﻿dataset,brain_region,analysis_region,marker,total_rows,valid_n,missing_n,Not AD_n,Low_n,Intermediate_n,High_n,Control_n,AD_checked_n
+Master,HIP,Grey matter,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Master,HIP,Grey matter,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Master,HIP,Grey matter,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Master,HIP,Grey matter,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Master,HIP,Grey matter,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Master,MTG,Grey matter,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Master,MTG,Grey matter,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Master,MTG,Grey matter,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Master,MTG,Grey matter,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Master,MTG,Grey matter,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Master,MEC,Grey matter,abeta_area_pct,83,83,0,9,12,20,42,32,23
+Master,MEC,Grey matter,ptau_area_pct,83,83,0,9,12,20,42,32,23
+Master,MEC,Grey matter,iba1_area_pct,83,83,0,9,12,20,42,32,23
+Master,MEC,Grey matter,gfap_area_pct,83,83,0,9,12,20,42,32,23
+Master,MEC,Grey matter,neun_cells_per_area,83,83,0,9,12,20,42,32,23
+Master,STG,Grey matter,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Master,STG,Grey matter,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Master,STG,Grey matter,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Master,STG,Grey matter,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Master,STG,Grey matter,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Master,DFC,Grey matter,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Master,DFC,Grey matter,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Master,DFC,Grey matter,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Master,DFC,Grey matter,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Master,DFC,Grey matter,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Master,V1C,Grey matter,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Master,V1C,Grey matter,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Master,V1C,Grey matter,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Master,V1C,Grey matter,gfap_area_pct,84,83,1,9,11,21,42,32,23
+Master,V1C,Grey matter,neun_cells_per_area,84,80,4,9,12,21,38,31,22
+Master,ESOC,Grey matter,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Master,ESOC,Grey matter,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Master,ESOC,Grey matter,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Master,ESOC,Grey matter,gfap_area_pct,84,83,1,9,11,21,42,32,23
+Master,ESOC,Grey matter,neun_cells_per_area,84,80,4,9,12,21,38,31,22
+Fine_ROI,HIP,CA1-L,abeta_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA1-L,ptau_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA1-L,iba1_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA1-L,gfap_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA1-L,neun_cells_per_area,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA1-R,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA1-R,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA1-R,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA1-R,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA1-R,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA2-L,abeta_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA2-L,ptau_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA2-L,iba1_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA2-L,gfap_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA2-L,neun_cells_per_area,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA2-R,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA2-R,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA2-R,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA2-R,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA2-R,neun_cells_per_area,84,83,1,9,12,20,42,31,23
+Fine_ROI,HIP,CA3-L,abeta_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA3-L,ptau_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA3-L,iba1_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA3-L,gfap_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA3-L,neun_cells_per_area,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA3-R,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA3-R,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA3-R,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA3-R,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA3-R,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA4-L,abeta_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA4-L,ptau_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA4-L,iba1_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA4-L,gfap_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA4-L,neun_cells_per_area,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,CA4-R,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA4-R,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA4-R,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA4-R,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,CA4-R,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,DG-L,abeta_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,DG-L,ptau_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,DG-L,iba1_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,DG-L,gfap_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,DG-L,neun_cells_per_area,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,DG-R,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,DG-R,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,DG-R,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,DG-R,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,DG-R,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,EC-L,abeta_area_pct,81,81,0,9,12,20,40,32,22
+Fine_ROI,HIP,EC-L,ptau_area_pct,81,81,0,9,12,20,40,32,22
+Fine_ROI,HIP,EC-L,iba1_area_pct,81,81,0,9,12,20,40,32,22
+Fine_ROI,HIP,EC-L,gfap_area_pct,81,81,0,9,12,20,40,32,22
+Fine_ROI,HIP,EC-L,neun_cells_per_area,81,81,0,9,12,20,40,32,22
+Fine_ROI,HIP,EC-R,abeta_area_pct,83,83,0,9,12,20,42,32,23
+Fine_ROI,HIP,EC-R,ptau_area_pct,83,83,0,9,12,20,42,32,23
+Fine_ROI,HIP,EC-R,iba1_area_pct,83,83,0,9,12,20,42,32,23
+Fine_ROI,HIP,EC-R,gfap_area_pct,83,83,0,9,12,20,42,32,23
+Fine_ROI,HIP,EC-R,neun_cells_per_area,83,83,0,9,12,20,42,32,23
+Fine_ROI,HIP,Sub-L,abeta_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,Sub-L,ptau_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,Sub-L,iba1_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,Sub-L,gfap_area_pct,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,Sub-L,neun_cells_per_area,82,82,0,9,12,21,40,32,22
+Fine_ROI,HIP,Sub-R,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,Sub-R,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,Sub-R,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,Sub-R,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,HIP,Sub-R,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer1,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer1,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer1,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer1,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer1,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer2,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer2,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer2,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer2,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer2,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer3,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer3,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer3,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer3,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer3,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer4,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer4,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer4,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer4,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer4,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer5-6,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer5-6,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer5-6,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer5-6,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,MTG,Layer5-6,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,MEC,TEC-L,abeta_area_pct,79,79,0,9,12,19,39,32,22
+Fine_ROI,MEC,TEC-L,ptau_area_pct,79,79,0,9,12,19,39,32,22
+Fine_ROI,MEC,TEC-L,iba1_area_pct,79,79,0,9,12,19,39,32,22
+Fine_ROI,MEC,TEC-L,gfap_area_pct,79,79,0,9,12,19,39,32,22
+Fine_ROI,MEC,TEC-L,neun_cells_per_area,79,79,0,9,12,19,39,32,22
+Fine_ROI,MEC,TEC-R,abeta_area_pct,81,81,0,9,12,18,42,31,23
+Fine_ROI,MEC,TEC-R,ptau_area_pct,81,81,0,9,12,18,42,31,23
+Fine_ROI,MEC,TEC-R,iba1_area_pct,81,81,0,9,12,18,42,31,23
+Fine_ROI,MEC,TEC-R,gfap_area_pct,81,81,0,9,12,18,42,31,23
+Fine_ROI,MEC,TEC-R,neun_cells_per_area,81,81,0,9,12,18,42,31,23
+Fine_ROI,DFC,Layer1,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer1,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer1,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer1,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer1,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer2,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer2,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer2,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer2,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer2,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer3,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer3,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer3,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer3,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer3,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer4,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer4,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer4,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer4,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer4,neun_cells_per_area,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer5-6,abeta_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer5-6,ptau_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer5-6,iba1_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer5-6,gfap_area_pct,84,84,0,9,12,21,42,32,23
+Fine_ROI,DFC,Layer5-6,neun_cells_per_area,84,84,0,9,12,21,42,32,23

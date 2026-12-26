@@ -1,0 +1,4 @@
+brain_region,source_rows,retained_rows,excluded_rows,source_donors,retained_donors,retained_sections,control_donors,ad_donors,other_donors,annotated_layer_rows,mode
+HIP,132120,132120,0,,,,,,,,reference coordinate localization
+MEC,130345,130345,0,,,,,,,,reference coordinate localization
+MTG,1887729,1418255,469474,27.0,25.0,62.0,12.0,2.0,11.0,303583.0,descriptive donor-linked sections
